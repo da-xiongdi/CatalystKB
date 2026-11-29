@@ -1,0 +1,10 @@
+
+Algorithm Hash                                                             Path                              
+--------- ----                                                             ----                              
+SHA256    50B10393CE287FB4AF7616D016DD16AC1A56412AF4D2C74CDE7DDC5AD5C78761 D:\work\CatalystKB\.python-version
+SHA256    03BF1A1A423789E6603E85C5C4DD0812033BD1742C3FBDA3B004CA6FB3522037 D:\work\CatalystKB\pyproject.toml 
+SHA256    AAE7FDC95C11A81673FEDAEDC0D6DFBA352384DC1A14FFF20AF559F9F9E3D517 D:\work\CatalystKB\uv.lock        
+SHA256    5E8469BB81844DFD9624417BA813DDFF71E3ED159A64EACEB5E62C676C3B0045 D:\work\CatalystKB\.gitignore     
+
+
+

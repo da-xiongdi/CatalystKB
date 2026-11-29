@@ -1,0 +1,18 @@
+[project]
+name = "catalystkb"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["pydantic==2.14.4"]
+
+[project.scripts]
+catalystkb = "catalystkb.cli:main"
+
+[dependency-groups]
+dev = ["pytest"]
+
+[build-system]
+requires = ["uv_build==0.10.12"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

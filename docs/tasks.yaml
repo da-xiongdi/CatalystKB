@@ -1,0 +1,287 @@
+schema_version: "0.1"
+as_of: "2026-11-29"
+phase: K1
+planning_handoff:
+  status: done
+  evidence: docs/decision_log.md#k0-执行授权
+gates:
+  - id: K0_APPROVAL
+    title: "批准本轮规划并授予 K0 执行范围"
+    task_dependencies: []
+    status: done
+    approval_evidence: docs/decision_log.md#k0-执行授权
+  - id: M0
+    title: "基础契约与离线工程"
+    task_dependencies: ["K0-01","K0-02","K0-03","K0-04"]
+    status: done
+    approval_evidence: docs/decision_log.md#m0-用户验收
+    submission_evidence: artifacts/K0/M0_acceptance.md
+  - id: M1
+    title: "真实文献与解析可用"
+    task_dependencies: ["K1-01","K1-02","K1-03"]
+    status: pending
+    approval_evidence: null
+  - id: M2
+    title: "真实双通道原型"
+    task_dependencies: ["K2-02","K3-02"]
+    status: pending
+    approval_evidence: null
+  - id: M3
+    title: "独立质量审查"
+    task_dependencies: ["K4-02","K4-03"]
+    status: pending
+    approval_evidence: null
+  - id: M4
+    title: "正式发布、Cat_AI 联合读取和重放"
+    task_dependencies: ["K5-01","K5-02","K5-03"]
+    required_evidence: "Cat_AI 实际读取获准版本包的双方联调记录，包括 release_id、消费结果与来源隔离核对"
+    status: pending
+    approval_evidence: null
+tasks:
+  - id: K0-01
+    stage: K0
+    title: "环境与独立项目初始化"
+    role: "环境执行人"
+    depends_on: []
+    required_gate: K0_APPROVAL
+    authorization: approved
+    authorization_evidence: docs/decision_log.md#k0-执行授权
+    status: done
+    planned_evidence: artifacts/K0/K0-01/environment.md
+    observed_evidence:
+      - "artifacts/K0/K0-01/environment.md"
+      - "artifacts/K0/K0-01/main_verification.md"
+    acceptance_criteria: "Git、Python 3.12 项目隔离、uv 锁与干净重建记录"
+    acceptance_result: "主 Agent 按授权验收。干净重建、项目解释器、锁及 SQLite 检查通过。"
+  - id: K0-02
+    stage: K0
+    title: "科研模型与基础契约"
+    role: "数据设计与科研审核人"
+    depends_on: ["K0-01"]
+    required_gate: K0_APPROVAL
+    authorization: approved
+    authorization_evidence: docs/decision_log.md#k0-执行授权
+    status: done
+    planned_evidence: artifacts/K0/K0-02/contract_review.md
+    observed_evidence:
+      - "artifacts/K0/K0-02/contract_review.md"
+      - "artifacts/K0/K0-02/freeze.md"
+      - "artifacts/K0/K0-02-independent/review-revision-next.md"
+    acceptance_criteria: "最小可实现 P0 schema、查询、正负夹具和冻结记录"
+    acceptance_result: "主 Agent 依据独立复验冻结合成 K0 0.1。12 项测试与独立挑战复跑通过。"
+  - id: K0-03
+    stage: K0
+    title: "离线最小骨架"
+    role: "工程执行与独立测试人"
+    depends_on: ["K0-01","K0-02"]
+    required_gate: K0_APPROVAL
+    authorization: approved
+    authorization_evidence: docs/decision_log.md#k0-执行授权
+    status: done
+    planned_evidence: artifacts/K0/K0-03/offline_acceptance.md
+    observed_evidence:
+      - "artifacts/K0/K0-03/offline_acceptance.md"
+      - "artifacts/K0/K0-03/remediation.md"
+      - "artifacts/K0/main_final_verification.log"
+      - "artifacts/K0/integration-independent/review-recheck.md"
+    acceptance_criteria: "合成 IR、双通道模拟、验证及最小出包测试"
+    acceptance_result: "主 Agent 按授权验收。全新环境与独立复验均通过 34 项测试及正常入口，初审缺陷实测整改。"
+  - id: K0-04
+    stage: K0
+    title: "样本与质量准备"
+    role: "科研质量执行人"
+    depends_on: ["K0-01"]
+    required_gate: K0_APPROVAL
+    authorization: approved
+    authorization_evidence: docs/decision_log.md#k0-执行授权
+    status: done
+    planned_evidence: artifacts/K0/K0-04/sample_and_quality_plan.md
+    observed_evidence:
+      - "artifacts/K0/K0-04/sample_and_quality_plan.md"
+      - "docs/plans/K1_implementation_plan.md"
+      - "artifacts/K0/K0-02/freeze.md"
+    acceptance_criteria: "许可和覆盖清单、标注及盲评草案、K1 计划，验收与 K0-02 对齐"
+    acceptance_result: "主 Agent 复核候选元数据、质量与 K1 草案及冻结对齐后验收。真实资产许可和覆盖未核验。"
+  - id: K1-01
+    stage: K1
+    title: "文献登记与本地存档"
+    role: "文献执行人"
+    depends_on: []
+    required_gate: M0
+    authorization: approved
+    authorization_evidence: docs/decision_log.md#k1-执行授权
+    status: blocked
+    planned_evidence: artifacts/K1/K1-01/registration.md
+    observed_evidence:
+      - artifacts/K1/K1-01/registration.md
+    acceptance_criteria: "合法来源、哈希、版本及附件去重证据"
+    acceptance_result: "已核查候选公开元数据。待首批资产用途、保管及人工复核责任核准，原件登记和哈希验证待执行。"
+  - id: K1-02
+    stage: K1
+    title: "解析器对比"
+    role: "解析执行人"
+    depends_on: ["K1-01"]
+    required_gate: M0
+    authorization: approved
+    authorization_evidence: docs/decision_log.md#k1-执行授权
+    status: planned
+    planned_evidence: artifacts/K1/K1-02/parser_comparison.md
+    observed_evidence: []
+    acceptance_criteria: "候选解析器环境、页表图定位及全量诊断"
+    acceptance_result: null
+  - id: K1-03
+    stage: K1
+    title: "Document IR 验证"
+    role: "解析与测试人"
+    depends_on: ["K1-02"]
+    required_gate: M0
+    authorization: approved
+    authorization_evidence: docs/decision_log.md#k1-执行授权
+    status: planned
+    planned_evidence: artifacts/K1/K1-03/ir_validation.md
+    observed_evidence: []
+    acceptance_criteria: "契约和真实正文/SI 回查记录"
+    acceptance_result: null
+  - id: K2-01
+    stage: K2
+    title: "实验候选提取"
+    role: "实验数据执行人"
+    depends_on: []
+    required_gate: M1
+    authorization: pending
+    authorization_evidence: null
+    status: planned
+    planned_evidence: artifacts/K2/K2-01/experimental_candidates.md
+    observed_evidence: []
+    acceptance_criteria: "样品、合成、工况及性能候选和证据"
+    acceptance_result: null
+  - id: K2-02
+    stage: K2
+    title: "实验身份和指标治理"
+    role: "实验数据审核人"
+    depends_on: ["K2-01"]
+    required_gate: M1
+    authorization: pending
+    authorization_evidence: null
+    status: planned
+    planned_evidence: artifacts/K2/K2-02/experimental_validation.md
+    observed_evidence: []
+    acceptance_criteria: "消歧、单位、派生与采样窗口验证"
+    acceptance_result: null
+  - id: K3-01
+    stage: K3
+    title: "条件化知识候选提取"
+    role: "知识执行人"
+    depends_on: []
+    required_gate: M1
+    authorization: pending
+    authorization_evidence: null
+    status: planned
+    planned_evidence: artifacts/K3/K3-01/knowledge_candidates.md
+    observed_evidence: []
+    acceptance_criteria: "条件、主体和证据完整候选"
+    acceptance_result: null
+  - id: K3-02
+    stage: K3
+    title: "知识治理与反例"
+    role: "知识审核人"
+    depends_on: ["K3-01"]
+    required_gate: M1
+    authorization: pending
+    authorization_evidence: null
+    status: planned
+    planned_evidence: artifacts/K3/K3-02/knowledge_validation.md
+    observed_evidence: []
+    acceptance_criteria: "保留冲突、条件未知、证据立场与人工回查"
+    acceptance_result: null
+  - id: K4-01
+    stage: K4
+    title: "标注、盲评和判据冻结"
+    role: "独立质量负责人"
+    depends_on: []
+    required_gate: M2
+    authorization: pending
+    authorization_evidence: null
+    status: planned
+    planned_evidence: artifacts/K4/K4-01/frozen_quality_protocol.md
+    observed_evidence: []
+    acceptance_criteria: "分组、标注分歧、分母、阈值、容差和访问记录"
+    acceptance_result: null
+  - id: K4-02
+    stage: K4
+    title: "质量和效率盲评"
+    role: "独立质量评估人"
+    depends_on: ["K4-01"]
+    required_gate: M2
+    authorization: pending
+    authorization_evidence: null
+    status: planned
+    planned_evidence: artifacts/K4/K4-02/quality_assessment.md
+    observed_evidence: []
+    acceptance_criteria: "数值、身份、知识、证据、失败与成本报告"
+    acceptance_result: null
+  - id: K4-03
+    stage: K4
+    title: "审核纠错与回归"
+    role: "审核及工程执行人"
+    depends_on: ["K4-01"]
+    required_gate: M2
+    authorization: pending
+    authorization_evidence: null
+    status: planned
+    planned_evidence: artifacts/K4/K4-03/review_and_regression.md
+    observed_evidence: []
+    acceptance_criteria: "审核留痕、坏记录隔离、整改和回归"
+    acceptance_result: null
+  - id: K5-01
+    stage: K5
+    title: "查询及不可变发布包"
+    role: "发布执行人"
+    depends_on: []
+    required_gate: M3
+    authorization: pending
+    authorization_evidence: null
+    status: planned
+    planned_evidence: artifacts/K5/K5-01/release_validation.md
+    observed_evidence: []
+    acceptance_criteria: "权限、版本、引用闭包、单位和哈希检查"
+    acceptance_result: null
+  - id: K5-02
+    stage: K5
+    title: "Cat_AI 导入与联合验证"
+    role: "双方接口负责人"
+    depends_on: ["K5-01"]
+    required_gate: M3
+    authorization: pending
+    authorization_evidence: null
+    status: planned
+    planned_evidence: artifacts/K5/K5-02/cat_ai_joint_validation.md
+    observed_evidence: []
+    acceptance_criteria: "Cat_AI 实际导入获准发布包并核对身份映射、来源隔离和数据使用限制。仅接口自测时把证据记为受限并保持 in_review 或 blocked。"
+    acceptance_result: null
+  - id: K5-03
+    stage: K5
+    title: "增量更正、恢复和重放"
+    role: "发布与测试人"
+    depends_on: ["K5-01"]
+    required_gate: M3
+    authorization: pending
+    authorization_evidence: null
+    status: planned
+    planned_evidence: artifacts/K5/K5-03/replay_and_recovery.md
+    observed_evidence: []
+    acceptance_criteria: "旧包重放、撤回与恢复的验证证据"
+    acceptance_result: null
+  - id: K6-01
+    stage: K6
+    title: "按需扩展评审"
+    role: "项目负责人"
+    depends_on: []
+    required_gate: M4
+    authorization: pending
+    authorization_evidence: null
+    status: planned
+    planned_evidence: artifacts/K6/K6-01/expansion_case.md
+    observed_evidence: []
+    acceptance_criteria: "问题、质量、成本和权限可行性与批准范围"
+    acceptance_result: null

@@ -1,0 +1,8 @@
+﻿no FieldEvidence ACCEPTED True
+no ClaimEvidence ACCEPTED True
+cross-point derived design ACCEPTED True
+reported_by_others no original source ACCEPTED True
+redistributable no payload ACCEPTED True
+fixture planned_temperature unit %
+fixture observations [('design_time', 'reported'), ('post_reaction', 'reported'), ('in_reaction', 'reported'), ('design_time', 'derived')]
+fixture derivation {'output_ref': {'record_type': 'Observation', 'id': '6d80cf7e-1a66-55e1-a12e-3cf4829b92ea', 'revision_id': '908ae08c-e217-54af-b5cd-80ff6ec462b9'}, 'inputs': [{'input_ref': {'record_type': 'Observation', 'id': '237aa03a-d3ec-5fa5-923c-6e9ca47a4bad', 'revision_id': '38c7eb16-06eb-56c1-b758-70206f09e1f9'}, 'field_path': '/quantity/value', 'role': 'input'}], 'formula_id': 'synthetic-v1'}

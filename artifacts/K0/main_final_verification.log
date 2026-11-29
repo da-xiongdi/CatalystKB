@@ -1,0 +1,48 @@
+root: D:\work\CatalystKB; log driver: D:\work\CatalystKB\.venv\Scripts\python.exe
+$ uv python find --system --managed-python 3.12.13 [exit 0]
+C:\Users\dzy\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\python.exe
+$ uv lock --check --offline [exit 0]
+Resolved 12 packages in 0.70ms
+$ uv sync --locked --offline --python C:\Users\dzy\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\python.exe [exit 0]
+Using CPython 3.12.13 interpreter at: C:\Users\dzy\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\python.exe
+Creating virtual environment at: .venv\k0-final-tg5dva1w\env
+Resolved 12 packages in 1ms
+Installed 12 packages in 1.65s
+ + annotated-types==0.8.0
+ + catalystkb==0.1.0 (from file:///D:/work/CatalystKB)
+ + colorama==0.4.6
+ + iniconfig==2.3.1
+ + packaging==26.4
+ + pluggy==1.7.0
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pygments==2.21.0
+ + pytest==9.2.0
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+$ uv run --offline --no-sync python -c "import sys,sqlite3,catalystkb; print(sys.executable); print(sys.base_prefix); print(sys.version); print(sqlite3.sqlite_version); print(catalystkb.__file__)" [exit 0]
+D:\work\CatalystKB\.venv\k0-final-tg5dva1w\env\Scripts\python.exe
+C:\Users\dzy\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none
+3.12.13 (main, Mar 10 2026, 18:15:39) [MSC v.1944 64 bit (AMD64)]
+3.50.4
+D:\work\CatalystKB\src\catalystkb\__init__.py
+$ uv run --offline --no-sync python -m pytest -q -p no:cacheprovider [exit 0]
+..................................                                       [100%]
+34 passed in 1.89s
+$ uv run --offline --no-sync catalystkb offline-run --fixture D:\work\CatalystKB\tests\offline\fixtures --ir D:\work\CatalystKB\tests\offline\fixtures\ir.json --output D:\work\CatalystKB\artifacts\K0\K0-03\preview-final [exit 0]
+$ uv run --offline --no-sync catalystkb offline-run --fixture D:\work\CatalystKB\tests\offline\fixtures --ir D:\work\CatalystKB\tests\offline\fixtures\ir.json --output D:\work\CatalystKB\artifacts\K0\K0-03\preview-final [exit 0]
+$ uv run --offline --no-sync catalystkb offline-run --fixture D:\work\CatalystKB\tests\offline\fixtures --ir D:\work\CatalystKB\tests\offline\fixtures\ir.json --output D:\work\CatalystKB\.venv\k0-final-tg5dva1w\second [exit 0]
+same-path and independent output directories: byte-for-byte identical
+$ uv run --offline --no-sync catalystkb validate-preview D:\work\CatalystKB\artifacts\K0\K0-03\preview-final [exit 0]
+$ uv run --offline --no-sync catalystkb validate D:\work\CatalystKB\artifacts\K0\K0-03\preview-final\package [exit 0]
+source and lock SHA-256: {"uv.lock": "8972dc11faab251e3f00c2db09f384df656c691c799de7922fca5fc68730a0d2", "pyproject.toml": "7f34d145a55d34d38402ec9c3b1859b92938e1867c3df24c281c66578a2e4886", "src/catalystkb/cli.py": "5a51013e738921a4ab1eb9347e6af092c2cd5154ba4de8357994d14a71936e06", "src/catalystkb/offline.py": "8e6c9f0bb03eee6f1b057c2ab00eeb7c81950b2c4ff2acba4ad6d528e2d63e22", "src/catalystkb/contracts/__init__.py": "83d672b214f9a71913ac5850287d170396f2aac957b3b9bb5eeef76b4f5cbaf5", "tests/offline/test_offline.py": "f7c1de7b3f12a7a4ea2e6b67bb34ddbe61427bdb9ecaf01b2a70227e3be4a483"}
+fixture SHA-256: {"ir.json": "483638feba592cea3089245ee163000f94fb0d94f1903b0010e38db39368947b", "members.jsonl": "9c16265ee1cfb61cd33373e854d2b0214793164244c5f1e1d772a159b76a4e4b", "provider.json": "7a8849afa7cb1b977a93da77016b3a94c23c239400382dd73df99b087328e9d3", "vocab.json": "d2f16c826d395adc64bb425a5d1b75e2e1ed1330e252933095fcd13252465c57"}
+output SHA-256: {"audit.json": "b0c9558c251763547e9e7de24d157837577ba095a934d8c8406734b0f58e16a7", "candidates.jsonl": "d22fef97a291b12943b13d9545c564167fcccd09e9b92da69cfad5178ce3a97e", "ir.json": "2e69ed4f92b80a2709bd96c70cf7794fb69b5c1adec5d6f441acb62c5b08d528", "mapping.json": "cb1b5dab9816d68db94e9a5c5ca36b3089fe6c975225035e206de6a3144df099", "package/assets.jsonl": "a7b32472eac3be21dd11146d9e5cee588d3c0a42e755a707c596c7967c411d28", "package/claims.jsonl": "1f463d96503ff0a825a2c93767ee9ecd511d0f737828ed78fd1aefb2a0acc8f2", "package/evidence.jsonl": "c78740bc4ae787374abb8fee667c36248aceab2063192f65307a093598a88ab9", "package/experiments.jsonl": "b6f8ca38503f922fc29d327d8348bf9b794d9ba47993d96a562df6540cf9e42e", "package/manifest.json": "e5b5283bf63d93cce9ed253ec915b7846f77ed291b594da4f08e00600e357322", "package/materials.jsonl": "3194693a60ddfc6e140f530dcd91f55da7bf885baf8b4304fb36f694492ad733", "package/metrics.jsonl": "ec0cbc481167912f1a7a26f11089fca5b6289c0c571c8c31b3245aa2757c9b98", "package/observations.jsonl": "b459fae8b95d9396a5a1c6b1938fec0dc7d181721b3db9e99db771307eccdd68", "package/provenance.jsonl": "d31246903b31a28fe1b7b82a3920b9048758553883d2e85f0c1be61142911305", "package/sources.jsonl": "1876bfdf6cc5de87ce05f2ea47a1867bce6cac2fa267e909626a074b9cc31bc8", "package/vocab/vocab.json": "d2f16c826d395adc64bb425a5d1b75e2e1ed1330e252933095fcd13252465c57", "rejected.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+$ uv run --offline --no-sync catalystkb offline-run --fixture D:\work\CatalystKB\tests\offline\fixtures --ir D:\work\CatalystKB\.venv\k0-final-tg5dva1w\bad-ir.json --output D:\work\CatalystKB\.venv\k0-final-tg5dva1w\blocked [exit 1]
+{"command": "offline-run", "code": "schema_validation", "detail": [{"type": "greater_than_equal", "loc": ["evidence", 0, "fragments", 0, "physical_page"], "msg": "Input should be greater than or equal to 1"}]}
+$ uv run --offline --no-sync catalystkb validate D:\work\CatalystKB\.venv\k0-final-tg5dva1w\second\package [exit 1]
+{"command": "validate", "code": "ValueError", "detail": "member fingerprint mismatch"}
+$ uv run --offline --no-sync catalystkb offline-run --fixture D:\work\CatalystKB\.venv\k0-final-tg5dva1w\mixed --ir D:\work\CatalystKB\.venv\k0-final-tg5dva1w\mixed\ir.json --output D:\work\CatalystKB\.venv\k0-final-tg5dva1w\mixed-output [exit 0]
+$ uv run --offline --no-sync catalystkb validate-preview D:\work\CatalystKB\.venv\k0-final-tg5dva1w\mixed-output [exit 0]
+normal CLI retained 2 valid candidates and isolated invalid and duplicate ordinals 0, 2
+mixed input/output SHA-256: {"provider.json": "e60708cd2c3ecb5931e62cc1e3481a425f7102eb212a4cc8f0c603ae89b1b3a4", "rejected.jsonl": "50f74e8c6e4201a31667cec9b3febde7319cdc7a6ec4b9c92ae0a9f2dbf1f2f6", "audit.json": "12102453161e1f8c9a23f590371c5093f83f2a3bd9361bac5343a8fc1bd2ef91"}

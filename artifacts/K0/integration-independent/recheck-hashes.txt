@@ -1,0 +1,12 @@
+﻿
+Algorithm Hash                                                             Path                                                   
+--------- ----                                                             ----                                                   
+SHA256    8E6C9F0BB03EEE6F1B057C2AB00EEB7C81950B2C4FF2ACBA4AD6D528E2D63E22 D:\work\CatalystKB\src\catalystkb\offline.py           
+SHA256    5A51013E738921A4AB1EB9347E6AF092C2CD5154BA4DE8357994D14A71936E06 D:\work\CatalystKB\src\catalystkb\cli.py               
+SHA256    83D672B214F9A71913AC5850287D170396F2AAC957B3B9BB5EEEF76B4F5CBAF5 D:\work\CatalystKB\src\catalystkb\contracts\__init__.py
+SHA256    F7C1DE7B3F12A7A4EA2E6B67BB34DDBE61427BDB9ECAF01B2A70227E3BE4A483 D:\work\CatalystKB\tests\offline\test_offline.py       
+SHA256    37169C224E22E87939F5EB1ED45636CB4865BC24D6C89E4B3F2A7EF006A13FA6 D:\work\CatalystKB\tests\K0\test_contracts.py          
+SHA256    8972DC11FAAB251E3F00C2DB09F384DF656C691C799DE7922FCA5FC68730A0D2 D:\work\CatalystKB\uv.lock                             
+
+
+

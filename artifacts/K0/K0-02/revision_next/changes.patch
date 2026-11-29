@@ -1,0 +1,171 @@
+--- a/src/catalystkb/contracts/__init__.py
++++ b/src/catalystkb/contracts/__init__.py
+@@ -61,6 +61,7 @@
+         return self
+ 
+ class IR(Model):
++    ir_version: Literal['0.1'] = '0.1'
+     source_version_ref: Ref
+     evidence: tuple[IREvidence, ...] = Field(min_length=1)
+ 
+@@ -338,6 +339,9 @@
+     elif isinstance(value, BaseModel):
+         for name in type(value).model_fields:
+             yield from refs(getattr(value, name))
++    elif isinstance(value, dict):
++        for item in value.values():
++            yield from refs(item)
+     elif isinstance(value, (list, tuple)):
+         for x in value:
+             yield from refs(x)
+@@ -410,7 +414,7 @@
+         if member.record_type == 'Claim':
+             if member.parsed().assertion_type == 'reported_by_others':
+                 dependencies = [x.parsed() for x in members if x.record_type == 'SourceDependency']
+-                if not any((key(dep.target_ref) == member.ref() for dep in dependencies)):
++                if not any(key(dep.target_ref) == member.ref() and dep.source_version_ref != member.parsed().source_version_ref for dep in dependencies):
+                     raise ValueError('reported claim lacks original source')
+             edges = [x.parsed() for x in members if x.record_type == 'ClaimEvidence']
+             if not any((key(edge.claim_ref) == member.ref() for edge in edges)):
+@@ -426,11 +430,20 @@
+         inputs = {entry.role: index[key(entry.input_ref)].parsed() for entry in derivation.inputs}
+         if set(inputs) != {'conversion', 'selectivity'}:
+             raise ValueError('yield input roles')
++        if len({key(entry.input_ref) for entry in derivation.inputs}) != 2:
++            raise ValueError('yield inputs must be distinct')
+         a, b = (inputs['conversion'], inputs['selectivity'])
++        if (index[key(a.metric_ref)].parsed().name != 'conversion'
++                or index[key(b.metric_ref)].parsed().name != 'selectivity'
++                or index[key(output.metric_ref)].parsed().name != 'yield'):
++            raise ValueError('metric does not match formula role')
+         if any((x.point_ref != output.point_ref or x.window != output.window or x.denominator != 'carbon' for x in (a, b))) or output.denominator != 'carbon':
+             raise ValueError('incompatible point, window or denominator')
+         if any((x.quantity.value is None or x.quantity.raw_unit != '%' for x in (a, b, output))):
+             raise ValueError('yield requires percent values')
++        if any(x.quantity.value_kind != 'exact' or x.quantity.normalization_status != 'as_reported'
++               or not Decimal(0) <= x.quantity.value <= Decimal(100) for x in (a, b, output)):
++            raise ValueError('yield requires exact as-reported percentages from 0 to 100')
+         if output.quantity.value != a.quantity.value * b.quantity.value / Decimal(100):
+             raise ValueError('yield value mismatch')
+     elif derivation.formula_id == 'synthetic_identity_v1':
+@@ -440,6 +453,8 @@
+         if entry.input_ref.record_type != 'ConditionPoint' or entry.field_path != '/planned_temperature':
+             raise ValueError('identity requires planned temperature')
+         point = index[key(entry.input_ref)].parsed()
++        if entry.role != 'input' or any(q.raw_unit != 'K' or q.value_kind != 'exact' or q.normalization_status != 'as_reported' for q in (point.planned_temperature, output.quantity)):
++            raise ValueError('identity requires exact as-reported Kelvin and input role')
+         if output.point_ref != entry.input_ref or output.quantity.value != point.planned_temperature.value:
+             raise ValueError('identity value mismatch')
+     else:
+@@ -524,7 +539,7 @@
+     return True
+ 
+ def claim_sources_allowed(members: list[Member], claim_ref: Ref, allowed_sources: set[UUID], cutoff: str):
+-    """Check claim owner, every evidence edge, and recursive source dependencies."""
++    """Check claim, direct and edge evidence, assets and recursive dependencies."""
+     from datetime import date
+     index = validate_closure(members)
+     typed(claim_ref, 'Claim')
+@@ -533,36 +548,41 @@
+     for member in members:
+         if member.record_type == 'SourceDependency':
+             dependency = member.parsed()
+-            dependencies.setdefault(key(dependency.target_ref), []).append(dependency.source_version_ref)
++            dependencies.setdefault(key(dependency.target_ref), []).append((member.ref(), dependency.source_version_ref))
+     active = set()
+-
++    def check_target(target):
++        if target in active:
++            raise ValueError('source dependency cycle')
++        active.add(target)
++        for dependency_key, upstream in dependencies.get(target, []):
++            check_target(dependency_key)
++            check_source(upstream)
++        active.remove(target)
+     def check_source(reference):
+         k = key(reference)
+-        if k in active:
+-            raise ValueError('source cycle')
+-        active.add(k)
+-        source_version = index[k].parsed()
++        version = index[k].parsed()
+         try:
+-            published = date.fromisoformat(source_version.available_date)
++            published = date.fromisoformat(version.available_date)
+         except (ValueError, TypeError):
+             raise ValueError('unknown source date')
+         if reference.id not in allowed_sources or published > deadline:
+             raise ValueError('source outside scope or cutoff')
+-        for upstream in dependencies.get(k, []):
+-            check_source(upstream)
+-        active.remove(k)
++        check_target(k)
++    def check_evidence(reference):
++        check_target(key(reference))
++        evidence = index[key(reference)].parsed()
++        check_target(key(evidence.asset_ref))
++        asset = index[key(evidence.asset_ref)].parsed()
++        check_source(asset.source_version_ref)
+     claim = index[key(claim_ref)].parsed()
++    check_target(key(claim_ref))
+     check_source(claim.source_version_ref)
+-    for upstream in dependencies.get(key(claim_ref), []):
+-        check_source(upstream)
++    check_evidence(claim.evidence_ref)
+     for member in members:
+         if member.record_type == 'ClaimEvidence':
+             edge = member.parsed()
+             if edge.claim_ref == claim_ref:
+-                evidence = index[key(edge.evidence_ref)].parsed()
+-                asset = index[key(evidence.asset_ref)].parsed()
+-                check_source(asset.source_version_ref)
+-                for upstream in dependencies.get(key(edge.evidence_ref), []):
+-                    check_source(upstream)
++                check_target(member.ref())
++                check_evidence(edge.evidence_ref)
+     return True
+ MEMBER_FILES = {'Source': 'sources.jsonl', 'SourceVersion': 'sources.jsonl', 'Asset': 'assets.jsonl', 'Sample': 'materials.jsonl', 'SampleState': 'materials.jsonl', 'ReactionTest': 'experiments.jsonl', 'ConditionPoint': 'experiments.jsonl', 'MetricDefinition': 'metrics.jsonl', 'Observation': 'observations.jsonl', 'Derivation': 'observations.jsonl', 'Claim': 'claims.jsonl', 'ClaimEvidence': 'claims.jsonl', 'Evidence': 'evidence.jsonl', 'FieldEvidence': 'evidence.jsonl', 'SourceDependency': 'provenance.jsonl'}
+--- a/tests/K0/test_contracts.py
++++ b/tests/K0/test_contracts.py
+@@ -194,3 +194,41 @@
+         validate_closure(replace(ms, get(ms, 'Sample'), bad))
+     with pytest.raises(ValidationError):
+         KnowledgeCandidate(predicate='x', condition_status='explicit', condition_context=None, stance='support')
++
++
++def test_yield_rejects_role_alias_and_invalid_percentage():
++    ms=load()
++    derivation=get(ms,'Derivation')
++    data=derivation.model_dump(mode='json')
++    data['payload']['inputs'][1]['input_ref']=data['payload']['inputs'][0]['input_ref']
++    with pytest.raises(ValueError):
++        validate_closure(replace(ms,derivation,Member.model_validate(data)))
++    a=get(ms,'Observation',0)
++    for value,kind,status in [('101','exact','as_reported'),('20','approx','as_reported'),('20','exact','normalized')]:
++        quantity=a.parsed().quantity.model_dump(mode='json')
++        quantity.update(value=value,value_kind=kind,normalization_status=status)
++        with pytest.raises(ValueError):
++            validate_closure(replace(ms,a,change(a,quantity=quantity)))
++    metric=get(ms,'MetricDefinition',0)
++    with pytest.raises(ValueError):
++        validate_closure(replace(ms,metric,change(metric,name='selectivity')))
++
++
++def test_availability_refs_identity_and_evidence_dependencies():
++    ms=load(); point=get(ms,'ConditionPoint'); data=point.model_dump(mode='json')
++    data['payload']['field_availability']['/planned_temperature']['evidence_ref']['revision_id']=str(uuid.uuid4())
++    with pytest.raises(ValueError): validate_closure(replace(ms,point,Member.model_validate(data)))
++    data=point.model_dump(mode='json'); data['payload']['planned_temperature']['raw_unit']='%'
++    with pytest.raises(ValueError): validate_closure(replace(ms,point,Member.model_validate(data)))
++    claim=get(ms,'Claim'); asset=get(ms,'Asset'); dep=get(ms,'SourceDependency'); sources={m.id for m in ms if m.record_type=='SourceVersion'}
++    indirect=change(dep,target_ref=ref(asset).model_dump(mode='json'))
++    amended=replace(ms,dep,indirect)
++    assert claim_sources_allowed(amended,ref(claim),sources,'2022-01-01')
++    with pytest.raises(ValueError): claim_sources_allowed(amended,ref(claim),{get(ms,'SourceVersion').id},'2022-01-01')
++
++
++def test_reported_claim_cannot_cite_itself_as_original():
++    ms=load(); claim=get(ms,'Claim'); dep=get(ms,'SourceDependency')
++    quoted=change(claim,assertion_type='reported_by_others')
++    same=change(dep,target_ref=ref(claim).model_dump(mode='json'),source_version_ref=ref(get(ms,'SourceVersion')).model_dump(mode='json'))
++    with pytest.raises(ValueError): validate_closure(replace(replace(ms,claim,quoted),dep,same))

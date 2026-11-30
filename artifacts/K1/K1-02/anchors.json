@@ -1,0 +1,70 @@
+{
+  "status": "工程定位草案，科研内容待用户人工回查",
+  "page_convention": "PDF 为文件内一基物理页；DOCX 为 word/document.xml 正文子元素序号",
+  "assets": {
+    "A01": {
+      "sha256": "213b83bcbe97c1ad3acb2cefbf39778608fab790038a4b26c55d8903a2bebf05",
+      "pages": 14,
+      "anchors": [
+        {"id": "A01-G1", "kind": "caption", "page": 4, "pattern": "^Fig\\. 1\\."},
+        {"id": "A01-T1", "kind": "table", "page": 11, "pattern": "^Table 1\\s*$", "words": 0},
+        {"id": "A01-N1", "kind": "footnote", "page": 11, "pattern": "^\\[a\\]"},
+        {"id": "A01-S1", "kind": "si", "page": 13, "pattern": "Supplementary data", "words": 4}
+      ],
+      "cross_page": "p9–p10 有 Table 1 正文引用；p11 有表题、表体与注。相邻页引用需要与实际表片段区分。尚无确认的跨页正例。",
+      "si": "p13 Appendix 段落；本轮无获准 SI 附件。"
+    },
+    "A02": {
+      "sha256": "8cb2d93282eea9a847d67f445e638a199b540dabc12c264e783f535f089dbb2b",
+      "parent_asset": "A04",
+      "anchors": [
+        {"id": "A02-S1", "kind": "si", "body": 1, "pattern": "^Supplementary material"},
+        {"id": "A02-G1", "kind": "caption", "body": 6, "pattern": "^Fig\\.\\s*S1"},
+        {"id": "A02-T1", "kind": "table", "body": 8, "table_body": 9, "rows": 7, "cols": 5, "pattern": "^Table S1"},
+        {"id": "A02-N1", "kind": "footnote", "body": 3, "footnote_id": "1"}
+      ],
+      "cross_page": "OOXML 正文中未发现显式或上次渲染分页标记。按照表节点与行列回查，实际分页随渲染环境。",
+      "si": "A04 获准 DOCX SI。正文标题、图和表均以原始 OOXML 位置回查。"
+    },
+    "A03": {
+      "sha256": "78617b507722d7564f22078812f3421398a366444b24de44047ed9340c555aaa",
+      "pages": 11,
+      "printed_start": 8677,
+      "anchors": [
+        {"id": "A03-T1", "kind": "table", "page": 3, "pattern": "^Table 1\\.", "rows": 5, "cols": 3},
+        {"id": "A03-G1", "kind": "caption", "page": 4, "pattern": "^Figure 1\\."},
+        {"id": "A03-S1", "kind": "si", "page": 9, "pattern": "Supporting Information", "words": 0},
+        {"id": "A03-L1", "kind": "si-link", "page": 9, "pattern": "\\.pdf(?:$|[?#])"}
+      ],
+      "cross_page": "候选 Table 1 结构位于 p3；未确认跨页正例。",
+      "footnote": "本轮未冻结单独的表脚注正例；p9 Notes 为栏目。",
+      "si": "p9 Associated Content；源 PDF 有指向独立 SI PDF 的链接。只核对定位，未读取链接目标。"
+    },
+    "A04": {
+      "sha256": "be41e17868ddae3f7b3af8bbb74be8da2bd970a084261375346fc6a2ac61d396",
+      "pages": 14,
+      "anchors": [
+        {"id": "A04-S1", "kind": "si", "page": 1, "pattern": "electronic supplementary material"},
+        {"id": "A04-L1", "kind": "si-link", "page": 1, "pattern": "figshare|suppl"},
+        {"id": "A04-G1", "kind": "caption", "page": 4, "pattern": "^Figure 1\\."},
+        {"id": "A04-T1", "kind": "table", "page": 4, "pattern": "^Table 1\\.", "rows": 4, "cols": 5},
+        {"id": "A04-N1", "kind": "footnote", "page": 4, "pattern": "^a\\s*$", "next": true},
+        {"id": "A04-T3", "kind": "table", "page": 11, "pattern": "^Table 3\\.", "rows": 15, "cols": 9},
+        {"id": "A04-S2", "kind": "si", "page": 12, "pattern": "electronic supplementary material", "words": 0}
+      ],
+      "cross_page": "Table 3 p11 有表题与表体，p12 正文引用不能作续表；Table 1 与 Table 2 候选表体分别位于 p4 和 p8。未确认跨页正例。",
+      "si": "p1 前置信息及 p12 正文末段引用；本地获准关联 A02。"
+    },
+    "A05": {
+      "sha256": "14ac5404b7809414c31ccda771633dc80df855c8f7eddfcaa402e2e7001d22b9",
+      "pages": 9,
+      "anchors": [
+        {"id": "A05-N1", "kind": "footnote", "page": 1, "pattern": "^\\*\\s*Corresponding author", "words": 0},
+        {"id": "A05-G1", "kind": "caption", "page": 3, "pattern": "^Fig\\. 1\\."},
+        {"id": "A05-S0", "kind": "control", "page": 8, "pattern": "^Data Availability", "words": 0}
+      ],
+      "cross_page": "本轮未定位具编号的正文表或跨页表。",
+      "si": "p8 Data Availability 为负向对照，不计作 SI 定位。未定位本轮可回查的 SI。"
+    }
+  }
+}

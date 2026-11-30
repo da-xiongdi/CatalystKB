@@ -1,5 +1,5 @@
 schema_version: "0.1"
-as_of: "2026-11-29"
+as_of: "2026-11-30"
 phase: K1
 planning_handoff:
   status: done
@@ -104,18 +104,22 @@ tasks:
     acceptance_result: "主 Agent 复核候选元数据、质量与 K1 草案及冻结对齐后验收。真实资产许可和覆盖未核验。"
   - id: K1-01
     stage: K1
-    title: "文献登记与本地存档"
-    role: "文献执行人"
+    title: "Zotero 文献登记、只读引用与获准冻结"
+    role: "主 Agent 集成、文献适配执行与独立审核"
     depends_on: []
     required_gate: M0
     authorization: approved
-    authorization_evidence: docs/decision_log.md#k1-执行授权
-    status: blocked
-    planned_evidence: artifacts/K1/K1-01/registration.md
+    authorization_evidence: docs/decision_log.md#k1-zotero-文献来源调整
+    status: done
+    planned_evidence: artifacts/K1/K1-01/acceptance.md
     observed_evidence:
       - artifacts/K1/K1-01/registration.md
-    acceptance_criteria: "合法来源、哈希、版本及附件去重证据"
-    acceptance_result: "已核查候选公开元数据。待首批资产用途、保管及人工复核责任核准，原件登记和哈希验证待执行。"
+      - artifacts/K1/K1-01/acceptance.md
+      - artifacts/K1/K1-01/independent_review.md
+      - docs/reviews/K1_agent_execution_log.md
+      - docs/decision_log.md#k1-01-用户验收与-k1-02-本轮范围
+    acceptance_criteria: "指定 Zotero 分类及获准子分类只读实测；逐资产许可、主文/SI 关系、哈希、稳定身份、修订、去重、增量重跑与 K1-02 输入证据；人工回查责任明确并由用户或获准机制验收。"
+    acceptance_result: "2026-11-30 用户验收 K1-01，并明确由本人负责科研内容人工回查。已登记 4 条文献和 5 个科研附件，复跑无变更，已校验 K1-02 输入及修订重放。独立 PDF SI 许可待核。"
   - id: K1-02
     stage: K1
     title: "解析器对比"
@@ -124,11 +128,19 @@ tasks:
     required_gate: M0
     authorization: approved
     authorization_evidence: docs/decision_log.md#k1-执行授权
-    status: planned
+    status: done
     planned_evidence: artifacts/K1/K1-02/parser_comparison.md
-    observed_evidence: []
+    observed_evidence:
+      - artifacts/K1/K1-01/acceptance.md#真实验证
+      - artifacts/K1/K1-02/parser_comparison.md
+      - artifacts/K1/K1-02/anchors.json
+      - artifacts/K1/K1-02/environment_and_runs.md
+      - artifacts/K1/K1-02/model_hashes.json
+      - artifacts/K1/K1-02/run_results.md
+      - artifacts/K1/K1-02/independent_review.md
+      - artifacts/K1/K1-02/acceptance.md
     acceptance_criteria: "候选解析器环境、页表图定位及全量诊断"
-    acceptance_result: null
+    acceptance_result: "2026-11-30 主 Agent 按用户委托验收本批本地解析器对比。15 项正式运行和输出哈希通过复核，各解析器覆盖 48/48 个 PDF 物理页，DOCX 单列。复跑原生和 Docling 各五项，定位结果一致。评分器失败退出码已修复并复验，49 项项目回归通过。K1-03 采用 Docling 主结构及原生 PDF 旁证。跨页续表正例未覆盖，科研内容由用户人工回查。"
   - id: K1-03
     stage: K1
     title: "Document IR 验证"

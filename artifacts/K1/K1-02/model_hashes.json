@@ -1,0 +1,171 @@
+{
+  "docling": [
+    {
+      "file": "docling-project--docling-layout-heron/.gitattributes",
+      "bytes": 1519,
+      "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+    },
+    {
+      "file": "docling-project--docling-layout-heron/config.json",
+      "bytes": 3268,
+      "sha256": "fdea30805ce2f5666b147fca941dcdd27ad468e27d6ed21902207d3da056a97d"
+    },
+    {
+      "file": "docling-project--docling-layout-heron/docling_heron_400.png",
+      "bytes": 96925,
+      "sha256": "e7f78610372b32a7938e480d2c7fa1c3037ee170bd82282a5bd026232f6e6f9e"
+    },
+    {
+      "file": "docling-project--docling-layout-heron/model.safetensors",
+      "bytes": 171658996,
+      "sha256": "00333a43451945aaf89db8ca9c0a17e75d1537c17db60fdb91aa95f4c7929e0c"
+    },
+    {
+      "file": "docling-project--docling-layout-heron/preprocessor_config.json",
+      "bytes": 444,
+      "sha256": "cd38cd59999e7a95d68e487fbe5132df3d4e5c32a0836add57e6126ba0c4eaf1"
+    },
+    {
+      "file": "docling-project--docling-layout-heron/README.md",
+      "bytes": 3219,
+      "sha256": "175700839bc7808eac6af1d0c23e4f483606ab2276fe01122f4093e61a1a65b6"
+    },
+    {
+      "file": "docling-project--docling-layout-heron-onnx/.gitattributes",
+      "bytes": 1519,
+      "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+    },
+    {
+      "file": "docling-project--docling-layout-heron-onnx/config.json",
+      "bytes": 878,
+      "sha256": "c6e67b6cdf64fa245779d0409bb994aa96e8c1790e15ec07a65843628e232180"
+    },
+    {
+      "file": "docling-project--docling-layout-heron-onnx/model.onnx",
+      "bytes": 171220471,
+      "sha256": "59c81a3a2923042d85034ffc487f8f47e4854117e879aef89b2b9f728fb4922a"
+    },
+    {
+      "file": "docling-project--docling-layout-heron-onnx/preprocessor_config.json",
+      "bytes": 445,
+      "sha256": "54d086cf0d7d371f7fac36e5d3a0dae31e211298affc816106cc376506799d58"
+    },
+    {
+      "file": "docling-project--docling-layout-heron-onnx/README.md",
+      "bytes": 294,
+      "sha256": "48de0f07390f6823a225ce8aab348e7b57408534b56b71f1433ed6280456597f"
+    },
+    {
+      "file": "docling-project--docling-models/.gitattributes",
+      "bytes": 1905,
+      "sha256": "360aba3ff7ce75396f13f0a77925fe9e79997e8d4bac064595ebb00c82700386"
+    },
+    {
+      "file": "docling-project--docling-models/.gitignore",
+      "bytes": 5180,
+      "sha256": "b44b404189eaff3631c470946e7350c2e88cead304d332a8ad50325e6f56e95d"
+    },
+    {
+      "file": "docling-project--docling-models/config.json",
+      "bytes": 41,
+      "sha256": "9c34024dc28ff47b75818f415e769809798c29bf9bde6f2ccc63a4acb62396d9"
+    },
+    {
+      "file": "docling-project--docling-models/model_artifacts/tableformer/accurate/tableformer_accurate.safetensors",
+      "bytes": 212758388,
+      "sha256": "2a7d6c924b3cd12fb99a09280ca9c33a89c5d60b93253617d2e088c1a40374d9"
+    },
+    {
+      "file": "docling-project--docling-models/model_artifacts/tableformer/accurate/tm_config.json",
+      "bytes": 7060,
+      "sha256": "984e122ceb8ccf84d84c9d2882f6f2302a44b4f1e577babd6289892c36f3cffd"
+    },
+    {
+      "file": "docling-project--docling-models/model_artifacts/tableformer/fast/tableformer_fast.safetensors",
+      "bytes": 145453276,
+      "sha256": "3119563aab5a7c96fda4d621119b63fd8806272b86c30936d15507616422f718"
+    },
+    {
+      "file": "docling-project--docling-models/model_artifacts/tableformer/fast/tm_config.json",
+      "bytes": 7060,
+      "sha256": "dca6762508dddfae6d57d6cb4ef822c6000119dff0f3b6489db7413118c2622a"
+    },
+    {
+      "file": "docling-project--docling-models/README.md",
+      "bytes": 3413,
+      "sha256": "d17f233378eff1240b623b36da76ee8b40afcca05d505949713bf03f7e00822a"
+    }
+  ],
+  "mineru": [
+    {
+      "file": ".mineru_files.json",
+      "bytes": 716,
+      "sha256": "727b2158309cafa083c2020fcacf8ea806bf633e6551dc585af23e04858f3eba"
+    },
+    {
+      "file": "Layout/PP-DocLayoutV2/inference.onnx",
+      "bytes": 213963712,
+      "sha256": "cd540dc296ff3115fe78efa65b68501e6a8dc74b198acc9834a725ffaa095aac"
+    },
+    {
+      "file": "Layout/PP-DocLayoutV2/inference.yml",
+      "bytes": 1482,
+      "sha256": "93100e0fb2cd76b9d246a853deea85e191d8333b2cfca7be76e82e4c4ebfa819"
+    },
+    {
+      "file": "MFR/pp_formulanet_plus_m/PP-FormulaNet_plus-M.onnx",
+      "bytes": 591263297,
+      "sha256": "20a32595c2b30282dcd069e6295e9fad96115697beb66acb9b681b814006d193"
+    },
+    {
+      "file": "MFR/pp_formulanet_plus_m/PP-FormulaNet_plus-M_inference.yml",
+      "bytes": 2244564,
+      "sha256": "87b5f3d7f2b2fe553627d77b37f496608ca150ebd0ef62d362591edca47b5538"
+    },
+    {
+      "file": "OCR/paddleocr/ch_PP-OCRv6_small_rec_infer.onnx",
+      "bytes": 21159378,
+      "sha256": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634"
+    },
+    {
+      "file": "OCR/paddleocr/ch_PP-OCRv6_small_rec_inference.yml",
+      "bytes": 150752,
+      "sha256": "c0541b06832948d7d3052e9ac6b572c6063d79ecd800493f4ec14d1b901c16d7"
+    },
+    {
+      "file": "OCR/paddleocr/ch_PP-OCRv6_tiny_det_infer.onnx",
+      "bytes": 1780590,
+      "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8"
+    },
+    {
+      "file": "OCR/paddleocr/ch_PP-OCRv6_tiny_det_inference.yml",
+      "bytes": 1068,
+      "sha256": "a1fa68ab31e29252936328e728633180908f997023d9eacb81f175e326676554"
+    },
+    {
+      "file": "OCR/paddleocr/seal_PP-OCRv4_det_infer.onnx",
+      "bytes": 4769171,
+      "sha256": "3e190df84542c2756975febe8f73603b587a23c7f7badfdd3fc8a986540d5bc0"
+    },
+    {
+      "file": "OCR/paddleocr/seal_PP-OCRv4_det_inference.yml",
+      "bytes": 711,
+      "sha256": "e5b8dd5a727602bdd526d9db152cc767bc761198c453460df7c8f7ae59d2ea3c"
+    },
+    {
+      "file": "Table/PP-LCNet_x1_0_table_cls.onnx",
+      "bytes": 6776877,
+      "sha256": "c84bf1d79c1c74d534b5b12adb14dd12151c42f7ae3e4be4f1042b830f80b949"
+    },
+    {
+      "file": "Table/slanet-plus.onnx",
+      "bytes": 7758650,
+      "sha256": "f74953de6868a1da7117407ef3a51ff877a97bad72e9368a857c8c274e1f5d69"
+    },
+    {
+      "file": "Table/unet.onnx",
+      "bytes": 8335007,
+      "sha256": "0ea48d3a17e35ef5c2e498a5e799566073234d39b1079ca21d9f4fafe73c6d20"
+    }
+  ]
+}

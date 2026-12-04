@@ -439,7 +439,9 @@ class LiteratureRegistry:
                 (_id(provider, library, 'scope', scope),))
             return [json.loads(payload) | {'observed_at': date} for date, payload in rows]
 
-    def parser_inputs(self, provider: str, library: str, scope: str, revision: str | None = None) -> list[dict]:
+    def parser_inputs(self, provider: str, library: str, scope: str, revision: str | None = None,
+                      *, isolate: bool = False,
+                      selection: set[tuple[str, str]] | None = None) -> list[dict]:
         """Resolve current approved assets, verifying bytes before parser handoff."""
         with closing(self._connect(write=False)) as db:
             latest = self._current(db, _id(provider, library, 'scope', scope))
@@ -456,11 +458,20 @@ class LiteratureRegistry:
                 raise ValueError('asset is no longer selected in the requested scope')
         inputs = []
         for entry in entries:
-            if entry['kind'] != 'asset' or entry['state'] != 'available':
+            if entry['kind'] != 'asset':
+                continue
+            if selection is not None and (entry['item_key'], entry['attachment_key']) not in selection:
+                continue
+            if entry['state'] != 'available':
+                if isolate:
+                    inputs.append(entry)
                 continue
             path = self.directory / 'frozen' / entry['sha256'] if entry.get('frozen') else Path(entry['path'])
             observation = _file_observation(SourceAttachment('', '', None, path.absolute()), hash_file=True)
             if observation['state'] != 'available' or observation['sha256'] != entry['sha256']:
+                if isolate:
+                    inputs.append(entry | {'state': 'input_unavailable_or_changed'})
+                    continue
                 raise ValueError('parser input is unavailable or differs from its recorded digest')
             inputs.append(entry | {'path': observation['path']})
         return inputs

@@ -1,6 +1,6 @@
 schema_version: "0.1"
-as_of: "2026-11-30"
-phase: K1
+as_of: "2026-12-04"
+phase: K5
 planning_handoff:
   status: done
   evidence: docs/decision_log.md#k0-执行授权
@@ -19,24 +19,42 @@ gates:
   - id: M1
     title: "真实文献与解析可用"
     task_dependencies: ["K1-01","K1-02","K1-03"]
-    status: pending
-    approval_evidence: null
+    status: done
+    approval_evidence: docs/decision_log.md#k1-03-与-m1-用户验收
+    submission_evidence: artifacts/K1/M1_acceptance.md
   - id: M2
     title: "真实双通道原型"
     task_dependencies: ["K2-02","K3-02"]
-    status: pending
-    approval_evidence: null
+    required_evidence: "获准 Codex 科研原型两通道运行、双向原文核验、纠错复验与失败范围，开发抽检按路线口径"
+    status: done
+    approval_evidence: docs/decision_log.md#m2-用户验收
+    preflight_evidence: artifacts/M2/real_pilot_preflight.md
+    submission_evidence: artifacts/M2/M2_acceptance.md
   - id: M3
     title: "独立质量审查"
     task_dependencies: ["K4-02","K4-03"]
-    status: pending
-    approval_evidence: null
+    required_evidence: "按 m3-model-crosscheck-0.1 执行跨模型独立原文核对、确定性核验和纠错复验，提交抽检范围、全分母、成本、查询及隔离回归和已验证的自动放行用途"
+    status: done
+    approval_evidence: docs/decision_log.md#m3-限定验收
+    submission_evidence: artifacts/K4/M3_acceptance.md
   - id: M4
     title: "正式发布、Cat_AI 联合读取和重放"
     task_dependencies: ["K5-01","K5-02","K5-03"]
     required_evidence: "Cat_AI 实际读取获准版本包的双方联调记录，包括 release_id、消费结果与来源隔离核对"
     status: pending
     approval_evidence: null
+    local_review_authorization_evidence: docs/decision_log.md#k5-03-验收与-m4-本地准入评审授权
+    local_review_status: in_review
+    candidate_validation_status: in_review
+    candidate_validation_authorization_evidence: docs/decision_log.md#2026-12-04-k5-02-复验验收与-m4-首候选本地验证授权
+    candidate_validation_submission: artifacts/K5/M4/local_admission_review.md#2026-12-04-首候选本地准入送验
+    candidate_validation_evidence: artifacts/K5/M4/candidate-20261204-final/candidate_verification.json
+    candidate_release_id: "06700027-ddfc-5ada-918f-2c30cfe44e51"
+    candidate_manifest_sha256: "02db1b2aac8bc22e019aceb28e5e7e41f976e906b026d89430ecf61bb9eca2be"
+    candidate_validation_result: "2026-12-04 已提交首候选本地准入验收。Cat_AI 回读 546 个成员，接收 K2 32、K3 19，全部限本地探索。87 条证据修订由 CatalystKB 本机回查并经消费端逐项绑定。21 项拒收、回滚及合成反例通过，重复导入、合成更正、撤回、历史重放、检查点恢复和反馈回执通过。88/294 项回归通过，项目 API 调用 0。正式门禁仍待生产策略、权限及发布授权评审。"
+    submission_evidence: artifacts/K5/M4/local_admission_review.md
+    local_review_verification_evidence: artifacts/K5/M4/local_review_verification.json
+    local_review_result: "2026-12-03 已提交用户审阅。K5-01 至 K5-03 本地交付均已验收。固定 0.2-local 包实导、来源与用途隔离、拒收及回滚通过，合成更正、撤回、恢复与历史重放通过。本轮复跑和原始/复跑库只读对照一致，项目 API 调用 0。M4 待正式候选包及双方契约、质量策略与受众许可冻结、同版实导和生产适用的生命周期证据，保持 pending。K6-01 按独立授权执行。"
 tasks:
   - id: K0-01
     stage: K0
@@ -149,141 +167,212 @@ tasks:
     required_gate: M0
     authorization: approved
     authorization_evidence: docs/decision_log.md#k1-执行授权
-    status: planned
+    status: done
     planned_evidence: artifacts/K1/K1-03/ir_validation.md
-    observed_evidence: []
-    acceptance_criteria: "契约和真实正文/SI 回查记录"
-    acceptance_result: null
+    observed_evidence:
+      - artifacts/K1/K1-03/ir_validation.md
+      - artifacts/K1/K1-03/independent_review.md
+      - artifacts/K1/M1_acceptance.md
+      - artifacts/K1/M1_acceptance.md#必要人工抽检
+      - docs/decision_log.md#k1-03-与-m1-用户验收
+    acceptance_criteria: "获准正文/SI 到版本化 IR 的正常入口、证据定位、全分母诊断、失败隔离及版本重放，独立工程复验和有界科研抽检记录"
+    acceptance_result: "2026-11-30 用户正式验收 K1-03 和 M1。Document IR 0.2、定位 k1-source-1。5/5 资产、48/48 PDF 页、22/22 固定探针、53/53 图像、225/225 DOCX 源节点与全批重放在声明容差内通过。A04 物理第 11 页表 3 两条 CuZnZr 记录及 IR 对应行人工抽检通过，2、5 MPa 分别对应零基第 1、2 行。其余范围见 M1 综合材料。"
   - id: K2-01
     stage: K2
     title: "实验候选提取"
     role: "实验数据执行人"
     depends_on: []
     required_gate: M1
-    authorization: pending
-    authorization_evidence: null
-    status: planned
+    authorization: approved_codex_pilot
+    authorization_evidence: docs/decision_log.md#k2k3-codex-科研原型执行授权
+    status: done
     planned_evidence: artifacts/K2/K2-01/experimental_candidates.md
-    observed_evidence: []
-    acceptance_criteria: "样品、合成、工况及性能候选和证据"
-    acceptance_result: null
+    observed_evidence:
+      - artifacts/K2/K2-01/experimental_candidates.md
+      - artifacts/K2/K2-01/offline_run.json
+      - artifacts/M2/real_pilot_preflight.md
+      - artifacts/M2/M2_acceptance.md
+    acceptance_criteria: "薄 provider、共享来源内身份与证据索引，Luna 产出样品、合成、工况和性能候选"
+    acceptance_result: "Luna 从冻结真实片段提取 7 条候选。结构修订后保留 5/5 指定数据行全列、两条稳定性记录及各自证据身份。项目 API 请求 0。"
   - id: K2-02
     stage: K2
     title: "实验身份和指标治理"
     role: "实验数据审核人"
     depends_on: ["K2-01"]
     required_gate: M1
-    authorization: pending
-    authorization_evidence: null
-    status: planned
+    authorization: approved_codex_pilot
+    authorization_evidence: docs/decision_log.md#k2k3-codex-科研原型执行授权
+    status: done
     planned_evidence: artifacts/K2/K2-02/experimental_validation.md
-    observed_evidence: []
-    acceptance_criteria: "消歧、单位、派生与采样窗口验证"
-    acceptance_result: null
+    observed_evidence:
+      - artifacts/K2/K2-02/experimental_validation.md
+      - docs/reviews/K2_K3_independent_review.md
+      - artifacts/M2/real_pilot_preflight.md
+      - docs/reviews/K2_K3_responses_independent_review.md
+      - artifacts/M2/M2_acceptance.md
+    acceptance_criteria: "原文和候选双向验证实验组覆盖、消歧、单位、派生与采样窗口，修正后按新修订复验"
+    acceptance_result: "独立原文双向核验首轮 6 支持、1 未决。修订后复验 7/7 支持，12 个覆盖、1 个上下文、0 个遗漏。保留来源归属、空速、指标定义、精确采样窗口和样品实例的未决范围。"
   - id: K3-01
     stage: K3
     title: "条件化知识候选提取"
     role: "知识执行人"
     depends_on: []
     required_gate: M1
-    authorization: pending
-    authorization_evidence: null
-    status: planned
+    authorization: approved_codex_pilot
+    authorization_evidence: docs/decision_log.md#k2k3-codex-科研原型执行授权
+    status: done
     planned_evidence: artifacts/K3/K3-01/knowledge_candidates.md
-    observed_evidence: []
-    acceptance_criteria: "条件、主体和证据完整候选"
-    acceptance_result: null
+    observed_evidence:
+      - artifacts/K3/K3-01/knowledge_candidates.md
+      - artifacts/K2/K2-01/offline_run.json
+      - artifacts/M2/real_pilot_preflight.md
+      - artifacts/M2/M2_acceptance.md
+    acceptance_criteria: "复用共享 IR、身份和 provider，以 Luna 产出带主体、条件、作者立场与证据的候选"
+    acceptance_result: "Luna 从真实片段重提 9 条条件化候选与上下文，按独立 Luna 核验补 4 条表格观察。当前修订共 13 条，保留原文条件、归属、立场及未决单位。"
   - id: K3-02
     stage: K3
     title: "知识治理与反例"
     role: "知识审核人"
     depends_on: ["K3-01"]
     required_gate: M1
-    authorization: pending
-    authorization_evidence: null
-    status: planned
+    authorization: approved_codex_pilot
+    authorization_evidence: docs/decision_log.md#k2k3-codex-科研原型执行授权
+    status: done
     planned_evidence: artifacts/K3/K3-02/knowledge_validation.md
-    observed_evidence: []
-    acceptance_criteria: "保留冲突、条件未知、证据立场与人工回查"
-    acceptance_result: null
+    observed_evidence:
+      - artifacts/K3/K3-02/knowledge_validation.md
+      - docs/reviews/K2_K3_independent_review.md
+      - artifacts/M2/real_pilot_preflight.md
+      - docs/reviews/K2_K3_responses_independent_review.md
+      - docs/reviews/K2_K3_codex_independent_review.md
+      - artifacts/M2/M2_acceptance.md
+    acceptance_criteria: "独立核验论断覆盖、条件、证据立场和修订，保留冲突及未知并限制未通过用途"
+    acceptance_result: "首次有效双向核验判定 7 条有误及 6 个遗漏片段，补 4 条观察并分轮复核空速歧义。终轮独立核验 13/13 支持、10 个覆盖、3 个上下文、0 个遗漏，历史失败和分歧保留。"
   - id: K4-01
     stage: K4
-    title: "标注、盲评和判据冻结"
+    title: "抽检、独立评价和判据冻结"
     role: "独立质量负责人"
     depends_on: []
     required_gate: M2
-    authorization: pending
-    authorization_evidence: null
-    status: planned
+    authorization: approved
+    authorization_evidence: docs/decision_log.md#k4-01-执行授权
+    status: done
     planned_evidence: artifacts/K4/K4-01/frozen_quality_protocol.md
-    observed_evidence: []
-    acceptance_criteria: "分组、标注分歧、分母、阈值、容差和访问记录"
-    acceptance_result: null
+    observed_evidence:
+      - artifacts/K4/K4-01/frozen_quality_protocol.md
+      - artifacts/K4/K4-01/cohort.json
+      - artifacts/K4/K4-01/independent_review.md
+      - artifacts/K4/K4-01/freeze_record.json
+      - docs/decision_log.md#k4-原文抽检登记
+    acceptance_criteria: "来源族隔离、抽检范围与工作量估算、可比参考、分母、阈值、容差、用途和访问记录"
+    acceptance_result: "2026-12-01 用户验收 k4-quality-0.1。协议、预登记边界及设计复核按冻结记录留存，实际语料准入、运行及评价归 K4-02。"
   - id: K4-02
     stage: K4
     title: "质量和效率盲评"
     role: "独立质量评估人"
     depends_on: ["K4-01"]
     required_gate: M2
-    authorization: pending
-    authorization_evidence: null
-    status: planned
+    authorization: approved
+    authorization_evidence: docs/decision_log.md#k4-01-验收与-k4-02-执行授权
+    status: in_review
     planned_evidence: artifacts/K4/K4-02/quality_assessment.md
-    observed_evidence: []
-    acceptance_criteria: "数值、身份、知识、证据、失败与成本报告"
-    acceptance_result: null
+    observed_evidence:
+      - artifacts/K4/K4-02/quality_assessment.md
+      - artifacts/K4/K4-02/admission.md
+      - artifacts/K4/K4-02/freeze.json
+      - artifacts/K4/K4-02/run_record.json
+      - artifacts/K4/K4-02/scoring_summary.json
+      - artifacts/K4/K4-02/independent_review.md
+      - artifacts/K4/K4-02/model_audit_assessment.md
+      - artifacts/K4/K4-02/model_audit_scores.json
+      - artifacts/K4/K4-02/model_audit_run.json
+    acceptance_criteria: "数值、身份、论断及证据、漏提、误放、误拒、纠错增益、失败、隔离、有效产出和成本"
+    acceptance_result: "2026-12-01 待验收。k4-quality-0.1 人审主评价均证据不足，五个定向字段保留建议值曝光。另按用户授权完成 k4-model-audit-0.1，以 42 个模型可判定目标对 97 个脱敏候选独立审计并复算。K2 A/B/C 召回均 8/32；K3 A 召回 2/10，B/C 0/10，均隔离了 2 条审计支持的候选。B 降低可判定误放，C 未新增正确产出。项目 API 调用 0，74 项回归通过。"
   - id: K4-03
     stage: K4
-    title: "审核纠错与回归"
+    title: "自动放行、纠错与回归"
     role: "审核及工程执行人"
     depends_on: ["K4-01"]
     required_gate: M2
-    authorization: pending
-    authorization_evidence: null
-    status: planned
+    authorization: approved
+    authorization_evidence: docs/decision_log.md#k4-03-定向修复授权
+    status: in_review
     planned_evidence: artifacts/K4/K4-03/review_and_regression.md
-    observed_evidence: []
-    acceptance_criteria: "审核留痕、坏记录隔离、整改和回归"
-    acceptance_result: null
+    observed_evidence:
+      - artifacts/K4/K4-03/review_and_regression.md
+      - artifacts/K4/K4-03/independent_review.md
+      - artifacts/K4/K4-03/run_record.json
+      - artifacts/K4/K4-03/k3_gap_review.md
+      - artifacts/K4/K4-03/k3_gap_review_run.json
+      - artifacts/K4/K4-03/k3_coverage_integration.md
+      - artifacts/K4/K4-03/k3_coverage_independent_review.md
+      - artifacts/K4/K4-03/a05_independent_review.md
+      - artifacts/K4/K4-03/m3_supplement_independent_review.md
+      - artifacts/K4/K4-03/m3_k3_extension.py
+      - artifacts/K4/K4-03/m3_query_probe.py
+      - artifacts/K4/M3_acceptance.md
+    acceptance_criteria: "当前修订的原文核验、确定性校验及用途策略绑定，失败隔离、定向整改、复验和回归"
+    acceptance_result: "2026-12-03 待验收。A01/A03 定向整改的 K2 固定表格 8/32→32/32，K3 旧批 0/10→2/10，原 A 已判错 12/12 阻断。新版 K3 八项定向缺口 0/8→8/8、固定清单 2/27→24/27，最终本地拟放行 24 条、隔离 22 条。A05 p3 留出覆盖 0/2→2/2、未决 0/2，最终拟放行 2 条、语境隔离 2 条，已审误放和误隔离各 0/2。M3 K3 补样先封存 Luna 清单，DeepSeek 14 条中 4 条修订复验通过，新增 11 个目标及 11 个去重候选，连同原有 8 条两侧各 19 项。七个只读查询用例通过。跨块样品同一性等限制按报告保留。88 项项目回归、独立复核及历史重放通过，项目 API 调用 0，提交 M3 审议限定用途。"
   - id: K5-01
     stage: K5
     title: "查询及不可变发布包"
     role: "发布执行人"
     depends_on: []
     required_gate: M3
-    authorization: pending
-    authorization_evidence: null
-    status: planned
+    authorization: approved
+    authorization_evidence: docs/decision_log.md#k5-01-本地执行授权
+    status: done
     planned_evidence: artifacts/K5/K5-01/release_validation.md
-    observed_evidence: []
-    acceptance_criteria: "权限、版本、引用闭包、单位和哈希检查"
-    acceptance_result: null
+    observed_evidence:
+      - artifacts/K5/K5-01/release_validation.md
+      - artifacts/K5/K5-01/independent_review.md
+      - artifacts/K5/K5-01/verify_release.py
+    acceptance_criteria: "质量策略、同修订核验证据、权限、版本、引用闭包、单位与哈希检查，历史包兼容与受限摘要"
+    acceptance_result: "2026-12-03 用户验收本地交付。本地 0.2-local 包 0ecb6788-7850-5caa-9c21-354415ea4f80。A01/A03 共 32 条 K2、19 条 K3，546 个成员。只读查询和证据解析、不可变复用、K0 0.1 旧包重放、七项异常路径及独立只读复核通过。88 项项目回归及离线锁校验通过，项目 API 调用 0。"
+    acceptance_confirmation_evidence: docs/decision_log.md#2026-12-04-k5-01-验收确认与-k5-02-本地复验授权
   - id: K5-02
     stage: K5
     title: "Cat_AI 导入与联合验证"
     role: "双方接口负责人"
     depends_on: ["K5-01"]
     required_gate: M3
-    authorization: pending
-    authorization_evidence: null
-    status: planned
+    authorization: approved
+    authorization_evidence: docs/decision_log.md#k5-01-验收与-k5-02-本地执行授权
+    status: done
     planned_evidence: artifacts/K5/K5-02/cat_ai_joint_validation.md
-    observed_evidence: []
+    observed_evidence:
+      - artifacts/K5/K5-02/cat_ai_joint_validation.md
+      - artifacts/K5/K5-02/import_receipt.json
+      - artifacts/K5/K5-02/verify_joint_import.py
+      - artifacts/K5/K5-02/independent_review.md
     acceptance_criteria: "Cat_AI 实际导入获准发布包并核对身份映射、来源隔离和数据使用限制。仅接口自测时把证据记为受限并保持 in_review 或 blocked。"
-    acceptance_result: null
+    acceptance_result: "2026-12-03 用户验收。Cat_AI ingest 实际写入并回读指定版本。K2 32 条、K3 19 条全部接收且仅限本地探索，导入排除 0，训练、特征及评价资格排除 51。546 个成员、同来源证据和同修订映射核对通过。篡改、缺证据、错误用途均拒绝，事务故障回滚，同包再导入新增 0。双方回归 88/294 项通过，项目 API 调用 0。"
+    local_reverification:
+      authorization_evidence: docs/decision_log.md#2026-12-04-k5-01-验收确认与-k5-02-本地复验授权
+      status: done
+      approval_evidence: docs/decision_log.md#2026-12-04-k5-02-复验验收与-m4-首候选本地验证授权
+      submission_evidence: artifacts/K5/K5-02/cat_ai_joint_validation.md#2026-12-04-本地复验
+      receipt: artifacts/K5/K5-02/import_receipt_20261204.json
+      acceptance_result: "2026-12-04 用户验收本轮 K5-02 本地复验。"
+      result: "2026-12-04 已提交本轮复验结果。Cat_AI 现有入口实际写入并回读 546 个成员。K2 32 条、K3 19 条全部接收，仅限本地探索，导入排除 0，科研资格排除 51。三类拒收、事务回滚、重复导入、来源与修订映射、两条定位回查和原包全文件指纹核对通过。双方离线锁校验通过，项目 API 调用 0。"
   - id: K5-03
     stage: K5
     title: "增量更正、恢复和重放"
     role: "发布与测试人"
     depends_on: ["K5-01"]
     required_gate: M3
-    authorization: pending
-    authorization_evidence: null
-    status: planned
+    authorization: approved
+    authorization_evidence: docs/decision_log.md#k5-02-验收与-k5-03-本地验证授权
+    status: done
+    approval_evidence: docs/decision_log.md#k5-03-验收与-m4-本地准入评审授权
     planned_evidence: artifacts/K5/K5-03/replay_and_recovery.md
-    observed_evidence: []
+    observed_evidence:
+      - artifacts/K5/K5-03/replay_and_recovery.md
+      - artifacts/K5/K5-03/verification.json
+      - artifacts/K5/K5-03/verify_replay.py
+      - artifacts/K5/K5-03/independent_review.md
     acceptance_criteria: "旧包重放、撤回与恢复的验证证据"
-    acceptance_result: null
+    acceptance_result: "2026-12-03 用户验收本地交付，范围为合成更正、撤回、恢复和历史包只读重放。六个成员同 ID 更正，撤回论断及证据关系后 35 个当前成员，旧修订按版本和哈希可重放。八项拒绝通过，故障追加 0，备份恢复后当前版本及 35 个成员一致。K0 及 K5-01 历史包验证前后全文件哈希一致，88 项回归和离线锁校验通过，项目 API 调用 0。"
   - id: K6-01
     stage: K6
     title: "按需扩展评审"

@@ -1,0 +1,900 @@
+{
+  "original_replay": {
+    "K0": {
+      "release_id": "528f80c4-a645-52c3-a44e-33f80b5e2c19",
+      "contract_version": "0.1",
+      "members": 37
+    },
+    "K5": {
+      "release_id": "0ecb6788-7850-5caa-9c21-354415ea4f80",
+      "contract_version": "0.2-local",
+      "members": 546,
+      "records": {
+        "ReportedMeasure": 32,
+        "ScopedClaim": 19
+      }
+    }
+  },
+  "old_file_hashes_before_and_after": {
+    "K0": {
+      "assets.jsonl": "a7b32472eac3be21dd11146d9e5cee588d3c0a42e755a707c596c7967c411d28",
+      "claims.jsonl": "1f463d96503ff0a825a2c93767ee9ecd511d0f737828ed78fd1aefb2a0acc8f2",
+      "evidence.jsonl": "c78740bc4ae787374abb8fee667c36248aceab2063192f65307a093598a88ab9",
+      "experiments.jsonl": "b6f8ca38503f922fc29d327d8348bf9b794d9ba47993d96a562df6540cf9e42e",
+      "manifest.json": "e5b5283bf63d93cce9ed253ec915b7846f77ed291b594da4f08e00600e357322",
+      "materials.jsonl": "3194693a60ddfc6e140f530dcd91f55da7bf885baf8b4304fb36f694492ad733",
+      "metrics.jsonl": "ec0cbc481167912f1a7a26f11089fca5b6289c0c571c8c31b3245aa2757c9b98",
+      "observations.jsonl": "b459fae8b95d9396a5a1c6b1938fec0dc7d181721b3db9e99db771307eccdd68",
+      "provenance.jsonl": "d31246903b31a28fe1b7b82a3920b9048758553883d2e85f0c1be61142911305",
+      "sources.jsonl": "1876bfdf6cc5de87ce05f2ea47a1867bce6cac2fa267e909626a074b9cc31bc8",
+      "vocab/vocab.json": "d2f16c826d395adc64bb425a5d1b75e2e1ed1330e252933095fcd13252465c57"
+    },
+    "K5": {
+      "assets.jsonl": "5bd089b1bf9c6ae28da6dd5426f50e5406950206017f38919a3635dd0a965725",
+      "claims.jsonl": "55d122c85c9da1a07158175cba701b957daccd85e75f0a482bffc6086ab17568",
+      "evidence.jsonl": "c10df92027af8e0979eae41a6e521286f54129ad737a021a20065c10fb546256",
+      "manifest.json": "2bd0745a103e54bb28fd186ac57a7a65bfcc8df0d30f7f687757d5df95370f4c",
+      "observations.jsonl": "52c97cf3e9be50f67bef371d1ac7016b7d8b6521ac5a601617d74586f96725aa",
+      "provenance.jsonl": "12db2bb4a632b9ba32c57e554d208546376b0e8f6759b8317befafb9775cacd8",
+      "schemas/local-package.json": "1b71dfdf79e333b910d772bd0637902f68c199b63e741f800c8f45e2a7a7156a",
+      "sources.jsonl": "a73fc395c744668ff234de62f1df6a6b4bfa0d23ae3fb5127ce5570548af8db6",
+      "vocab/vocab.json": "059a8a793e0cb51b2f72788e29ba92ccf32995bc115368200264207c7f91a88c"
+    }
+  },
+  "catalog": "D:\\work\\CatalystKB\\.catalystkb\\k5-03\\k5-03-20261203.sqlite",
+  "restored_catalog": "D:\\work\\CatalystKB\\.catalystkb\\k5-03\\k5-03-20261203-restored.sqlite",
+  "restored_head_manifest_sha256": "d925370654b0c3001b4f109719e54d5223af64e10fc065d93cad951099a80759",
+  "base_id": "528f80c4-a645-52c3-a44e-33f80b5e2c19",
+  "base_members": 37,
+  "correction": {
+    "release_id": "a4486d6a-8090-5225-8f16-cf7d88e73dd8",
+    "manifest_sha256": "1c501982d217583d07739d6ddcd95251a2419ebd70d3e359243e815c9bf7c988",
+    "purpose": "synthetic_only",
+    "members": 37,
+    "delta_manifest": {
+      "contract_version": "k5-03-synthetic-1",
+      "purpose": "synthetic_only",
+      "parent_release_id": "528f80c4-a645-52c3-a44e-33f80b5e2c19",
+      "parent_manifest_sha256": "e5b5283bf63d93cce9ed253ec915b7846f77ed291b594da4f08e00600e357322",
+      "changes": [
+        {
+          "action": "replace",
+          "target_ref": {
+            "record_type": "Observation",
+            "id": "237aa03a-d3ec-5fa5-923c-6e9ca47a4bad",
+            "revision_id": "38c7eb16-06eb-56c1-b758-70206f09e1f9"
+          },
+          "reason": "synthetic fixture correction",
+          "replacement": {
+            "record_type": "Observation",
+            "id": "237aa03a-d3ec-5fa5-923c-6e9ca47a4bad",
+            "revision_id": "657459c6-b4a2-5665-af00-c272caa8bdb7",
+            "member_role": "current",
+            "payload": {
+              "acquisition": "reported",
+              "denominator": "carbon",
+              "evidence_ref": {
+                "id": "2ffc9ecf-8b63-55fd-a08b-0b5d30d6b433",
+                "record_type": "Evidence",
+                "revision_id": "d5861079-ca5e-57a7-af35-049b805b234c"
+              },
+              "metric_ref": {
+                "id": "91a97fdf-0d25-5b01-aba6-6aa519f3526a",
+                "record_type": "MetricDefinition",
+                "revision_id": "b9be335a-9403-5afe-8ee4-2de6de72caad"
+              },
+              "point_ref": {
+                "id": "138df90e-5e79-585d-9da3-4485baf268e6",
+                "record_type": "ConditionPoint",
+                "revision_id": "3650ac78-4c4c-5670-9671-c497418acc12"
+              },
+              "quantity": {
+                "normalization_status": "as_reported",
+                "raw_literal": "22",
+                "raw_unit": "%",
+                "value": "22",
+                "value_kind": "exact"
+              },
+              "stage": "in_reaction",
+              "window": "w1"
+            }
+          }
+        },
+        {
+          "action": "replace",
+          "target_ref": {
+            "record_type": "Observation",
+            "id": "6d80cf7e-1a66-55e1-a12e-3cf4829b92ea",
+            "revision_id": "908ae08c-e217-54af-b5cd-80ff6ec462b9"
+          },
+          "reason": "synthetic fixture correction",
+          "replacement": {
+            "record_type": "Observation",
+            "id": "6d80cf7e-1a66-55e1-a12e-3cf4829b92ea",
+            "revision_id": "5644e7fe-8ad3-5142-a16d-ff680614e3a2",
+            "member_role": "current",
+            "payload": {
+              "acquisition": "derived",
+              "denominator": "carbon",
+              "evidence_ref": {
+                "id": "2ffc9ecf-8b63-55fd-a08b-0b5d30d6b433",
+                "record_type": "Evidence",
+                "revision_id": "d5861079-ca5e-57a7-af35-049b805b234c"
+              },
+              "metric_ref": {
+                "id": "ededf92b-4f3a-5d84-887f-1a5001d6486e",
+                "record_type": "MetricDefinition",
+                "revision_id": "cc7f04d8-7915-5f13-a14e-08665d98be6d"
+              },
+              "point_ref": {
+                "id": "138df90e-5e79-585d-9da3-4485baf268e6",
+                "record_type": "ConditionPoint",
+                "revision_id": "3650ac78-4c4c-5670-9671-c497418acc12"
+              },
+              "quantity": {
+                "normalization_status": "as_reported",
+                "raw_literal": "11",
+                "raw_unit": "%",
+                "value": "11",
+                "value_kind": "exact"
+              },
+              "stage": "in_reaction",
+              "window": "w1"
+            }
+          }
+        },
+        {
+          "action": "replace",
+          "target_ref": {
+            "record_type": "Derivation",
+            "id": "5f5f83ce-b783-582a-9252-e75ffad918a8",
+            "revision_id": "24cafe29-b62c-5acd-a129-ea5b54530d74"
+          },
+          "reason": "synthetic fixture correction",
+          "replacement": {
+            "record_type": "Derivation",
+            "id": "5f5f83ce-b783-582a-9252-e75ffad918a8",
+            "revision_id": "10c59b84-250e-5bdb-85a6-1bcceff35f78",
+            "member_role": "current",
+            "payload": {
+              "formula_id": "carbon_yield_percent_v1",
+              "inputs": [
+                {
+                  "field_path": "/quantity/value",
+                  "input_ref": {
+                    "record_type": "Observation",
+                    "id": "237aa03a-d3ec-5fa5-923c-6e9ca47a4bad",
+                    "revision_id": "657459c6-b4a2-5665-af00-c272caa8bdb7"
+                  },
+                  "role": "conversion"
+                },
+                {
+                  "field_path": "/quantity/value",
+                  "input_ref": {
+                    "id": "a974a4d5-d851-5ede-8475-74b5d5ad15f3",
+                    "record_type": "Observation",
+                    "revision_id": "6ba7f5ed-4eae-5d26-bedd-734719c4c66e"
+                  },
+                  "role": "selectivity"
+                }
+              ],
+              "output_ref": {
+                "record_type": "Observation",
+                "id": "6d80cf7e-1a66-55e1-a12e-3cf4829b92ea",
+                "revision_id": "5644e7fe-8ad3-5142-a16d-ff680614e3a2"
+              }
+            }
+          }
+        },
+        {
+          "action": "replace",
+          "target_ref": {
+            "record_type": "FieldEvidence",
+            "id": "25b1b7f0-e136-566d-b723-9522718e7fbf",
+            "revision_id": "d40d321b-a328-57b2-85b6-ae5991d12bca"
+          },
+          "reason": "synthetic fixture correction",
+          "replacement": {
+            "record_type": "FieldEvidence",
+            "id": "25b1b7f0-e136-566d-b723-9522718e7fbf",
+            "revision_id": "a7f1a64d-beac-59ab-9471-4280d1cbd7b9",
+            "member_role": "current",
+            "payload": {
+              "evidence_ref": {
+                "id": "2ffc9ecf-8b63-55fd-a08b-0b5d30d6b433",
+                "record_type": "Evidence",
+                "revision_id": "d5861079-ca5e-57a7-af35-049b805b234c"
+              },
+              "field_path": "/quantity",
+              "target_ref": {
+                "record_type": "Observation",
+                "id": "237aa03a-d3ec-5fa5-923c-6e9ca47a4bad",
+                "revision_id": "657459c6-b4a2-5665-af00-c272caa8bdb7"
+              }
+            }
+          }
+        },
+        {
+          "action": "replace",
+          "target_ref": {
+            "record_type": "FieldEvidence",
+            "id": "3ae23253-a1a1-5975-bdab-bece7c0b5398",
+            "revision_id": "1e4d4386-d143-5da7-a4da-787dbf65ee72"
+          },
+          "reason": "synthetic fixture correction",
+          "replacement": {
+            "record_type": "FieldEvidence",
+            "id": "3ae23253-a1a1-5975-bdab-bece7c0b5398",
+            "revision_id": "3bd10318-40c4-5ce3-a94b-e416656a2987",
+            "member_role": "current",
+            "payload": {
+              "evidence_ref": {
+                "id": "2ffc9ecf-8b63-55fd-a08b-0b5d30d6b433",
+                "record_type": "Evidence",
+                "revision_id": "d5861079-ca5e-57a7-af35-049b805b234c"
+              },
+              "field_path": "/quantity",
+              "target_ref": {
+                "record_type": "Observation",
+                "id": "6d80cf7e-1a66-55e1-a12e-3cf4829b92ea",
+                "revision_id": "5644e7fe-8ad3-5142-a16d-ff680614e3a2"
+              }
+            }
+          }
+        },
+        {
+          "action": "replace",
+          "target_ref": {
+            "record_type": "SourceDependency",
+            "id": "5db1f519-205f-55cb-be22-691aec591883",
+            "revision_id": "712f8c7e-64fb-5afe-89d6-7bf860901415"
+          },
+          "reason": "synthetic fixture correction",
+          "replacement": {
+            "record_type": "SourceDependency",
+            "id": "5db1f519-205f-55cb-be22-691aec591883",
+            "revision_id": "4c52f7e7-e9cf-5fe2-9efd-a7350b5aeeeb",
+            "member_role": "current",
+            "payload": {
+              "source_version_ref": {
+                "id": "65eca389-d080-57ab-8069-79053f4f2e43",
+                "record_type": "SourceVersion",
+                "revision_id": "c4605d0d-4cd0-5375-a2b8-8e170773cc1b"
+              },
+              "target_ref": {
+                "record_type": "Observation",
+                "id": "237aa03a-d3ec-5fa5-923c-6e9ca47a4bad",
+                "revision_id": "657459c6-b4a2-5665-af00-c272caa8bdb7"
+              }
+            }
+          }
+        }
+      ],
+      "release_id": "a4486d6a-8090-5225-8f16-cf7d88e73dd8"
+    },
+    "status": "applied"
+  },
+  "withdrawal": {
+    "release_id": "a5f67daa-0515-5a7c-a03f-c41fbfdb31b7",
+    "manifest_sha256": "d925370654b0c3001b4f109719e54d5223af64e10fc065d93cad951099a80759",
+    "purpose": "synthetic_only",
+    "members": 35,
+    "delta_manifest": {
+      "contract_version": "k5-03-synthetic-1",
+      "purpose": "synthetic_only",
+      "parent_release_id": "a4486d6a-8090-5225-8f16-cf7d88e73dd8",
+      "parent_manifest_sha256": "1c501982d217583d07739d6ddcd95251a2419ebd70d3e359243e815c9bf7c988",
+      "changes": [
+        {
+          "action": "withdraw",
+          "target_ref": {
+            "record_type": "Claim",
+            "id": "5b05f7b7-5f67-5ee9-aa13-805bd4c0a052",
+            "revision_id": "d66775e0-0622-579f-a52a-9d363d1d0489"
+          },
+          "reason": "synthetic fixture withdrawal"
+        },
+        {
+          "action": "withdraw",
+          "target_ref": {
+            "record_type": "ClaimEvidence",
+            "id": "7188f488-199f-5741-8c71-2f234faf5ee6",
+            "revision_id": "664c7b19-7de8-59fd-82cc-341a2f8288da"
+          },
+          "reason": "synthetic fixture withdrawal"
+        }
+      ],
+      "release_id": "a5f67daa-0515-5a7c-a03f-c41fbfdb31b7"
+    },
+    "status": "applied"
+  },
+  "verified_journal_entries": 2,
+  "failed_cases": [
+    {
+      "scenario": "wrong-parent-hash",
+      "error": {
+        "command": "release",
+        "code": "ValueError",
+        "detail": "delta parent release or manifest hash differs from current history"
+      },
+      "current_release_id": "528f80c4-a645-52c3-a44e-33f80b5e2c19"
+    },
+    {
+      "scenario": "missing-dependent-revision",
+      "error": {
+        "command": "release",
+        "code": "ValueError",
+        "detail": "missing dependency revision"
+      },
+      "current_release_id": "528f80c4-a645-52c3-a44e-33f80b5e2c19"
+    },
+    {
+      "scenario": "wrong-derived-value",
+      "error": {
+        "command": "release",
+        "code": "ValueError",
+        "detail": "yield value mismatch"
+      },
+      "current_release_id": "528f80c4-a645-52c3-a44e-33f80b5e2c19"
+    },
+    {
+      "scenario": "reused-prior-revision",
+      "error": {
+        "command": "release",
+        "code": "ValueError",
+        "detail": "correction must have new content and an unused revision"
+      },
+      "current_release_id": "a4486d6a-8090-5225-8f16-cf7d88e73dd8"
+    },
+    {
+      "scenario": "withdrawal-with-live-dependency",
+      "error": {
+        "command": "release",
+        "code": "ValueError",
+        "detail": "missing dependency revision"
+      },
+      "current_release_id": "a4486d6a-8090-5225-8f16-cf7d88e73dd8"
+    },
+    {
+      "scenario": "write-failure-after-insert",
+      "error": {
+        "command": "release",
+        "code": "IntegrityError",
+        "detail": "local release input or registry operation failed"
+      },
+      "current_release_id": "a4486d6a-8090-5225-8f16-cf7d88e73dd8",
+      "extra_rows": 0
+    },
+    {
+      "scenario": "stale-correction-after-withdrawal",
+      "error": {
+        "command": "release",
+        "code": "ValueError",
+        "detail": "delta parent release or manifest hash differs from current history"
+      },
+      "current_release_id": "a5f67daa-0515-5a7c-a03f-c41fbfdb31b7"
+    },
+    {
+      "scenario": "missing-catalog-with-checkpoint",
+      "error": {
+        "command": "release",
+        "code": "ValueError",
+        "detail": "lifecycle replay manifest SHA-256 differs from expected checkpoint"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "validate",
+        "D:\\work\\CatalystKB\\artifacts\\K0\\K0-03\\preview-final\\package"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "validate",
+        "D:\\work\\CatalystKB\\.catalystkb\\k5-01\\releases\\0ecb6788-7850-5caa-9c21-354415ea4f80"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "lifecycle",
+        "--catalog",
+        "k5-03-20261203",
+        "replay"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "lifecycle",
+        "--catalog",
+        "k5-03-20261203",
+        "apply",
+        "C:\\Users\\dzy\\AppData\\Local\\Temp\\k5-03-deltas-kii083zo\\wrong-parent-hash.json"
+      ],
+      "exit": 1,
+      "stderr": "{\"command\": \"release\", \"code\": \"ValueError\", \"detail\": \"delta parent release or manifest hash differs from current history\"}"
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "lifecycle",
+        "--catalog",
+        "k5-03-20261203",
+        "replay"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "lifecycle",
+        "--catalog",
+        "k5-03-20261203",
+        "apply",
+        "C:\\Users\\dzy\\AppData\\Local\\Temp\\k5-03-deltas-kii083zo\\missing-dependent-revision.json"
+      ],
+      "exit": 1,
+      "stderr": "{\"command\": \"release\", \"code\": \"ValueError\", \"detail\": \"missing dependency revision\"}"
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "lifecycle",
+        "--catalog",
+        "k5-03-20261203",
+        "replay"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "lifecycle",
+        "--catalog",
+        "k5-03-20261203",
+        "apply",
+        "C:\\Users\\dzy\\AppData\\Local\\Temp\\k5-03-deltas-kii083zo\\wrong-derived-value.json"
+      ],
+      "exit": 1,
+      "stderr": "{\"command\": \"release\", \"code\": \"ValueError\", \"detail\": \"yield value mismatch\"}"
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "lifecycle",
+        "--catalog",
+        "k5-03-20261203",
+        "replay"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "lifecycle",
+        "--catalog",
+        "k5-03-20261203",
+        "apply",
+        "C:\\Users\\dzy\\AppData\\Local\\Temp\\k5-03-deltas-kii083zo\\correction.json"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "lifecycle",
+        "--catalog",
+        "k5-03-20261203",
+        "replay"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "lifecycle",
+        "--catalog",
+        "k5-03-20261203",
+        "apply",
+        "C:\\Users\\dzy\\AppData\\Local\\Temp\\k5-03-deltas-kii083zo\\correction.json"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "lifecycle",
+        "--catalog",
+        "k5-03-20261203",
+        "apply",
+        "C:\\Users\\dzy\\AppData\\Local\\Temp\\k5-03-deltas-kii083zo\\reused-prior-revision.json"
+      ],
+      "exit": 1,
+      "stderr": "{\"command\": \"release\", \"code\": \"ValueError\", \"detail\": \"correction must have new content and an unused revision\"}"
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "lifecycle",
+        "--catalog",
+        "k5-03-20261203",
+        "replay"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "lifecycle",
+        "--catalog",
+        "k5-03-20261203",
+        "apply",
+        "C:\\Users\\dzy\\AppData\\Local\\Temp\\k5-03-deltas-kii083zo\\withdrawal-with-live-dependency.json"
+      ],
+      "exit": 1,
+      "stderr": "{\"command\": \"release\", \"code\": \"ValueError\", \"detail\": \"missing dependency revision\"}"
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "lifecycle",
+        "--catalog",
+        "k5-03-20261203",
+        "replay"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "lifecycle",
+        "--catalog",
+        "k5-03-20261203",
+        "apply",
+        "C:\\Users\\dzy\\AppData\\Local\\Temp\\k5-03-deltas-kii083zo\\withdrawal.json"
+      ],
+      "exit": 1,
+      "stderr": "{\"command\": \"release\", \"code\": \"IntegrityError\", \"detail\": \"local release input or registry operation failed\"}"
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "lifecycle",
+        "--catalog",
+        "k5-03-20261203",
+        "replay"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "lifecycle",
+        "--catalog",
+        "k5-03-20261203",
+        "apply",
+        "C:\\Users\\dzy\\AppData\\Local\\Temp\\k5-03-deltas-kii083zo\\withdrawal.json"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "lifecycle",
+        "--catalog",
+        "k5-03-20261203",
+        "apply",
+        "C:\\Users\\dzy\\AppData\\Local\\Temp\\k5-03-deltas-kii083zo\\withdrawal.json"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "lifecycle",
+        "--catalog",
+        "k5-03-20261203",
+        "replay"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "lifecycle",
+        "--catalog",
+        "k5-03-20261203",
+        "replay",
+        "--release-id",
+        "a4486d6a-8090-5225-8f16-cf7d88e73dd8",
+        "--expected-manifest-sha256",
+        "1c501982d217583d07739d6ddcd95251a2419ebd70d3e359243e815c9bf7c988"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "lifecycle",
+        "--catalog",
+        "k5-03-20261203",
+        "replay",
+        "--release-id",
+        "528f80c4-a645-52c3-a44e-33f80b5e2c19",
+        "--expected-manifest-sha256",
+        "e5b5283bf63d93cce9ed253ec915b7846f77ed291b594da4f08e00600e357322"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "lifecycle",
+        "--catalog",
+        "k5-03-20261203",
+        "apply",
+        "C:\\Users\\dzy\\AppData\\Local\\Temp\\k5-03-deltas-kii083zo\\stale-correction-after-withdrawal.json"
+      ],
+      "exit": 1,
+      "stderr": "{\"command\": \"release\", \"code\": \"ValueError\", \"detail\": \"delta parent release or manifest hash differs from current history\"}"
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "lifecycle",
+        "--catalog",
+        "k5-03-20261203",
+        "replay"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "lifecycle",
+        "--catalog",
+        "k5-03-20261203-restored",
+        "replay",
+        "--expected-manifest-sha256",
+        "d925370654b0c3001b4f109719e54d5223af64e10fc065d93cad951099a80759"
+      ],
+      "exit": 1,
+      "stderr": "{\"command\": \"release\", \"code\": \"ValueError\", \"detail\": \"lifecycle replay manifest SHA-256 differs from expected checkpoint\"}"
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "lifecycle",
+        "--catalog",
+        "k5-03-20261203-restored",
+        "replay",
+        "--release-id",
+        "a5f67daa-0515-5a7c-a03f-c41fbfdb31b7",
+        "--expected-manifest-sha256",
+        "d925370654b0c3001b4f109719e54d5223af64e10fc065d93cad951099a80759"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "validate",
+        "D:\\work\\CatalystKB\\artifacts\\K0\\K0-03\\preview-final\\package"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-sync",
+        "catalystkb",
+        "release",
+        "validate",
+        "D:\\work\\CatalystKB\\.catalystkb\\k5-01\\releases\\0ecb6788-7850-5caa-9c21-354415ea4f80"
+      ],
+      "exit": 0,
+      "stderr": ""
+    }
+  ],
+  "project_api_calls": 0,
+  "elapsed_seconds": 9.72
+}

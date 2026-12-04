@@ -1,0 +1,246 @@
+{
+  "version": "k4-model-audit-0.1",
+  "parent_assessment": "k4-quality-0.1",
+  "authorization": "docs/decision_log.md#k4-02-????????",
+  "job_started_at": "2026-12-01T22:56:46+08:00",
+  "score_locked_at": "2026-12-01T23:16:15+08:00",
+  "wall_seconds_to_score": 1169,
+  "source_payload": {
+    "file": "payload.json",
+    "sha256": "c65df8dbc5fe6cbcea4997e1f9a4bc2234030337228cd6da34daf564b70f86a4",
+    "bytes": 24006,
+    "local_written_at": "2026-12-01T16:09:01+08:00"
+  },
+  "protocol": {
+    "file": "model_audit_protocol.md",
+    "sha256": "58972f6eaa06fe180454380c55ccab89f926a1c5b32a727e16c9aea071f49702",
+    "bytes": 3642,
+    "local_written_at": "2026-12-01T22:57:38+08:00"
+  },
+  "roles": {
+    "A01_source_K2": {
+      "actor": "/root/audit_a01",
+      "model_requested": "gpt-6-luna",
+      "effort_requested": "medium",
+      "followups": 3
+    },
+    "A03_source_and_review": {
+      "actor": "/root/audit_a03",
+      "model_requested": "gpt-6-luna",
+      "effort_requested": "medium",
+      "followups": 2
+    },
+    "A01_source_peer_K3": {
+      "actor": "/root/audit_source_check",
+      "model_requested": "gpt-6-luna",
+      "effort_requested": "medium",
+      "followups": 3
+    },
+    "independent_scoring": {
+      "actor": "/root/audit_score",
+      "model_requested": "gpt-6.1-terra",
+      "effort_requested": "high",
+      "followups": 1
+    }
+  },
+  "telemetry": {
+    "project_api_calls": 0,
+    "project_api_usd": 0,
+    "new_human_checks": 0,
+    "new_human_minutes": 0,
+    "input_tokens": null,
+    "output_tokens": null,
+    "cache_hits": null,
+    "seat_cost_usd": null
+  },
+  "environment": {
+    "git_head": "a621123cda80d1e73be5e27379aeb380ea4d5f16",
+    "python": "D:/work/CatalystKB/.venv/Scripts/python.exe",
+    "python_version": "3.12.13",
+    "uv": "0.10.12",
+    "uv_lock_sha256": "8972dc11faab251e3f00c2db09f384df656c691c799de7922fca5fc68730a0d2",
+    "native_python": "D:/work/CatalystKB/.catalystkb/k1-02/native/Scripts/python.exe",
+    "native_lock_sha256": "e79f23391db8809a8f6352f72574dec6e644031d988edf3208eeb3d681cebc69",
+    "pymupdf": "2.2"
+  },
+  "artifact_hashes": [
+    {
+      "file": "A01-candidates.json",
+      "sha256": "4ccdbb7e8e33a23bf65e1ecce60ae2c1f49457ae17620f68017f77ef057806fb",
+      "bytes": 43759,
+      "local_written_at": "2026-12-01T22:59:38+08:00"
+    },
+    {
+      "file": "A01-census-check.json",
+      "sha256": "24e4ac46be5b75ea561a1a76a22333457904008d542f7087d4d9c63e4cc4717b",
+      "bytes": 2968,
+      "local_written_at": "2026-12-01T23:04:10+08:00"
+    },
+    {
+      "file": "A01-K2-candidates.json",
+      "sha256": "a65ae6c27b0af1a7b6e25723e5db6a66dfdaa55a2396736e800b2f4666948ad2",
+      "bytes": 27955,
+      "local_written_at": "2026-12-01T23:07:45+08:00"
+    },
+    {
+      "file": "A01-K2-decisions-v2.json",
+      "sha256": "996f280029ed899474505068e9cac48eaebeb039318f0e97b59e7fbbd831942e",
+      "bytes": 11765,
+      "local_written_at": "2026-12-01T23:12:04+08:00"
+    },
+    {
+      "file": "A01-K2-decisions.json",
+      "sha256": "b73b96e6d87a5a609917c9e8d366ae760214250745e74dd4d084e4f4da3b3168",
+      "bytes": 11502,
+      "local_written_at": "2026-12-01T23:08:48+08:00"
+    },
+    {
+      "file": "A01-K3-candidates.json",
+      "sha256": "f97c31b89de39775fc87e56107d611171d79f7b94150cdb77ff341a5fd7c955d",
+      "bytes": 15848,
+      "local_written_at": "2026-12-01T23:07:45+08:00"
+    },
+    {
+      "file": "A01-K3-decisions-v2.json",
+      "sha256": "bc5b0325eb1f887346fc3fb8ebd2a822a27cf9e40523ab3f036c944565495443",
+      "bytes": 9703,
+      "local_written_at": "2026-12-01T23:10:33+08:00"
+    },
+    {
+      "file": "A01-K3-decisions-v3.json",
+      "sha256": "f7a0264fd3b836c1e46cffdc75b9266abd2c0f969005917e98d104f5177a900e",
+      "bytes": 9075,
+      "local_written_at": "2026-12-01T23:15:16+08:00"
+    },
+    {
+      "file": "A01-K3-decisions.json",
+      "sha256": "0c82bf716e52f88f3768ee3e63c53204405b8e69bf5e63fdd99b0faa6a4603b2",
+      "bytes": 10328,
+      "local_written_at": "2026-12-01T23:09:03+08:00"
+    },
+    {
+      "file": "A01-source.json",
+      "sha256": "1106c7d94861fa914b226f1dcaac8977d95e4f75697994956e26c93c1df1a143",
+      "bytes": 13966,
+      "local_written_at": "2026-12-01T22:57:39+08:00"
+    },
+    {
+      "file": "A01-targets-v2.json",
+      "sha256": "d7fc09321696b903c6e65ea5a2ef930f0492682dfcad76d25bc5f40f1c7f01e4",
+      "bytes": 9483,
+      "local_written_at": "2026-12-01T23:06:51+08:00"
+    },
+    {
+      "file": "A01-targets.json",
+      "sha256": "bcec1c9fec6378a1dcc70151ab0eb0adcb1c3b5e4748dcf13bc6800b81d341c7",
+      "bytes": 11254,
+      "local_written_at": "2026-12-01T23:00:03+08:00"
+    },
+    {
+      "file": "A03-candidates.json",
+      "sha256": "78943c9b9bea19918118c49125c064cfc8d0160725e6cb574fd68a7ee6124719",
+      "bytes": 10416,
+      "local_written_at": "2026-12-01T22:59:38+08:00"
+    },
+    {
+      "file": "A03-decisions-v2.json",
+      "sha256": "e4538c0b1607f2af993ca182ae0fb464fbf81c25f35f24e3cb761cd44b59c7dc",
+      "bytes": 5760,
+      "local_written_at": "2026-12-01T23:11:07+08:00"
+    },
+    {
+      "file": "A03-decisions.json",
+      "sha256": "ee7c8edc41023c7c91d079868b78d39b5a3605ae935fc617e159e428b76e486e",
+      "bytes": 5762,
+      "local_written_at": "2026-12-01T23:03:26+08:00"
+    },
+    {
+      "file": "A03-source.json",
+      "sha256": "abeaba8d0bc586f64b5e229fe7640b160e7b95db7adaa764e26c5b72fa878f31",
+      "bytes": 8782,
+      "local_written_at": "2026-12-01T22:57:39+08:00"
+    },
+    {
+      "file": "A03-targets.json",
+      "sha256": "a1568351178ed253c2a296fb868225e0416ea7a49f928b90ef9ff00d1e9dc570",
+      "bytes": 7024,
+      "local_written_at": "2026-12-01T22:59:10+08:00"
+    },
+    {
+      "file": "book-final.json",
+      "sha256": "971d40794be44b6d012fbb4d3b037325131289ecac39a87d031560c4e3d69fac",
+      "bytes": 59349,
+      "local_written_at": "2026-12-01T23:15:46+08:00"
+    },
+    {
+      "file": "book.json",
+      "sha256": "5206455aac1615eb50f290f8d615e83f586c5e93c318d6f333515b23292f4aca",
+      "bytes": 59447,
+      "local_written_at": "2026-12-01T23:12:18+08:00"
+    },
+    {
+      "file": "model_audit_scores.json",
+      "sha256": "287a7ca0d141776ad952654c976fc41f7cce211cc952bea7240ef1cff2f3caa0",
+      "bytes": 31456,
+      "local_written_at": "2026-12-01T23:13:53+08:00"
+    },
+    {
+      "file": "private_manifest-final.json",
+      "sha256": "32efc5730ac6a7bbcfa126b5849c058f976fef58fa037e4622612ceb8746ff18",
+      "bytes": 1363,
+      "local_written_at": "2026-12-01T23:15:46+08:00"
+    },
+    {
+      "file": "private_manifest.json",
+      "sha256": "78c0b138c40eb500daedad7ae1fcb3b10cbebe2b6759f90cb970e673c348fb09",
+      "bytes": 1363,
+      "local_written_at": "2026-12-01T23:12:18+08:00"
+    },
+    {
+      "file": "scored-final.json",
+      "sha256": "db091fea4eabf9ad69cb4a3e34297fe3792ee972b751182efdd7a55fe6fe6831",
+      "bytes": 159493,
+      "local_written_at": "2026-12-01T23:16:15+08:00"
+    },
+    {
+      "file": "scored.json",
+      "sha256": "cfb3ee195acae7c14a4d2c6fb674abe2cbe217c1d96e025250c1ac832ffaccde",
+      "bytes": 158926,
+      "local_written_at": "2026-12-01T23:13:14+08:00"
+    },
+    {
+      "file": "selected_targets.json",
+      "sha256": "192ddf2a94fae5e6d88804cc66e11c4f76b4a0e67657d1b47eb546557863f749",
+      "bytes": 264,
+      "local_written_at": "2026-12-01T23:07:45+08:00"
+    },
+    {
+      "file": "targets_lock.json",
+      "sha256": "bf2cc722e6cb38e4ac9d54989bad2b8cbfb5b488d50ecfad2eab63e118fc1bbd",
+      "bytes": 151,
+      "local_written_at": "2026-12-01T23:01:50+08:00"
+    }
+  ],
+  "custodian_mapping_sha256": "ef82898162dd7fc334c9217e86b7f4f21f22861495866d261ab2e3eddf4c6fd8",
+  "public_aggregate_sha256": "a6465ae0e1e149c8e4678b4ce385ae5e27c2a28396e5cf095c83066b48e07f9c",
+  "clocks": "UTC+08:00 host file write time; no per-seat compute durations",
+  "verification": {
+    "independent_replay_equal": true,
+    "project_tests": 74,
+    "uv_offline_lock_check": "passed",
+    "synthetic_scoring_checks": "passed"
+  },
+  "replay": [
+    "uv run --locked --offline python artifacts/K4/K4-02/model_audit.py mask",
+    "uv run --locked --offline python artifacts/K4/K4-02/model_audit.py book-final",
+    "uv run --locked --offline python artifacts/K4/K4-02/score.py .catalystkb/k4-02/model-audit/book-final.json",
+    "uv run --locked --offline python artifacts/K4/K4-02/model_audit.py summarize-final"
+  ],
+  "retained_issues": [
+    "Initial A01 source census retained 12 operating-condition cells as performance targets; source-only peer review fixed the averaging window and the new freeze excludes the conditions.",
+    "First book assembly stopped on a K3 decision enum type error; source opinion files were preserved and reissued.",
+    "First A03 candidate audit had absent target IDs; it was rebound to exact source IDs.",
+    "First scored book retained target-link mistakes for A01; final score uses exact IDs for positive matches and drops unresolved links without erasing explicit negative findings.",
+    "Three notes retain unchecked scientific source or decision context; the aggregate denominator is bounded to listed targets."
+  ]
+}

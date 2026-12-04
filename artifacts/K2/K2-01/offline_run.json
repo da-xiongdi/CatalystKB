@@ -1,0 +1,419 @@
+{
+  "environment": {
+    "executable": "D:\\work\\CatalystKB\\.venv\\Scripts\\python.exe",
+    "python": "3.12.13",
+    "uv_lock_sha256": "8972dc11faab251e3f00c2db09f384df656c691c799de7922fca5fc68730a0d2",
+    "uv": "0.10.12",
+    "git_commit": "a621123cda80d1e73be5e27379aeb380ea4d5f16",
+    "baseline": "working tree with K1-03 and K2/K3 changes"
+  },
+  "api_calls": 0,
+  "api_cost_usd": 0,
+  "historical_failure_bytes_unchanged": true,
+  "reference_and_replay_fingerprints_equal": true,
+  "runs": [
+    {
+      "attempt_id": "d798b9cfaae24a2392d0b644566ebed0",
+      "previous_attempt": null,
+      "ir_run": "0782f674a8924f9ab965f64e58c5c085",
+      "version": "0.1-offline",
+      "case": "baseline",
+      "provider": "fixed_mock",
+      "scope": "private_engineering_only",
+      "failed": false,
+      "lineage": {
+        "A04": {
+          "asset_ref": {
+            "id": "d9cd00e3-19d9-5077-9f76-829e08b7e3f0",
+            "record_type": "Asset",
+            "revision_id": "b2d99c2b-8943-571b-b63a-30bb0660a0de"
+          },
+          "asset_sha256": "be41e17868ddae3f7b3af8bbb74be8da2bd970a084261375346fc6a2ac61d396",
+          "ir_sha256": "ee6b89a61a6c271e2d9ec214d76d6d4044a905db27a55dfaae077c8f03381d82",
+          "ir_version": "0.2",
+          "locator_version": "k1-source-1"
+        },
+        "A02": {
+          "asset_ref": {
+            "id": "a3a51489-414e-5fd3-ba00-f1be57fa3493",
+            "record_type": "Asset",
+            "revision_id": "34ba853d-05a6-5b15-a76d-7e4cf1338be9"
+          },
+          "asset_sha256": "8cb2d93282eea9a847d67f445e638a199b540dabc12c264e783f535f089dbb2b",
+          "ir_sha256": "6d3ef37e7ce458f6a29b99ce2b47c1018f5c9c0273daad3efacb7896c753fe13",
+          "ir_version": "0.2",
+          "locator_version": "k1-source-1"
+        }
+      },
+      "source_version_ref": {
+        "id": "95a63865-c82a-5945-8065-0bcf5a96f123",
+        "record_type": "SourceVersion",
+        "revision_id": "11daf541-e70c-5e71-912d-650c6472e96c"
+      },
+      "response_sha256": "c94ae5229071df046a56541ba89994c1f676479a38f002f11c8d0b3b22c851c5",
+      "evidence_sha256": "7a48d48e7b6af0cd20220fa6852add58ec9a69277389b0cd400e2e1bf32c715b",
+      "result_sha256": "f50965376b89a2d3703d2560155c1ae28468cb839dedabc24991849d3d599907",
+      "counts": {
+        "experiment": {
+          "expected": 5,
+          "returned": 5,
+          "passed": 5,
+          "provider_error": false,
+          "missing": 0,
+          "rejected": 0
+        },
+        "knowledge": {
+          "expected": 3,
+          "returned": 3,
+          "passed": 3,
+          "provider_error": false,
+          "missing": 0,
+          "rejected": 0
+        }
+      },
+      "label": "baseline",
+      "exit_code": 0,
+      "elapsed_ms": 570,
+      "command": [
+        "-m",
+        "catalystkb.cli",
+        "prototype-run",
+        "0782f674a8924f9ab965f64e58c5c085"
+      ],
+      "private_file_sha256": "8420cc69a16c5ffe90a42bd90cb07b27b61f74687fa34028d8c9494758782abf",
+      "dispositions": {
+        "experiment": {
+          "matched_offsets": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "rejected": [],
+          "missing": 0
+        },
+        "knowledge": {
+          "matched_offsets": [
+            0,
+            1,
+            2
+          ],
+          "rejected": [],
+          "missing": 0
+        }
+      },
+      "locator_count": 50
+    },
+    {
+      "attempt_id": "f84de62a4ae9484d89898a79e9386706",
+      "previous_attempt": null,
+      "ir_run": "0782f674a8924f9ab965f64e58c5c085",
+      "version": "0.1-offline",
+      "case": "challenge",
+      "provider": "fixed_mock",
+      "scope": "private_engineering_only",
+      "failed": true,
+      "lineage": {
+        "A04": {
+          "asset_ref": {
+            "id": "d9cd00e3-19d9-5077-9f76-829e08b7e3f0",
+            "record_type": "Asset",
+            "revision_id": "b2d99c2b-8943-571b-b63a-30bb0660a0de"
+          },
+          "asset_sha256": "be41e17868ddae3f7b3af8bbb74be8da2bd970a084261375346fc6a2ac61d396",
+          "ir_sha256": "ee6b89a61a6c271e2d9ec214d76d6d4044a905db27a55dfaae077c8f03381d82",
+          "ir_version": "0.2",
+          "locator_version": "k1-source-1"
+        },
+        "A02": {
+          "asset_ref": {
+            "id": "a3a51489-414e-5fd3-ba00-f1be57fa3493",
+            "record_type": "Asset",
+            "revision_id": "34ba853d-05a6-5b15-a76d-7e4cf1338be9"
+          },
+          "asset_sha256": "8cb2d93282eea9a847d67f445e638a199b540dabc12c264e783f535f089dbb2b",
+          "ir_sha256": "6d3ef37e7ce458f6a29b99ce2b47c1018f5c9c0273daad3efacb7896c753fe13",
+          "ir_version": "0.2",
+          "locator_version": "k1-source-1"
+        }
+      },
+      "source_version_ref": {
+        "id": "95a63865-c82a-5945-8065-0bcf5a96f123",
+        "record_type": "SourceVersion",
+        "revision_id": "11daf541-e70c-5e71-912d-650c6472e96c"
+      },
+      "response_sha256": "d8a6407a3f632de5911b8424085cff2a2f03b5a850bd04fcd84f29ada847d5ef",
+      "evidence_sha256": "7a48d48e7b6af0cd20220fa6852add58ec9a69277389b0cd400e2e1bf32c715b",
+      "result_sha256": "256ba6c6834a3d66f04febbd9601ec199e06c89f806880d0a67e7faceaceaff6",
+      "counts": {
+        "experiment": {
+          "expected": 5,
+          "returned": 5,
+          "passed": 2,
+          "provider_error": false,
+          "missing": 0,
+          "rejected": 3
+        },
+        "knowledge": {
+          "expected": 3,
+          "returned": 2,
+          "passed": 1,
+          "provider_error": false,
+          "missing": 1,
+          "rejected": 1
+        }
+      },
+      "label": "challenge",
+      "exit_code": 2,
+      "elapsed_ms": 583,
+      "command": [
+        "-m",
+        "catalystkb.cli",
+        "prototype-run",
+        "0782f674a8924f9ab965f64e58c5c085",
+        "--case",
+        "challenge"
+      ],
+      "private_file_sha256": "09e65f496558dcf52f5f1891cf5dd3cc327ccd70fc0eb141706f1258cd94fd70",
+      "dispositions": {
+        "experiment": {
+          "matched_offsets": [
+            0,
+            4
+          ],
+          "rejected": [
+            {
+              "fields": [
+                "/conditions/pressure/raw_literal",
+                "/conditions/pressure/value_evidence",
+                "/conditions/pressure/quantity/raw_literal",
+                "/conditions/pressure/quantity/value"
+              ],
+              "offset": 1
+            },
+            {
+              "fields": [
+                "/performance/co2_conversion/quantity/value_kind",
+                "/performance/co2_conversion/quantity/value",
+                "/performance/co2_conversion/quantity/missing_reason"
+              ],
+              "offset": 2
+            },
+            {
+              "fields": [
+                "/characterization/footnote_evidence"
+              ],
+              "offset": 3
+            }
+          ],
+          "missing": 0
+        },
+        "knowledge": {
+          "matched_offsets": [
+            0
+          ],
+          "rejected": [
+            {
+              "fields": [
+                "/scope/status",
+                "/scope/evidence"
+              ],
+              "offset": 1
+            }
+          ],
+          "missing": 1
+        }
+      },
+      "locator_count": 50
+    },
+    {
+      "attempt_id": "1944a37fd7eb4cd68451aeeef06428e2",
+      "previous_attempt": "f84de62a4ae9484d89898a79e9386706",
+      "ir_run": "0782f674a8924f9ab965f64e58c5c085",
+      "version": "0.1-offline",
+      "case": "baseline",
+      "provider": "fixed_mock",
+      "scope": "private_engineering_only",
+      "failed": false,
+      "lineage": {
+        "A04": {
+          "asset_ref": {
+            "id": "d9cd00e3-19d9-5077-9f76-829e08b7e3f0",
+            "record_type": "Asset",
+            "revision_id": "b2d99c2b-8943-571b-b63a-30bb0660a0de"
+          },
+          "asset_sha256": "be41e17868ddae3f7b3af8bbb74be8da2bd970a084261375346fc6a2ac61d396",
+          "ir_sha256": "ee6b89a61a6c271e2d9ec214d76d6d4044a905db27a55dfaae077c8f03381d82",
+          "ir_version": "0.2",
+          "locator_version": "k1-source-1"
+        },
+        "A02": {
+          "asset_ref": {
+            "id": "a3a51489-414e-5fd3-ba00-f1be57fa3493",
+            "record_type": "Asset",
+            "revision_id": "34ba853d-05a6-5b15-a76d-7e4cf1338be9"
+          },
+          "asset_sha256": "8cb2d93282eea9a847d67f445e638a199b540dabc12c264e783f535f089dbb2b",
+          "ir_sha256": "6d3ef37e7ce458f6a29b99ce2b47c1018f5c9c0273daad3efacb7896c753fe13",
+          "ir_version": "0.2",
+          "locator_version": "k1-source-1"
+        }
+      },
+      "source_version_ref": {
+        "id": "95a63865-c82a-5945-8065-0bcf5a96f123",
+        "record_type": "SourceVersion",
+        "revision_id": "11daf541-e70c-5e71-912d-650c6472e96c"
+      },
+      "response_sha256": "c94ae5229071df046a56541ba89994c1f676479a38f002f11c8d0b3b22c851c5",
+      "evidence_sha256": "7a48d48e7b6af0cd20220fa6852add58ec9a69277389b0cd400e2e1bf32c715b",
+      "result_sha256": "f50965376b89a2d3703d2560155c1ae28468cb839dedabc24991849d3d599907",
+      "counts": {
+        "experiment": {
+          "expected": 5,
+          "returned": 5,
+          "passed": 5,
+          "provider_error": false,
+          "missing": 0,
+          "rejected": 0
+        },
+        "knowledge": {
+          "expected": 3,
+          "returned": 3,
+          "passed": 3,
+          "provider_error": false,
+          "missing": 0,
+          "rejected": 0
+        }
+      },
+      "label": "correction",
+      "exit_code": 0,
+      "elapsed_ms": 585,
+      "command": [
+        "-m",
+        "catalystkb.cli",
+        "prototype-run",
+        "0782f674a8924f9ab965f64e58c5c085",
+        "--previous",
+        "f84de62a4ae9484d89898a79e9386706"
+      ],
+      "private_file_sha256": "c5f8996d5fcf503edf3ac66f1f36809bfe84cda6666dbf1f58e07aff147502ab",
+      "dispositions": {
+        "experiment": {
+          "matched_offsets": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "rejected": [],
+          "missing": 0
+        },
+        "knowledge": {
+          "matched_offsets": [
+            0,
+            1,
+            2
+          ],
+          "rejected": [],
+          "missing": 0
+        }
+      },
+      "locator_count": 50
+    },
+    {
+      "attempt_id": "79b47e0ecfa1422da463d5b033c55c84",
+      "previous_attempt": null,
+      "ir_run": "1dd9de541fbc41a58e83c7c257e6802d",
+      "version": "0.1-offline",
+      "case": "baseline",
+      "provider": "fixed_mock",
+      "scope": "private_engineering_only",
+      "failed": false,
+      "lineage": {
+        "A04": {
+          "asset_ref": {
+            "id": "d9cd00e3-19d9-5077-9f76-829e08b7e3f0",
+            "record_type": "Asset",
+            "revision_id": "b2d99c2b-8943-571b-b63a-30bb0660a0de"
+          },
+          "asset_sha256": "be41e17868ddae3f7b3af8bbb74be8da2bd970a084261375346fc6a2ac61d396",
+          "ir_sha256": "ee6b89a61a6c271e2d9ec214d76d6d4044a905db27a55dfaae077c8f03381d82",
+          "ir_version": "0.2",
+          "locator_version": "k1-source-1"
+        },
+        "A02": {
+          "asset_ref": {
+            "id": "a3a51489-414e-5fd3-ba00-f1be57fa3493",
+            "record_type": "Asset",
+            "revision_id": "34ba853d-05a6-5b15-a76d-7e4cf1338be9"
+          },
+          "asset_sha256": "8cb2d93282eea9a847d67f445e638a199b540dabc12c264e783f535f089dbb2b",
+          "ir_sha256": "6d3ef37e7ce458f6a29b99ce2b47c1018f5c9c0273daad3efacb7896c753fe13",
+          "ir_version": "0.2",
+          "locator_version": "k1-source-1"
+        }
+      },
+      "source_version_ref": {
+        "id": "95a63865-c82a-5945-8065-0bcf5a96f123",
+        "record_type": "SourceVersion",
+        "revision_id": "11daf541-e70c-5e71-912d-650c6472e96c"
+      },
+      "response_sha256": "c94ae5229071df046a56541ba89994c1f676479a38f002f11c8d0b3b22c851c5",
+      "evidence_sha256": "7a48d48e7b6af0cd20220fa6852add58ec9a69277389b0cd400e2e1bf32c715b",
+      "result_sha256": "f50965376b89a2d3703d2560155c1ae28468cb839dedabc24991849d3d599907",
+      "counts": {
+        "experiment": {
+          "expected": 5,
+          "returned": 5,
+          "passed": 5,
+          "provider_error": false,
+          "missing": 0,
+          "rejected": 0
+        },
+        "knowledge": {
+          "expected": 3,
+          "returned": 3,
+          "passed": 3,
+          "provider_error": false,
+          "missing": 0,
+          "rejected": 0
+        }
+      },
+      "label": "alternate-k1-batch",
+      "exit_code": 0,
+      "elapsed_ms": 579,
+      "command": [
+        "-m",
+        "catalystkb.cli",
+        "prototype-run",
+        "1dd9de541fbc41a58e83c7c257e6802d"
+      ],
+      "private_file_sha256": "4a617be93f72a6b77964fe67e0500f302cdcf5fdb96aeedc30602316caad450a",
+      "dispositions": {
+        "experiment": {
+          "matched_offsets": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "rejected": [],
+          "missing": 0
+        },
+        "knowledge": {
+          "matched_offsets": [
+            0,
+            1,
+            2
+          ],
+          "rejected": [],
+          "missing": 0
+        }
+      },
+      "locator_count": 50
+    }
+  ]
+}

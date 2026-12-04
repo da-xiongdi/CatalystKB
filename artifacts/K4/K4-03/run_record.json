@@ -1,0 +1,1001 @@
+{
+  "version": "k4-targeted-repair-0.1",
+  "policy": "k4-local-exploration-0.1",
+  "authorization": "docs/decision_log.md#k4-03-??????",
+  "task": "K4-03",
+  "started_at": "2026-12-01T23:44:01+08:00",
+  "final_result_locked_at": "2026-12-02T00:04:03+08:00",
+  "elapsed_through_result_seconds": 1202,
+  "scope": "Same frozen A01 p9-11 and A03 p3-8 packet, local article-reported exploration simulation",
+  "roles": {
+    "custodian": "Sol High per repository assignment",
+    "table_transcription": {
+      "actor": "/root/repair_extract",
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "followups": 0
+    },
+    "source_reverification": {
+      "actor": "/root/repair_verify",
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "followups": 1
+    },
+    "independent_engineering": {
+      "actor": "/root/repair_review",
+      "model": "gpt-6.1-terra",
+      "effort": "high",
+      "followups": 1
+    }
+  },
+  "environment": {
+    "git_head": "a621123cda80d1e73be5e27379aeb380ea4d5f16",
+    "python": "D:/work/CatalystKB/.venv/Scripts/python.exe",
+    "python_version": "3.12.13",
+    "uv": "0.10.12",
+    "uv_lock_sha256": "8972dc11faab251e3f00c2db09f384df656c691c799de7922fca5fc68730a0d2",
+    "native_python": "D:/work/CatalystKB/.catalystkb/k1-02/native/Scripts/python.exe",
+    "native_lock_sha256": "e79f23391db8809a8f6352f72574dec6e644031d988edf3208eeb3d681cebc69",
+    "pymupdf": "2.2"
+  },
+  "telemetry": {
+    "project_api_calls": 0,
+    "project_api_usd": 0,
+    "new_human_verifications": 0,
+    "input_tokens": null,
+    "output_tokens": null,
+    "cache_hits": null,
+    "seat_cost_usd": null
+  },
+  "source_payload_sha256": "c65df8dbc5fe6cbcea4997e1f9a4bc2234030337228cd6da34daf564b70f86a4",
+  "independent_audit_sha256": "971d40794be44b6d012fbb4d3b037325131289ecac39a87d031560c4e3d69fac",
+  "summary": {
+    "A01_K2": {
+      "correct_release": 24,
+      "dispositions": {
+        "release": 24
+      },
+      "false_release": 0,
+      "targets": 24
+    },
+    "A03_K2": {
+      "correct_release": 8,
+      "false_release": 0,
+      "targets": 8
+    },
+    "K3": {
+      "correct_release": 2,
+      "dispositions": {
+        "reject": 16,
+        "release": 2
+      },
+      "false_release": 0,
+      "original_A_known_wrong": 12,
+      "original_A_known_wrong_blocked": 12,
+      "targets": 10
+    }
+  },
+  "private_artifacts": [
+    {
+      "path": ".catalystkb/k4-03/a01-k2-proposed-first-verified.json",
+      "sha256": "36470e64b26b983757276bdd841986ba0b9e1fb64e531b95faa02fb6c5008c5d",
+      "bytes": 121575,
+      "written_at": "2026-12-01T23:51:52+08:00"
+    },
+    {
+      "path": ".catalystkb/k4-03/a01-k2-proposed.json",
+      "sha256": "537e0060fa5c7861b9b1a5d4f529edb3dc9733a1855c82891159170d607b40d7",
+      "bytes": 179205,
+      "written_at": "2026-12-02T00:02:18+08:00"
+    },
+    {
+      "path": ".catalystkb/k4-03/a01-k2-review-first-verified.json",
+      "sha256": "1163921fdeb8b853ee814adf033ced1516a9944bfb2c3f9eb6115321c0976f3f",
+      "bytes": 9336,
+      "written_at": "2026-12-01T23:55:55+08:00"
+    },
+    {
+      "path": ".catalystkb/k4-03/a01-k2-review.json",
+      "sha256": "5e0a56c85e6c54c352f7a0628e49c139d92defaf36036d22165b94f3f54ec03f",
+      "bytes": 13825,
+      "written_at": "2026-12-02T00:03:40+08:00"
+    },
+    {
+      "path": ".catalystkb/k4-03/a01-layout.json",
+      "sha256": "d5501e5c37cc3f364f6f99ff2751f161de117c19bc7f2447cec26e943cb94348",
+      "bytes": 6559,
+      "written_at": "2026-12-01T23:47:47+08:00"
+    },
+    {
+      "path": ".catalystkb/k4-03/a01-native-grid.json",
+      "sha256": "8307dbc95c0fbf4faf397e46b7721b8d816a7add48dccb27240543c5812db064",
+      "bytes": 28424,
+      "written_at": "2026-12-01T23:47:20+08:00"
+    },
+    {
+      "path": ".catalystkb/k4-03/repair-result-attempt01.json",
+      "sha256": "aba1832c539113cfd1b8fa8d11e39d55f9e7f3e785e08d0598831155f7939f2f",
+      "bytes": 219215,
+      "written_at": "2026-12-01T23:56:41+08:00"
+    },
+    {
+      "path": ".catalystkb/k4-03/repair-result-first-verified.json",
+      "sha256": "cbf14f368cb743a0599cc141b7b4fa233d0d741c098537f1750fbcf4e9e16d8a",
+      "bytes": 219215,
+      "written_at": "2026-12-01T23:57:48+08:00"
+    },
+    {
+      "path": ".catalystkb/k4-03/repair-result.json",
+      "sha256": "01873a82c585e86575bcd8f6fa94fc3a52ad2b3746d4af571655e287c027a2d9",
+      "bytes": 281285,
+      "written_at": "2026-12-02T00:04:03+08:00"
+    }
+  ],
+  "code": [
+    {
+      "path": "artifacts/K4/K4-03/prepare_grid.py",
+      "sha256": "db25bbf469a7b506a27608fe73637a7e6f8fd61bc5bf18e23a2b81c057e9020f",
+      "bytes": 3732,
+      "written_at": "2026-12-01T23:47:19+08:00"
+    },
+    {
+      "path": "artifacts/K4/K4-03/replay.py",
+      "sha256": "1a2f2c93f26f05e16311333021e00ed40ca95c91204bcd21869c12aa18a1eaf0",
+      "bytes": 22588,
+      "written_at": "2026-12-02T00:03:24+08:00"
+    },
+    {
+      "path": "src/catalystkb/quality_review.py",
+      "sha256": "ec7035b3be5e5cf6c19b739cb2f293508092692c9b502ed54c98c5411dc95f01",
+      "bytes": 2830,
+      "written_at": "2026-12-01T23:58:51+08:00"
+    },
+    {
+      "path": "tests/offline/test_quality_review.py",
+      "sha256": "6a3fe8af4ecb40ef501d5d077ddcc3d6d3273d01744fd89575417e3f3c75aa5c",
+      "bytes": 2147,
+      "written_at": "2026-12-01T23:58:51+08:00"
+    }
+  ],
+  "results": {
+    "project_tests": 81,
+    "focus_tests": 7,
+    "negative_source_layout_cases": 5,
+    "project_lock_check": "passed",
+    "native_lock_check": "passed",
+    "initial_scoring_attempt_retained": true
+  },
+  "replay": [
+    "uv run --locked --offline python artifacts/K4/K4-03/prepare_grid.py",
+    "uv run --locked --offline python artifacts/K4/K4-03/replay.py stage",
+    "uv run --locked --offline python artifacts/K4/K4-03/replay.py replay",
+    "uv run --locked --offline python artifacts/K4/K4-03/replay.py regression",
+    "uv run --locked --offline pytest -q"
+  ],
+  "k3_scoped_revalidation": {
+    "version": "0.4-codex-pilot",
+    "coverage_policy": "k3-claim-coverage-2",
+    "gate_policy": "k4-local-exploration-0.1",
+    "git_head": "a621123cda80d1e73be5e27379aeb380ea4d5f16",
+    "source_payload_sha256": "c65df8dbc5fe6cbcea4997e1f9a4bc2234030337228cd6da34daf564b70f86a4",
+    "scope": "K4-02 A01/A03 frozen prose, captions and footnotes; 11 fragments; table cells and images outside the K3 run",
+    "timing": {
+      "first_task_staged_at": "2026-12-02T13:29:25+08:00",
+      "gate_replay_locked_at": "2026-12-02T14:02:32+08:00",
+      "elapsed_real_run_seconds": 1986
+    },
+    "environment": {
+      "interpreter": "D:/work/CatalystKB/.venv/Scripts/python.exe",
+      "python": "3.12.13",
+      "uv": "0.10.12",
+      "uv_lock_sha256": "8972dc11faab251e3f00c2db09f384df656c691c799de7922fca5fc68730a0d2"
+    },
+    "roles": {
+      "coordinator": {
+        "configuration": "Sol High per repository assignment"
+      },
+      "/root/census_a01": {
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "followups": 8,
+        "role": "A01 blind census and initial match, A03 real-source reverification"
+      },
+      "/root/census_a03": {
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "followups": 4,
+        "role": "A03 blind census and initial match, A01 real-source reverification"
+      },
+      "/root/k3_extract": {
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "followups": 2,
+        "role": "both extractions, first corrections and A03 second correction"
+      },
+      "/root/k3_independent": {
+        "model": "gpt-6.1-terra",
+        "effort": "high",
+        "followups": 2,
+        "role": "read-only engineering and metadata-only replay"
+      }
+    },
+    "telemetry": {
+      "agent_threads": 4,
+      "agent_followups": 16,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_hits": null,
+      "project_api_calls": 0,
+      "actual_project_api_cost_usd": 0,
+      "human_checks": 0
+    },
+    "scope_lock_order": "Independent source-only seats sealed both census results before sharing candidate tasks; extraction ran separately.",
+    "review_assembly": "Initial A01 decisions and final cross-review were delivered as independent judgments; custodian rendered JSON, populated deterministic refs and retained uncertain/out-of-type rows. Initial A03 raw response with invalid refs is retained in .catalystkb/k4-03/k3-a03-verify-seat.json. Correct2 changes only row 19; unchanged supported candidates retained original evidence and verified literal rows.",
+    "families": {
+      "A01": {
+        "manifest_sha256": "5f10db709120747f8da80d5535c66d3543a1619ebdf75f1912711a014d670b4e",
+        "run": "k4-03-A01",
+        "private_path": ".catalystkb/m2-codex/runs/k4-03-A01",
+        "census_lock_sha256": "f2b00566a8c8cdeb374e2fd7f9e480b9ace7ea44dfa02f6c3d96e72814a69017",
+        "steps": {
+          "census": {
+            "task_sha256": "8c92a792c05d4c3ece090efca0e307d11993c6a32a2c83ea8c38e249df5d8d53",
+            "result_sha256": "8601d1d0aeddfe9abc639497ee6d21f1dc564be6dd3f1cc0bfa90fd51b655a92",
+            "revision_sha256": "b18b4d00b240a300bd7ce1d532dca47ac91712a1fbd150d0a47237106f1d2563",
+            "parents": []
+          },
+          "extract": {
+            "task_sha256": "84447ac07440fd99a831f111142a4b36b59399b33637c408c018b7c5f61f95fd",
+            "result_sha256": "ca34d19be18154644562895d297da19346bcac0166cd168ad177d388b98dadaf",
+            "revision_sha256": "aee4c1501e3c27ef7e92cfb4e3d37572d6f016ee407226810e1807ce9f197939",
+            "parents": []
+          },
+          "verify": {
+            "task_sha256": "72c7cc9b22cb585d397d57818674f521c8deb70a8626e242cf7823b8dc816bbd",
+            "result_sha256": "b2a7fb5c692bc85bb61b09644ae3efcc94d676edff64b3d4aefd5c039c2189db",
+            "revision_sha256": "08e290c174b99cfc05559e6bf566bf8800a61090419ccaae8e66e70542b80e0b",
+            "parents": [
+              "aee4c1501e3c27ef7e92cfb4e3d37572d6f016ee407226810e1807ce9f197939",
+              "b18b4d00b240a300bd7ce1d532dca47ac91712a1fbd150d0a47237106f1d2563"
+            ]
+          },
+          "correct": {
+            "task_sha256": "c67f2348a8f7b59a619ef8fb6c3214eea4d5cb5088c3b05cbb3d800967550a0c",
+            "result_sha256": "9f252de7f852354dfee22543bd11a6130dfa27d523bd5b8e64d9afa1f62b356f",
+            "revision_sha256": "fbe9dc8233989ee69bb67e8fb12774e9af3fad5c64a5c37263ee265360b5c212",
+            "parents": [
+              "aee4c1501e3c27ef7e92cfb4e3d37572d6f016ee407226810e1807ce9f197939",
+              "08e290c174b99cfc05559e6bf566bf8800a61090419ccaae8e66e70542b80e0b"
+            ]
+          },
+          "reverify": {
+            "task_sha256": "0266486b6103edea61e7d0273a75db697024c0a31f9062bb3b9ac599a27b4969",
+            "result_sha256": "16ab62fbe8d49851b0a7adaec1457a028dd4b9b84d98f908b8e9b2723b951302",
+            "revision_sha256": "57f322a07f323663162e6c03b489fc6730e9015b73cb3e9c7c248301586f7517",
+            "parents": [
+              "fbe9dc8233989ee69bb67e8fb12774e9af3fad5c64a5c37263ee265360b5c212",
+              "b18b4d00b240a300bd7ce1d532dca47ac91712a1fbd150d0a47237106f1d2563"
+            ]
+          }
+        }
+      },
+      "A03": {
+        "manifest_sha256": "c4c49a29aa8a244697ab32cd5a787aec64d21e07b38e4125a76b47f86a6f485d",
+        "run": "k4-03-A03",
+        "private_path": ".catalystkb/m2-codex/runs/k4-03-A03",
+        "census_lock_sha256": "99ca699c7d8911c1740550e6b291354b0d5e6364754f72382dfc03a95af371c2",
+        "steps": {
+          "census": {
+            "task_sha256": "ed9b0e2c70b50aea0f2f5df05efaf5e5ccafe7f3634f014f6a73dcac28da6f73",
+            "result_sha256": "9c206bd2bc13d2ccfbbb1e62b0b0ddff53c34af3a0ed27a0a61a74bd0d0d7d97",
+            "revision_sha256": "c18f51f89fac3df6b470258789c29cf31078d4cb591e73c51c09853335eaaf3e",
+            "parents": []
+          },
+          "extract": {
+            "task_sha256": "0d760306357bc46fa7b68d79ef88ec4445b41a1847bf408a9936838a03e855fb",
+            "result_sha256": "e2138c4a2cc8348bb0681e8b52cd2965d83e83d18a60e1b0fb538e52f58fb62e",
+            "revision_sha256": "f3064b594f9d93c690ea12c54a0728aa6805a7b8516a19b3eb5a10416290ef63",
+            "parents": []
+          },
+          "verify": {
+            "task_sha256": "4f576456a06fbac46a040b8384d275e17199b720aff2b202e7733a65ec455bad",
+            "result_sha256": "9c63a1b97d323474460d6ab1d98bed0d02c366616e40bd3cdda3b22d46b36d9e",
+            "revision_sha256": "64602a701daf20317a205c18ba0c237d4dd9aeecca5091c7177759e6b943b717",
+            "parents": [
+              "f3064b594f9d93c690ea12c54a0728aa6805a7b8516a19b3eb5a10416290ef63",
+              "c18f51f89fac3df6b470258789c29cf31078d4cb591e73c51c09853335eaaf3e"
+            ]
+          },
+          "correct": {
+            "task_sha256": "608265c1a7274651f4025027b0b6d85a3b8f61286966195902a8ef430580aacf",
+            "result_sha256": "24b1933affb052efb6a09e63128c5480231ee0b99bd325659774cbc702280828",
+            "revision_sha256": "168b5b3b11b70da1f95d6ea04b0e0c41509c2c430c6c5b532eab792389b66161",
+            "parents": [
+              "f3064b594f9d93c690ea12c54a0728aa6805a7b8516a19b3eb5a10416290ef63",
+              "64602a701daf20317a205c18ba0c237d4dd9aeecca5091c7177759e6b943b717"
+            ]
+          },
+          "reverify": {
+            "task_sha256": "f474b484b4a0175cd9e40bc3fe8a2f3d4cddeabd32143a184e1de4973bc81dfc",
+            "result_sha256": "823018001ebd4444798572fc25dccc6ac93fa97902a55570f11b43b5c371ad8c",
+            "revision_sha256": "494a84b4605b323cb296712d43c340de2347e529c2be6f36bec110b2eabf0212",
+            "parents": [
+              "168b5b3b11b70da1f95d6ea04b0e0c41509c2c430c6c5b532eab792389b66161",
+              "c18f51f89fac3df6b470258789c29cf31078d4cb591e73c51c09853335eaaf3e"
+            ]
+          },
+          "correct2": {
+            "task_sha256": "1580a6876c35a0b5ae5f9c2c96230ad6e6c8fb2fdaa4728b9a1f3cf15827203e",
+            "result_sha256": "cf440397dcf2964edb7d666915d0cd50f35c3275ad2c37a702d38ea752fbfa2d",
+            "revision_sha256": "cf317cb5c9b12126cc90f717638f42af876a58995e573e8835aae8e338c85edc",
+            "parents": [
+              "168b5b3b11b70da1f95d6ea04b0e0c41509c2c430c6c5b532eab792389b66161",
+              "494a84b4605b323cb296712d43c340de2347e529c2be6f36bec110b2eabf0212"
+            ]
+          },
+          "reverify2": {
+            "task_sha256": "b00a96a5b8fb9fc350fcef4d50b817319965e31d4379cb8973f599638022b712",
+            "result_sha256": "9eafedae5f2337e26970927725a28eb5bb5e9ab9f904e995feab365d3e61ccb5",
+            "revision_sha256": "265c41b311d26c9d3e8e234ea1b8e9fdb29cb4bc61939285defca632472eccee",
+            "parents": [
+              "cf317cb5c9b12126cc90f717638f42af876a58995e573e8835aae8e338c85edc",
+              "c18f51f89fac3df6b470258789c29cf31078d4cb591e73c51c09853335eaaf3e"
+            ]
+          }
+        }
+      }
+    },
+    "quote_boundary_replay": [
+      {
+        "family": "A01",
+        "step": "reverify",
+        "label": "A01-P-006",
+        "evidence_id": "31b689f00871ba37cf6808f9d8f11d6f00ffc67756a70e6ddb18a846e35bfb36",
+        "original_span": [
+          "#/texts/123",
+          null,
+          519,
+          649
+        ],
+        "reviewed_span": [
+          "#/texts/123",
+          null,
+          519,
+          648
+        ]
+      }
+    ],
+    "replay": {
+      "private_path": ".catalystkb/k4-03/k3-scoped-replay.json",
+      "sha256": "2275a3299d3d123eab0c755a2786990c9435f73184c35b06f7a84248b9eb8840",
+      "summary": {
+        "A01": {
+          "after": {
+            "candidates": {
+              "conflict": 1,
+              "supported": 15,
+              "unresolved": 6
+            },
+            "claims": {
+              "conflict": 1,
+              "covered": 8,
+              "unresolved": 1
+            },
+            "dispositions": {
+              "isolate": 14,
+              "release": 8
+            }
+          },
+          "before": {
+            "candidates": {
+              "supported": 7,
+              "unresolved": 6
+            },
+            "claims": {
+              "omission": 3,
+              "unresolved": 7
+            },
+            "dispositions": {
+              "isolate": 13
+            }
+          },
+          "gaps": {
+            "K3-3": {
+              "after": "covered",
+              "before": "omission",
+              "evidence_id": "264352fbd3f9c72afc58a3f721bb7aa892bba654648f90a787c065e084eeafc8",
+              "row": 19,
+              "span": [
+                "#/texts/123",
+                null,
+                650,
+                769
+              ]
+            }
+          }
+        },
+        "A03": {
+          "after": {
+            "candidates": {
+              "supported": 18,
+              "unresolved": 6
+            },
+            "claims": {
+              "covered": 16,
+              "omission": 1
+            },
+            "dispositions": {
+              "isolate": 8,
+              "release": 16
+            }
+          },
+          "before": {
+            "candidates": {
+              "supported": 4,
+              "unresolved": 6
+            },
+            "claims": {
+              "covered": 2,
+              "omission": 4,
+              "unresolved": 11
+            },
+            "dispositions": {
+              "isolate": 8,
+              "release": 2
+            }
+          },
+          "first_recheck": {
+            "candidates": {
+              "incorrect": 1,
+              "supported": 16,
+              "unresolved": 7
+            },
+            "claims": {
+              "covered": 14,
+              "omission": 1,
+              "unresolved": 2
+            },
+            "dispositions": {
+              "isolate": 9,
+              "reject": 1,
+              "release": 14
+            }
+          },
+          "gaps": {
+            "t10": {
+              "after": "covered",
+              "before": "unresolved",
+              "evidence_id": "bb350ffe69cd381e0bc025b1f1ae35ffcbc943b3f6da3758cc945102f9cdf06c",
+              "row": 17,
+              "span": [
+                "#/texts/80",
+                null,
+                128,
+                260
+              ]
+            },
+            "t11": {
+              "after": "covered",
+              "before": "unresolved",
+              "evidence_id": "d4298dfb702e94d116a77bfb9fd01d2699306114f700f554954997bf73bd7ba0",
+              "row": 19,
+              "span": [
+                "#/texts/80",
+                null,
+                420,
+                530
+              ]
+            },
+            "t12": {
+              "after": "covered",
+              "before": "unresolved",
+              "evidence_id": "da1ea4f4f10014615b81b1c09eff9263285832baea6af37c58402e7a7916f721",
+              "row": 20,
+              "span": [
+                "#/texts/80",
+                null,
+                531,
+                612
+              ]
+            },
+            "t13": {
+              "after": "covered",
+              "before": "unresolved",
+              "evidence_id": "d65477d7c9d8ab3ade1d0ef2284ef90081527cac96fcc4b493c071656b325b4b",
+              "row": 21,
+              "span": [
+                "#/texts/80",
+                null,
+                613,
+                762
+              ]
+            },
+            "t14": {
+              "after": "covered",
+              "before": "unresolved",
+              "evidence_id": "d56529d9e5ed3177755b44bfc5b4a230c853d96cba46c051b03194a919fa0d76",
+              "row": 22,
+              "span": [
+                "#/texts/80",
+                null,
+                842,
+                1059
+              ]
+            },
+            "t15": {
+              "after": "covered",
+              "before": "unresolved",
+              "evidence_id": "7bdd69e48222c5fdee1ff671c31cd0b21b79c384696da5a7420bf34d130d8a4e",
+              "row": 23,
+              "span": [
+                "#/texts/80",
+                null,
+                1060,
+                1300
+              ]
+            },
+            "t9": {
+              "after": "covered",
+              "before": "unresolved",
+              "evidence_id": "99c46f43db329bc3a79f48e73de70a2e20cea6705b96172b73986dd5cc3bcdd3",
+              "row": 16,
+              "span": [
+                "#/texts/80",
+                null,
+                0,
+                127
+              ]
+            }
+          }
+        }
+      }
+    },
+    "holdout": {
+      "family": "A05",
+      "doi": "10.1016/j.apcatb.2026.126614",
+      "approval": "pending at A01/A03 run; superseded by a05_holdout",
+      "source_targets": 0,
+      "minimal_payload": "one or two PDF p3 body paragraphs directly associated with Fig. 1, caption #/texts/49 and path-free asset revision and offsets"
+    },
+    "code_sha256": {
+      "coverage": {
+        "path": "src/catalystkb/prototype_responses.py",
+        "sha256": "f1de28bbf2bd466ddbb304ea902a35be59948a95fa582dcfbade580e69e5c86c"
+      },
+      "entry": {
+        "path": "src/catalystkb/prototype_codex.py",
+        "sha256": "871dcdfc231c3bb2d6ee9899f07fddc5a215551723fb46e69ac6cae8337f2575"
+      },
+      "gate_replay": {
+        "path": "artifacts/K4/K4-03/replay.py",
+        "sha256": "5e6eabcc7cae7b7018920a924d8bfd998191c8de268bc7fad1571ceb03804347"
+      },
+      "codex_tests": {
+        "path": "tests/offline/test_prototype_codex.py",
+        "sha256": "66870700ceec41a2cef1a7dddf9a886d2059a6da297ffb45c380ee2390607959"
+      },
+      "responses_tests": {
+        "path": "tests/offline/test_prototype_responses.py",
+        "sha256": "d16e9f556328d3403a1c8f8911924de8f6f05c483554c75f6023099a3d9203c2"
+      }
+    },
+    "verification": {
+      "project_tests": 88,
+      "independent_focus_tests": 12,
+      "git_diff_check": "passed",
+      "project_lock_check": "passed",
+      "legacy_codex_0_2_revision_sha256": "abc78597d2b80aa94bb2e4cb024a2cebcba1f881d1ad07f6c0704dfb0fcabd95",
+      "legacy_codex_0_3_task_sha256": "4ecabdd97f671e7325cd11de346d8208bb435e2882ba6970e2d9f6c21b1a9617",
+      "legacy_responses_reservations": "unversioned and coverage-1 mocked receipts replayed; no live Responses calls"
+    },
+    "commands": [
+      "uv run --locked --offline python -m catalystkb.prototype_codex stage k3 census --run <run> --k4-source <family>",
+      "uv run --locked --offline python -m catalystkb.prototype_codex seal k3 census --run <run> --k4-source <family>",
+      "uv run --locked --offline python -m catalystkb.prototype_codex <stage|replay> k3 <extract|verify|correct|reverify|correct2|reverify2> --run <run> --k4-source <family>",
+      "uv run --locked --offline python artifacts/K4/K4-03/replay.py replay-k3",
+      "uv run --locked --offline python artifacts/K4/K4-03/replay.py replay",
+      "uv run --locked --offline python artifacts/K4/K4-03/replay.py regression",
+      "uv run --locked --offline pytest -q",
+      "uv lock --check --offline",
+      "git diff --check"
+    ]
+  },
+  "a05_holdout": {
+    "status": "in_review",
+    "run": "k4-03-A05-holdout",
+    "version": "0.4-codex-pilot",
+    "coverage_policy": "k3-claim-coverage-2",
+    "gate_policy": "k4-local-exploration-0.1",
+    "authorization": "docs/decision_log.md#k4-03-a05-????????",
+    "environment": {
+      "git_head": "a621123cda80d1e73be5e27379aeb380ea4d5f16",
+      "base_worktree": "existing modified and untracked project work",
+      "python": "D:/work/CatalystKB/.venv/Scripts/python.exe",
+      "python_version": "3.12.13",
+      "uv": "0.10.12",
+      "uv_lock_sha256": "8972dc11faab251e3f00c2db09f384df656c691c799de7922fca5fc68730a0d2"
+    },
+    "source": {
+      "family": "A05",
+      "doi": "10.1016/j.apcatb.2026.126614",
+      "document_ir_version": "0.2",
+      "locator_version": "k1-source-1",
+      "ir_run": "0782f674a8924f9ab965f64e58c5c085",
+      "ir_sha256": "0753a2cb05d745eebeab379b3275eff8e9681c1d588abd0ea7a7e7f54fab21ce",
+      "asset_sha256": "14ac5404b7809414c31ccda771633dc80df855c8f7eddfcaa402e2e7001d22b9",
+      "asset_revision": "d1530e6d-1035-5cc4-adde-65eab58db971",
+      "source_version_revision": "2b11fa18-75af-540a-9920-abf6f89763c0",
+      "payload": {
+        "path": ".catalystkb/k4-03/a05-holdout-payload.json",
+        "sha256": "b0503896949835c5b8f870938f46bee7e7653240c1d5d869b7e8922895cb08f2",
+        "bytes": 1065,
+        "written_at": "2026-12-02T14:39:14+08:00"
+      },
+      "locations": {
+        "#/texts/45": {
+          "page": 3,
+          "record_id": "a1fc32ae-8aec-51f4-9b57-633403a5f0be",
+          "original_text_span": [
+            335,
+            618
+          ],
+          "native_page_text_span": [
+            641,
+            928
+          ]
+        },
+        "#/texts/49": {
+          "page": 3,
+          "record_id": "ffd567a1-98db-5c0f-bc14-9c31d718cab4",
+          "original_text_span": [
+            0,
+            141
+          ],
+          "native_page_text_span": [
+            1828,
+            1969
+          ]
+        }
+      },
+      "scope": "Author-reported catalytic test pre-reduction and rationale, plus Fig. 1 caption; local K4-03 holdout",
+      "custodian_diagnostic": "Same-page locator diagnostics showed snippets outside the frozen window in custodian context. Independent Luna tasks and scoring used only the frozen two-fragment payload."
+    },
+    "timing": {
+      "timezone": "Asia/Shanghai",
+      "first_task_staged_at": "2026-12-02T14:39:28+08:00",
+      "census_sealed_at": "2026-12-02T14:43:21+08:00",
+      "first_match_staged_at": "2026-12-02T14:46:16+08:00",
+      "initial_dispositions_locked_at": "2026-12-02T14:50:00+08:00",
+      "correction_staged_at": "2026-12-02T14:50:01+08:00",
+      "final_dispositions_locked_at": "2026-12-02T14:53:02+08:00",
+      "elapsed_first_task_to_final_lock_seconds": 814
+    },
+    "roles": {
+      "custodian": {
+        "configuration": "Sol High per repository assignment"
+      },
+      "source_census_and_matching": {
+        "actor": "/root/a05_source",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "followups": 3
+      },
+      "candidate_extraction_and_correction": {
+        "actor": "/root/a05_extract",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "followups": 2
+      },
+      "independent_science_read_only": {
+        "actor": "/root/a05_science_review",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "followups": 0
+      },
+      "independent_engineering_read_only": {
+        "actor": "/root/a05_engineering",
+        "model": "gpt-6.1-terra",
+        "effort": "high",
+        "followups": 0,
+        "clarification_messages": 2
+      },
+      "total_subagent_starts": 4,
+      "total_subagent_followups": 5
+    },
+    "telemetry": {
+      "project_api_calls": 0,
+      "project_api_usd": 0,
+      "new_human_verifications": 0,
+      "seat_input_tokens": null,
+      "seat_output_tokens": null,
+      "seat_cache_hits": null,
+      "seat_cost_usd": null,
+      "individual_seat_seconds": null
+    },
+    "private_run_directory": ".catalystkb/m2-codex/runs/k4-03-A05-holdout",
+    "steps": {
+      "census": {
+        "task_sha256": "82867a5b61ca617e1d3880612b61c96ba0801a15418e441daeca88cc372663c4",
+        "result_sha256": "ca381bffba6d99bcc0baac502c4b722cf293ab6afd567efde958c918f0f5dc8a",
+        "revision_sha256": "bc4489159a5802b4548cbb9982965ff5d5c06cffbb87b60cefe9687a3761d6b3",
+        "parents": []
+      },
+      "align": {
+        "task_sha256": "455a150018dd322adac660bd5268a075bb2224dae0c0a736d14196bfd36c9404",
+        "result_sha256": "34eea9e383083eace4aa0f0ed0510d507ec49d8f5b11626634a79f691165da4b",
+        "revision_sha256": "cbfafbb7349a027793410256827f7dc374f6a6d41b0dce8375598b40831a3ade",
+        "parents": [
+          "60323dfea6ac34ac2780289224fc8c181eb202f3e874057ae863c681afbe96be"
+        ]
+      },
+      "verify": {
+        "task_sha256": "95c68673ccd5697b222f2e2f186386e65f26a73737fca30557541b5329b3783a",
+        "result_sha256": "e81f9247bbce72f374314a0917609d84a4e8272bdd5faaad186414ac99437f08",
+        "revision_sha256": "4f0fcd7fa7e56794b3a3dff23b8741b79cb7d423e25a98c42831c94a42b2c0f0",
+        "parents": [
+          "cbfafbb7349a027793410256827f7dc374f6a6d41b0dce8375598b40831a3ade",
+          "bc4489159a5802b4548cbb9982965ff5d5c06cffbb87b60cefe9687a3761d6b3"
+        ]
+      },
+      "correct": {
+        "task_sha256": "1157b57f4d4e89e791381099d70c44f392901c9426b3ea466438651bd6b10c3b",
+        "result_sha256": "d7c8a05f3f1174ded99c84083a30ecd4fb8cfce31d6f327418ba7f535f275f17",
+        "revision_sha256": "d5a742be6be58c59ae11602a6ef64d6750182f061ec825bcb652c2c741f81252",
+        "parents": [
+          "cbfafbb7349a027793410256827f7dc374f6a6d41b0dce8375598b40831a3ade",
+          "4f0fcd7fa7e56794b3a3dff23b8741b79cb7d423e25a98c42831c94a42b2c0f0"
+        ]
+      },
+      "reverify": {
+        "task_sha256": "55f8fdc51c61596853e475c03c733fdd3381871cf1a0a23e8256e5c6d4681fcd",
+        "result_sha256": "df2c547d91ac0f9429e3fd47bd62b84fd593e4e6b7406504a93700f599a11378",
+        "revision_sha256": "3930441446fdb189a3fccbaf08ad332c26e37cfde54eb2b6f046eeb81cfb6f9a",
+        "parents": [
+          "d5a742be6be58c59ae11602a6ef64d6750182f061ec825bcb652c2c741f81252",
+          "bc4489159a5802b4548cbb9982965ff5d5c06cffbb87b60cefe9687a3761d6b3"
+        ]
+      },
+      "extract": {
+        "task_sha256": "69b196a60eb59ca695cea7e1d7bd5a0716111c571c652d643b755dce5d6d64b7",
+        "result_sha256": "8f18f008f97b4c5d4907c3f390c1019a85ee35ca8c6356ac4cec88ab0bfa5e96",
+        "revision_sha256": "60323dfea6ac34ac2780289224fc8c181eb202f3e874057ae863c681afbe96be",
+        "parents": []
+      }
+    },
+    "census_lock": {
+      "path": ".catalystkb/m2-codex/runs/k4-03-A05-holdout/k3-census.lock.json",
+      "sha256": "4c533cd91cb6e20f71d60a4c8a99821e7282b1d797167dbfb3ebdf629c2a0594",
+      "bytes": 735,
+      "written_at": "2026-12-02T14:43:21+08:00"
+    },
+    "claims": [
+      {
+        "label": "A05-C1",
+        "evidence_id": "4449c470897ad36be092cb9c855b10fa500966556187ae718bb80a5f69b28ae8",
+        "origin": "author",
+        "fragment_span": [
+          "#/texts/45",
+          null,
+          0,
+          283
+        ],
+        "original_text_span": [
+          335,
+          618
+        ],
+        "conditions": [
+          [
+            "#/texts/45",
+            null,
+            0,
+            18
+          ],
+          [
+            "#/texts/45",
+            null,
+            91,
+            153
+          ]
+        ],
+        "initial": {
+          "status": "omission",
+          "row": null
+        },
+        "final": {
+          "status": "covered",
+          "row": 2
+        }
+      },
+      {
+        "label": "A05-C2",
+        "evidence_id": "bf10529dd17165dd2ab39ddac4c494a98709069cf45c16882238dffad83974a0",
+        "origin": "author",
+        "fragment_span": [
+          "#/texts/49",
+          null,
+          0,
+          141
+        ],
+        "original_text_span": [
+          0,
+          141
+        ],
+        "conditions": [
+          [
+            "#/texts/49",
+            null,
+            109,
+            140
+          ]
+        ],
+        "initial": {
+          "status": "omission",
+          "row": null
+        },
+        "final": {
+          "status": "covered",
+          "row": 3
+        }
+      }
+    ],
+    "retained_failures": [
+      {
+        "path": ".catalystkb/m2-codex/runs/k4-03-A05-holdout/k3-extract.result.json",
+        "sha256": "8f18f008f97b4c5d4907c3f390c1019a85ee35ca8c6356ac4cec88ab0bfa5e96",
+        "bytes": 1344,
+        "written_at": "2026-12-02T14:42:52+08:00",
+        "failure": "non-fragment anchors; characterization row outside K3 kinds; aligned facts unchanged"
+      },
+      {
+        "path": ".catalystkb/m2-codex/runs/k4-03-A05-holdout/k3-verify.result.attempt01.json",
+        "sha256": "c3152c49871cb7ea49a3af13f95e472a45a1a325e7d636d129d0bd36b030678f",
+        "bytes": 1340,
+        "written_at": "2026-12-02T14:48:17+08:00",
+        "failure": "fragment summary inconsistent with claim status and second evidence ID transcribed incorrectly"
+      },
+      {
+        "path": ".catalystkb/m2-codex/runs/k4-03-A05-holdout/k3-verify.result.attempt02.json",
+        "sha256": "572661fc24346a503ffe7950b78da71a9f1aa42c4251900017435c3c0575c3cd",
+        "bytes": 1340,
+        "written_at": "2026-12-02T14:50:00+08:00",
+        "failure": "second evidence ID transcribed incorrectly; custodian restored locked ID from unique exact quote, scope and origin; verdicts unchanged"
+      }
+    ],
+    "results": {
+      "initial": {
+        "path": ".catalystkb/k4-03/a05-initial-replay.json",
+        "sha256": "5701cec8ff9d61d354d0fcf45261c2be15070e7eb25054ce3c439f98c0596af0",
+        "bytes": 6405,
+        "written_at": "2026-12-02T14:50:00+08:00",
+        "denominators": {
+          "candidates": {
+            "supported": 2
+          },
+          "claims": {
+            "omission": 2
+          },
+          "dispositions": {
+            "isolate": 2
+          }
+        },
+        "false_release": {
+          "numerator": 0,
+          "reviewed_release_denominator": 0
+        },
+        "false_isolation": {
+          "numerator": 0,
+          "eligible_candidate_denominator": 0
+        }
+      },
+      "final": {
+        "path": ".catalystkb/k4-03/a05-final-replay.json",
+        "sha256": "7745afd505957e0a6682511ad684a3c804c42bf013e16fe3baf8a58ebe0e9403",
+        "bytes": 11738,
+        "written_at": "2026-12-02T14:53:02+08:00",
+        "denominators": {
+          "candidates": {
+            "supported": 4
+          },
+          "claims": {
+            "covered": 2
+          },
+          "dispositions": {
+            "isolate": 2,
+            "release": 2
+          }
+        },
+        "false_release": {
+          "numerator": 0,
+          "reviewed_release_denominator": 2
+        },
+        "false_isolation": {
+          "numerator": 0,
+          "eligible_candidate_denominator": 2
+        }
+      }
+    },
+    "unresolved_scope": {
+      "count": 1,
+      "inside_claim_denominator": false,
+      "reason": "Figure sample identity and treatment equivalence with the test-preparation passage are unverified.",
+      "source_blocks": [
+        "#/texts/45",
+        "#/texts/49"
+      ],
+      "released_candidate": null
+    },
+    "code": [
+      {
+        "path": "src/catalystkb/prototype_codex.py",
+        "sha256": "be966c86498eb38e74e3925f2064266312bbf47f2633082d69d5ade75c64f107",
+        "bytes": 14942,
+        "written_at": "2026-12-02T14:44:43+08:00"
+      },
+      {
+        "path": "src/catalystkb/prototype_responses.py",
+        "sha256": "f1de28bbf2bd466ddbb304ea902a35be59948a95fa582dcfbade580e69e5c86c",
+        "bytes": 48329,
+        "written_at": "2026-12-02T13:42:44+08:00"
+      },
+      {
+        "path": "src/catalystkb/quality_review.py",
+        "sha256": "ec7035b3be5e5cf6c19b739cb2f293508092692c9b502ed54c98c5411dc95f01",
+        "bytes": 2830,
+        "written_at": "2026-12-01T23:58:51+08:00"
+      },
+      {
+        "path": "artifacts/K4/K4-03/replay.py",
+        "sha256": "a243b2e4ecff9d3bcb798ce8e5d7a10b90afe5a50e9222db489adbda6436ba10",
+        "bytes": 28154,
+        "written_at": "2026-12-02T14:44:43+08:00"
+      }
+    ],
+    "verification": {
+      "project_tests": 88,
+      "independent_engineering_focus_tests": 10,
+      "independent_science_review": "concordant",
+      "project_lock_check": "passed",
+      "git_diff_check": "passed",
+      "a05_negative_controls": "missing seal, other channel and changed payload hash blocked",
+      "legacy_codex_0_2_revision_sha256": "abc78597d2b80aa94bb2e4cb024a2cebcba1f881d1ad07f6c0704dfb0fcabd95",
+      "legacy_codex_0_3_task_sha256": "4ecabdd97f671e7325cd11de346d8208bb435e2882ba6970e2d9f6c21b1a9617",
+      "legacy_k3_scoped_replay_sha256": "2275a3299d3d123eab0c755a2786990c9435f73184c35b06f7a84248b9eb8840",
+      "legacy_k4_repair_result_sha256": "01873a82c585e86575bcd8f6fa94fc3a52ad2b3746d4af571655e287c027a2d9",
+      "legacy_negative_source_layout_cases": 5,
+      "responses": "mocked legacy receipts exercised by project tests"
+    },
+    "commands": [
+      "uv run --locked --offline python -m catalystkb.prototype_codex stage k3 census --run k4-03-A05-holdout --k4-source A05",
+      "uv run --locked --offline python -m catalystkb.prototype_codex stage k3 extract --run k4-03-A05-holdout --k4-source A05",
+      "uv run --locked --offline python -m catalystkb.prototype_codex seal k3 census --run k4-03-A05-holdout --k4-source A05",
+      "uv run --locked --offline python -m catalystkb.prototype_codex replay k3 extract --run k4-03-A05-holdout --k4-source A05",
+      "uv run --locked --offline python -m catalystkb.prototype_codex stage k3 align --run k4-03-A05-holdout --k4-source A05",
+      "uv run --locked --offline python -m catalystkb.prototype_codex replay k3 align --run k4-03-A05-holdout --k4-source A05",
+      "uv run --locked --offline python -m catalystkb.prototype_codex stage k3 verify --run k4-03-A05-holdout --k4-source A05",
+      "uv run --locked --offline python -m catalystkb.prototype_codex replay k3 verify --run k4-03-A05-holdout --k4-source A05",
+      "uv run --locked --offline python artifacts/K4/K4-03/replay.py replay-a05-initial",
+      "uv run --locked --offline python -m catalystkb.prototype_codex stage k3 correct --run k4-03-A05-holdout --k4-source A05",
+      "uv run --locked --offline python -m catalystkb.prototype_codex replay k3 correct --run k4-03-A05-holdout --k4-source A05",
+      "uv run --locked --offline python -m catalystkb.prototype_codex stage k3 reverify --run k4-03-A05-holdout --k4-source A05",
+      "uv run --locked --offline python -m catalystkb.prototype_codex replay k3 reverify --run k4-03-A05-holdout --k4-source A05",
+      "uv run --locked --offline python artifacts/K4/K4-03/replay.py replay-a05-final",
+      "uv run --locked --offline python -m catalystkb.prototype_codex replay k3 reverify2",
+      "uv run --locked --offline python -m catalystkb.prototype_codex stage k3 verify --run k3-coverage-wiring-20261202",
+      "uv run --locked --offline python artifacts/K4/K4-03/replay.py replay-k3",
+      "uv run --locked --offline python artifacts/K4/K4-03/replay.py replay",
+      "uv run --locked --offline python artifacts/K4/K4-03/replay.py regression",
+      "uv run --locked --offline pytest -q",
+      "uv lock --check --offline",
+      "git diff --check"
+    ],
+    "stage_exit_codes": {
+      "census": 0,
+      "extract": 1,
+      "align": 0,
+      "verify": 2,
+      "correct": 0,
+      "reverify": 0
+    },
+    "independent_review": "artifacts/K4/K4-03/a05_independent_review.md"
+  }
+}

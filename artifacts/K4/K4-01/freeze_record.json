@@ -1,0 +1,62 @@
+{
+  "agents": {
+    "backend_tokens": null,
+    "cache": null,
+    "independent": "/root/k4_protocol_review",
+    "independent_followups": 1,
+    "independent_new_threads": 1,
+    "independent_requested_effort": "high",
+    "independent_requested_model": "gpt-6.1-terra",
+    "main_requested_config": "Sol High",
+    "seat_wall_seconds": null
+  },
+  "cohort_check": {
+    "assets": 5,
+    "blind_text_screen_block_counts": {
+      "10.1016/j.apcatb.2026.126614": 45,
+      "10.1016/j.jcat.2024.115344": 57,
+      "10.1021/jacs.4c01077": 55,
+      "10.1098/rsos.221213": 32
+    },
+    "cohort_sha256": "db0ef9f6edde5401ecf096b001b285af0e0bde009d014677121c8150dbaa05bb",
+    "command": "uv run --locked --offline python artifacts/K4/K4-01/verify_cohort.py",
+    "cross_family_block_pairs": 11759,
+    "exit": 0,
+    "initial_families": 4,
+    "suspect_text_reuse": []
+  },
+  "environment": {
+    "git_head": "a621123cda80d1e73be5e27379aeb380ea4d5f16",
+    "python_executable": "D:\\work\\CatalystKB\\.venv\\Scripts\\python.exe",
+    "python_version": "3.12.13",
+    "uv": "0.10.12",
+    "uv_lock_sha256": "8972dc11faab251e3f00c2db09f384df656c691c799de7922fca5fc68730a0d2"
+  },
+  "execution": {
+    "elapsed_seconds": 698,
+    "human_spot_check_minutes": 0,
+    "human_spot_checks": 0,
+    "runtime_api_cost_usd": "0",
+    "runtime_api_requests": 0,
+    "start_marker": "after_authorization_ledger_update"
+  },
+  "files_sha256": {
+    "cohort.json": "db0ef9f6edde5401ecf096b001b285af0e0bde009d014677121c8150dbaa05bb",
+    "frozen_quality_protocol.md": "3ee93938dc6f11eb27c3f0874a691e3930be8dae4dc6015169aac345d01467a4",
+    "independent_review.md": "b700f08989d87434dd4b16283acfc7dec26948088479de456d1b4d89b2a00e3b",
+    "verify_cohort.py": "610a8e88de61d0719cb198f29be0db9f26331de3dfe9780dc4ad1e0af5db4372"
+  },
+  "frozen_at": "2026-12-01T14:40:22+08:00",
+  "lock_check": {
+    "command": "uv lock --check --offline",
+    "exit": 0,
+    "packages": 12
+  },
+  "protocol_version": "k4-quality-0.1",
+  "regression": {
+    "command": "uv run --locked --offline pytest -q",
+    "passed": 74,
+    "seconds": 3.29
+  },
+  "status": "frozen_for_user_review"
+}

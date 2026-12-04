@@ -74,12 +74,15 @@ def package_files(root):
     return paths
 
 
-def validate_package(root):
+def validate_package(root, *, expected_manifest_sha256=None):
     root = Path(root)
     required = set(MEMBER_FILES.values()) | {VOCABULARY}
     if package_files(root) != required | {'manifest.json'}:
         raise ValueError('unexpected or missing member')
-    manifest = Manifest.model_validate(decode((root / 'manifest.json').read_bytes()))
+    raw_manifest = (root / 'manifest.json').read_bytes()
+    if expected_manifest_sha256 is not None and fingerprint(raw_manifest)['sha256'] != expected_manifest_sha256:
+        raise ValueError('historical manifest SHA-256 mismatch')
+    manifest = Manifest.model_validate(decode(raw_manifest))
     paths = [entry.path for entry in manifest.files]
     if len(paths) != len(set(paths)) or set(paths) != required:
         raise ValueError('invalid manifest members')
@@ -130,7 +133,16 @@ class MockProvider:
     capabilities = frozenset(CHANNELS)
 
     def __init__(self, path):
-        self.source_bytes = Path(path).read_bytes()
+        self._load(Path(path).read_bytes())
+
+    @classmethod
+    def from_bytes(cls, data):
+        provider = cls.__new__(cls)
+        provider._load(data)
+        return provider
+
+    def _load(self, data):
+        self.source_bytes = data
         self.responses = decode(self.source_bytes)
         if not isinstance(self.responses, dict):
             raise ValueError('invalid mock response file')

@@ -1,0 +1,17 @@
+{
+  "frozen_at": "2026-12-01T15:57:02+08:00",
+  "configuration_sha256": "430bbb2799a35b441bd8bf1d2c3077d9f893193126b962def161fd0fe644662a",
+  "role_prompts_sha256": "1459905551e337e4a0c64495c6327c4eebe852b325db67173ffd8828a47ab1c0",
+  "projection": {
+    "payload_bytes": 24006,
+    "A01": {"transmitted_blocks": 8, "table_crop_bytes": 128529, "source_anchor": "bb254b73-a181-5a7a-ba8e-01687faae559"},
+    "A03": {"transmitted_blocks": 5, "table_crop_bytes": 37222, "source_anchor": "0f4ef234-279d-592c-80ee-7546fcd9332a"}
+  },
+  "scope_restrictions": [
+    "Only the two main article revisions and physical page bounds in the approved configuration",
+    "Native exact hash screens and the existing K4-01 family metadata do not prove absence of external reuse",
+    "A01 p9 attribution marker: isolate unresolved reused-experiment provenance. No study-independent training or validation truth",
+    "No SI, underlying data, original plot readout, or full documents shared with the seats",
+    "No complete source-first human reference; prior confirmations remain directed diagnostic checks"
+  ]
+}

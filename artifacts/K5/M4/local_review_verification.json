@@ -1,0 +1,265 @@
+{
+  "project_api_calls": 0,
+  "receipts_sha256": {
+    "artifacts/K5/K5-02/import_receipt.json": "9202100f457ed719e0af685afffa6a8ab1a3845f4837e78bc47431ac3a8ab64d",
+    ".catalystkb/m4-review-20261203/k5-02-import-receipt.json": "133dafda9a1543125ef2f278f89b2f329b93f915a35b53357509f9fcc0a11440",
+    "artifacts/K5/K5-03/verification.json": "2da259c57c064c3b8afe1d796dc8fcc199725d140bc35b559c77b1ae71951c03",
+    ".catalystkb/m4-review-20261203/k5-03-verification.json": "7f998ba24037377eb8db119b60f978b9d4a6f90ece7c242cc85e37cfc9a83fbc"
+  },
+  "package_file_sha256": {
+    "K0": {
+      "assets.jsonl": "a7b32472eac3be21dd11146d9e5cee588d3c0a42e755a707c596c7967c411d28",
+      "claims.jsonl": "1f463d96503ff0a825a2c93767ee9ecd511d0f737828ed78fd1aefb2a0acc8f2",
+      "evidence.jsonl": "c78740bc4ae787374abb8fee667c36248aceab2063192f65307a093598a88ab9",
+      "experiments.jsonl": "b6f8ca38503f922fc29d327d8348bf9b794d9ba47993d96a562df6540cf9e42e",
+      "manifest.json": "e5b5283bf63d93cce9ed253ec915b7846f77ed291b594da4f08e00600e357322",
+      "materials.jsonl": "3194693a60ddfc6e140f530dcd91f55da7bf885baf8b4304fb36f694492ad733",
+      "metrics.jsonl": "ec0cbc481167912f1a7a26f11089fca5b6289c0c571c8c31b3245aa2757c9b98",
+      "observations.jsonl": "b459fae8b95d9396a5a1c6b1938fec0dc7d181721b3db9e99db771307eccdd68",
+      "provenance.jsonl": "d31246903b31a28fe1b7b82a3920b9048758553883d2e85f0c1be61142911305",
+      "sources.jsonl": "1876bfdf6cc5de87ce05f2ea47a1867bce6cac2fa267e909626a074b9cc31bc8",
+      "vocab/vocab.json": "d2f16c826d395adc64bb425a5d1b75e2e1ed1330e252933095fcd13252465c57"
+    },
+    "K5": {
+      "assets.jsonl": "5bd089b1bf9c6ae28da6dd5426f50e5406950206017f38919a3635dd0a965725",
+      "claims.jsonl": "55d122c85c9da1a07158175cba701b957daccd85e75f0a482bffc6086ab17568",
+      "evidence.jsonl": "c10df92027af8e0979eae41a6e521286f54129ad737a021a20065c10fb546256",
+      "manifest.json": "2bd0745a103e54bb28fd186ac57a7a65bfcc8df0d30f7f687757d5df95370f4c",
+      "observations.jsonl": "52c97cf3e9be50f67bef371d1ac7016b7d8b6521ac5a601617d74586f96725aa",
+      "provenance.jsonl": "12db2bb4a632b9ba32c57e554d208546376b0e8f6759b8317befafb9775cacd8",
+      "schemas/local-package.json": "1b71dfdf79e333b910d772bd0637902f68c199b63e741f800c8f45e2a7a7156a",
+      "sources.jsonl": "a73fc395c744668ff234de62f1df6a6b4bfa0d23ae3fb5127ce5570548af8db6",
+      "vocab/vocab.json": "059a8a793e0cb51b2f72788e29ba92ccf32995bc115368200264207c7f91a88c"
+    }
+  },
+  "cat_ai": {
+    "release_id": "0ecb6788-7850-5caa-9c21-354415ea4f80",
+    "manifest_sha256": "2bd0745a103e54bb28fd186ac57a7a65bfcc8df0d30f7f687757d5df95370f4c",
+    "mapping_version": "catalystkb-local-1",
+    "scope": "m3-a01-a03-local",
+    "purpose": "local_exploration",
+    "counts": {
+      "K2": {
+        "received": 32,
+        "restricted": 32,
+        "excluded_from_import": 0,
+        "excluded_from_research": 32
+      },
+      "K3": {
+        "received": 19,
+        "restricted": 19,
+        "excluded_from_import": 0,
+        "excluded_from_research": 19
+      }
+    },
+    "research_eligible": false,
+    "code_sha256": "6b16f25cf614bb13fb7a6cd8984ba0ae9d56ce29f0b8e195ff239e3806be7cd0",
+    "config_sha256": [
+      "1ca0458709fa918daebe3b54b0b6775eabb01f1cf6e3f53159b1149859972e35",
+      "82ca973f7daf7c70494e57a0334b2058eb41400628c5b94018c0e5978c46cf89"
+    ],
+    "catalogs_read_only": [
+      "D:\\work\\Cat_AI\\artifacts\\reports\\k5-02-20261203\\data\\catalystkb-local\\releases.sqlite",
+      "D:\\work\\Cat_AI\\artifacts\\reports\\m4-review-20261203\\data\\catalystkb-local\\releases.sqlite"
+    ],
+    "members_matching_bundle_per_catalog": 546,
+    "research_db_matches_receipt_hash": true,
+    "evidence_resolutions": 2,
+    "reused_inserted_members": 0,
+    "failed_cases": [
+      {
+        "scenario": "tampered_member",
+        "catalog": "fresh",
+        "partial_records": 0,
+        "command_index": 7
+      },
+      {
+        "scenario": "tampered_member",
+        "catalog": "populated",
+        "partial_records": 0,
+        "command_index": 8
+      },
+      {
+        "scenario": "wrong_purpose",
+        "catalog": "fresh",
+        "partial_records": 0,
+        "command_index": 9
+      },
+      {
+        "scenario": "wrong_purpose",
+        "catalog": "populated",
+        "partial_records": 0,
+        "command_index": 10
+      },
+      {
+        "scenario": "missing_evidence_file",
+        "catalog": "fresh",
+        "partial_records": 0,
+        "command_index": 11
+      },
+      {
+        "scenario": "missing_evidence_file",
+        "catalog": "populated",
+        "partial_records": 0,
+        "command_index": 12
+      },
+      {
+        "scenario": "transaction_write_failure",
+        "catalog": "empty_initialized",
+        "partial_records": 0,
+        "command_index": 13
+      }
+    ],
+    "research_status_counts": {
+      "import_run": 0,
+      "staged_record": 0,
+      "curated_record": 0
+    },
+    "command_exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "repeat_elapsed_seconds": 13.19
+  },
+  "lifecycle": {
+    "journals_read_only": [
+      "D:\\work\\CatalystKB\\.catalystkb\\k5-03\\k5-03-20261203.sqlite",
+      "D:\\work\\CatalystKB\\.catalystkb\\k5-03\\k5-03-20261203-restored.sqlite",
+      "D:\\work\\CatalystKB\\.catalystkb\\k5-03\\m4-review-20261203.sqlite",
+      "D:\\work\\CatalystKB\\.catalystkb\\k5-03\\m4-review-20261203-restored.sqlite"
+    ],
+    "journal_integrity_and_exact_entries_per_catalog": 2,
+    "versions": {
+      "correction": {
+        "release_id": "a4486d6a-8090-5225-8f16-cf7d88e73dd8",
+        "manifest_sha256": "1c501982d217583d07739d6ddcd95251a2419ebd70d3e359243e815c9bf7c988",
+        "members": 37
+      },
+      "withdrawal": {
+        "release_id": "a5f67daa-0515-5a7c-a03f-c41fbfdb31b7",
+        "manifest_sha256": "d925370654b0c3001b4f109719e54d5223af64e10fc065d93cad951099a80759",
+        "members": 35
+      }
+    },
+    "failed_cases": [
+      {
+        "scenario": "wrong-parent-hash",
+        "error": {
+          "command": "release",
+          "code": "ValueError",
+          "detail": "delta parent release or manifest hash differs from current history"
+        },
+        "current_release_id": "528f80c4-a645-52c3-a44e-33f80b5e2c19"
+      },
+      {
+        "scenario": "missing-dependent-revision",
+        "error": {
+          "command": "release",
+          "code": "ValueError",
+          "detail": "missing dependency revision"
+        },
+        "current_release_id": "528f80c4-a645-52c3-a44e-33f80b5e2c19"
+      },
+      {
+        "scenario": "wrong-derived-value",
+        "error": {
+          "command": "release",
+          "code": "ValueError",
+          "detail": "yield value mismatch"
+        },
+        "current_release_id": "528f80c4-a645-52c3-a44e-33f80b5e2c19"
+      },
+      {
+        "scenario": "reused-prior-revision",
+        "error": {
+          "command": "release",
+          "code": "ValueError",
+          "detail": "correction must have new content and an unused revision"
+        },
+        "current_release_id": "a4486d6a-8090-5225-8f16-cf7d88e73dd8"
+      },
+      {
+        "scenario": "withdrawal-with-live-dependency",
+        "error": {
+          "command": "release",
+          "code": "ValueError",
+          "detail": "missing dependency revision"
+        },
+        "current_release_id": "a4486d6a-8090-5225-8f16-cf7d88e73dd8"
+      },
+      {
+        "scenario": "write-failure-after-insert",
+        "error": {
+          "command": "release",
+          "code": "IntegrityError",
+          "detail": "local release input or registry operation failed"
+        },
+        "current_release_id": "a4486d6a-8090-5225-8f16-cf7d88e73dd8",
+        "extra_rows": 0
+      },
+      {
+        "scenario": "stale-correction-after-withdrawal",
+        "error": {
+          "command": "release",
+          "code": "ValueError",
+          "detail": "delta parent release or manifest hash differs from current history"
+        },
+        "current_release_id": "a5f67daa-0515-5a7c-a03f-c41fbfdb31b7"
+      },
+      {
+        "scenario": "missing-catalog-with-checkpoint",
+        "error": {
+          "command": "release",
+          "code": "ValueError",
+          "detail": "lifecycle replay manifest SHA-256 differs from expected checkpoint"
+        }
+      }
+    ],
+    "command_exit_codes": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "repeat_elapsed_seconds": 10.41
+  },
+  "read_only_comparison_elapsed_seconds": 0.015
+}

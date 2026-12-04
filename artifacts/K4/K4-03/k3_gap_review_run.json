@@ -1,0 +1,78 @@
+{
+  "task": "K4-03",
+  "scope": "K3 omitted target review and repair-scope analysis",
+  "date": "2026-12-02",
+  "source_payload_sha256": "c65df8dbc5fe6cbcea4997e1f9a4bc2234030337228cd6da34daf564b70f86a4",
+  "historic_result_sha256": "01873a82c585e86575bcd8f6fa94fc3a52ad2b3746d4af571655e287c027a2d9",
+  "cases": {
+    "A01": {
+      "actor": "/root/audit_source_check",
+      "packet_sha256": "238024abbea4a2b5e3589eb5eacb20482ce0c849fd5a29b02e66a2180be17c29",
+      "packet_written_at": "2026-12-02T09:14:08+08:00",
+      "result_sha256": "1cce57390c81bbf65046a5bf8ea52dfabe5935230541ebeec17e4569253dc740",
+      "result_written_at": "2026-12-02T09:19:37+08:00",
+      "first_output_sha256": "216efcd95f5a451a096aea726086e74e1cbe4361b42377be88a72275cbc3f1c9",
+      "first_output_issue": "CJK text had been replaced with question marks during shell transport; prose reissued with ASCII text",
+      "source_revision": "5e59a7eb-269f-5f44-9c1e-22e3ab241111",
+      "asset_revision": "bde8bf86-c18a-522d-bd11-36f3a99632e6",
+      "reference_sha256": "d7fc09321696b903c6e65ea5a2ef930f0492682dfcad76d25bc5f40f1c7f01e4",
+      "reference_ids": [
+        "K3-3"
+      ],
+      "dispositions": {
+        "reference_issue": 1
+      }
+    },
+    "A03": {
+      "actor": "/root/audit_a03",
+      "packet_sha256": "7f4d3e908f85cde9c73231b63fe542d33a95403484262aeb04123889cd1a9ab1",
+      "packet_written_at": "2026-12-02T09:14:08+08:00",
+      "result_sha256": "3e2579927e3f8b24828aaf14b64c1196304bddfec717072357c79fb0fb438baf",
+      "result_written_at": "2026-12-02T09:19:36+08:00",
+      "first_output_sha256": "eb9e8aa7f4c6b4e03a3b2a58bfb50eafafa7928372bfc2792b2492ecd11e52a6",
+      "first_output_issue": "CJK text had been replaced with question marks during shell transport; prose reissued with ASCII text",
+      "source_revision": "cc20e56d-2a80-5e1b-8762-953d89c972e5",
+      "asset_revision": "082cd15a-6478-56b1-8bba-5d2ba288a328",
+      "reference_sha256": "a1568351178ed253c2a296fb868225e0416ea7a49f928b90ef9ff00d1e9dc570",
+      "reference_ids": [
+        "t10",
+        "t11",
+        "t12",
+        "t13",
+        "t14",
+        "t15",
+        "t9"
+      ],
+      "dispositions": {
+        "partial": 1,
+        "omitted": 6
+      }
+    }
+  },
+  "environment": {
+    "git_head": "a621123cda80d1e73be5e27379aeb380ea4d5f16",
+    "python": "D:/work/CatalystKB/.venv/Scripts/python.exe",
+    "python_version": "3.12.13",
+    "uv": "0.10.12",
+    "uv_lock_sha256": "8972dc11faab251e3f00c2db09f384df656c691c799de7922fca5fc68730a0d2",
+    "native_python": "D:/work/CatalystKB/.catalystkb/k1-02/native/Scripts/python.exe",
+    "native_lock_sha256": "e79f23391db8809a8f6352f72574dec6e644031d988edf3208eeb3d681cebc69",
+    "pymupdf": "2.2"
+  },
+  "execution": {
+    "project_api_calls": 0,
+    "reference_rescoring": false,
+    "source_review_model": "gpt-6-luna",
+    "requested_reasoning_effort": "medium",
+    "new_threads": 0,
+    "followups": 4,
+    "input_tokens": null,
+    "output_tokens": null,
+    "cache_hits": null
+  },
+  "verification": {
+    "quality_review_tests_passed": 7,
+    "source_layout_negative_cases_rejected": 5,
+    "historic_replay": "passed"
+  }
+}

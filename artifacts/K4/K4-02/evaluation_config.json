@@ -1,0 +1,27 @@
+{
+  "version": "k4-02-codex-0.1",
+  "protocol": "k4-quality-0.1",
+  "protocol_sha256": "3ee93938dc6f11eb27c3f0874a691e3930be8dae4dc6015169aac345d01467a4",
+  "preflight_sha256": "5190012ed22d674e3a62f559df55f206b91ed54fb3e5545d1de7fb2c08361c28",
+  "payload_sha256": "c65df8dbc5fe6cbcea4997e1f9a4bc2234030337228cd6da34daf564b70f86a4",
+  "reference_sha256": "f133b86f64645fcae814cde37da6bc76454e0259acce36a9eb40ecf6831efba1",
+  "interface": "Codex isolated conversation threads with scoped local reads",
+  "model_requested": "gpt-6-luna",
+  "reasoning_effort_requested": "medium",
+  "scoring_model_requested": "gpt-6.1-terra",
+  "scoring_reasoning_effort_requested": "high",
+  "timezone": "Asia/Shanghai",
+  "use": "local exploration simulation limited to article-reported evidence",
+  "scope": {
+    "A01": {"physical_pages": [9, 11], "admission": "reported observations only; historical experiment identity isolated unless proven"},
+    "A03": {"physical_pages": [3, 8], "admission": "reported observations only; SI-dependent and unattributed material isolated"}
+  },
+  "sampling": {"source_layer": "source", "proposed_release_layer": "release", "complex_layer": "complex",
+    "complex_priority": ["identity_or_attribution", "missing_or_unit", "condition_or_stance", "other_evidence"]},
+  "human": {"primary_complete_anchors": 0, "directed_records": 2, "directed_confirmed_fields": 5,
+    "reviewer": "project user", "exposure": "suggested values visible before directed review", "actual_minutes": null},
+  "cost": {"project_api_calls": 0, "project_api_usd": 0, "codex_seat_billed_cost_usd": null},
+  "replay": "deterministic artifact checks and scoring; fresh model generation is not byte-deterministic",
+  "output": "private source and run evidence, shareable aggregate local report",
+  "stages": ["A", "B1", "B2", "C1", "C2", "opaque_scoring", "unblind"]
+}

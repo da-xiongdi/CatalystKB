@@ -5,11 +5,13 @@ from pathlib import Path
 import sqlite3
 import sys
 import tempfile
+from uuid import UUID
 
 from pydantic import ValidationError
 
 from catalystkb.offline import run, validate_package, validate_preview
 from catalystkb.literature import IntakeApproval, LiteratureRegistry, LocalFileSource, preview_snapshot
+from catalystkb.prototype_responses import Pilot, PilotError, STEPS, public_result
 from catalystkb.zotero import ZoteroClient
 
 
@@ -53,6 +55,19 @@ def _configured_source(path):
     return data
 
 
+def _registry_scope(args, config):
+    scope = (args.provider, args.library, args.scope)
+    if all(scope):
+        return scope
+    if any(scope):
+        raise ValueError('provide provider, library and scope together')
+    default = _configured_source(config)
+    return (
+        'zotero', default['server_id'] + '/users/0',
+        default['collection'] + ('/recursive' if default['recursive'] else ''),
+    )
+
+
 def _literature(args):
     command = args.literature_command
     if command == 'check':
@@ -73,18 +88,10 @@ def _literature(args):
         finally:
             temporary.unlink(missing_ok=True)
         return {'provider': 'zotero', 'configured': True, 'recursive': args.recursive}
-    if command in ('inputs', 'history'):
-        if not any((args.provider, args.library, args.scope)):
-            default = _configured_source(config)
-            args.provider = 'zotero'
-            args.library = default['server_id'] + '/users/0'
-            args.scope = default['collection'] + ('/recursive' if default['recursive'] else '')
-        elif not all((args.provider, args.library, args.scope)):
-            raise ValueError('provide provider, library and scope together')
     if command == 'inputs':
-        return registry.parser_inputs(args.provider, args.library, args.scope, args.revision)
+        return registry.parser_inputs(*_registry_scope(args, config), args.revision)
     if command == 'history':
-        return registry.history(args.provider, args.library, args.scope)
+        return registry.history(*_registry_scope(args, config))
     if args.collection:
         if args.scope:
             raise ValueError('--scope is only used with a local manifest')
@@ -119,6 +126,131 @@ def _literature(args):
     return result
 
 
+def _document_commands(sub):
+    command = sub.add_parser('document', help='Build or read the private K1 Document IR')
+    commands = command.add_subparsers(dest='document_command', required=True)
+    build = commands.add_parser('build', help='Convert the approved K1-02 cohort using verified parser outputs')
+    build.add_argument('--native-run')
+    build.add_argument('--docling-run')
+    for name in ('inspect', 'replay', 'read', 'evidence', 'image'):
+        action = commands.add_parser(name)
+        action.add_argument('run', help='Document IR run ID')
+        if name == 'replay':
+            action.add_argument('second_run')
+        if name in ('read', 'evidence', 'image'):
+            action.add_argument('asset', help='K1 asset alias')
+        if name in ('evidence', 'image'):
+            action.add_argument('block', help='Stable block ID')
+        if name == 'read':
+            action.add_argument('--page', type=int)
+            action.add_argument('--kind')
+        if name == 'evidence':
+            action.add_argument('--cell', nargs=2, type=int, metavar=('ROW', 'COLUMN'))
+        if name == 'image':
+            action.add_argument('--fragment', type=int, default=0)
+            action.add_argument('--output', type=Path, required=True)
+
+
+def _document(args):
+    from catalystkb.document_ir import DEFAULT_RUNS, DocumentReader, build_batch, compare_replay
+
+    root = Path.cwd()
+    private = root / '.catalystkb'
+    if private.is_symlink() or private.is_junction():
+        raise ValueError('local state directory must be project-owned')
+    action = args.document_command
+    registry = LiteratureRegistry(private / 'literature')
+    if action == 'build':
+        args.provider = args.library = args.scope = None
+        scope = _registry_scope(args, private / 'zotero.json')
+        runs = {'native': args.native_run, 'docling': args.docling_run}
+        batch = build_batch(root, registry, scope, {
+            engine: run or DEFAULT_RUNS[engine] for engine, run in runs.items()
+        })
+        return {key: batch[key] for key in ('run_id', 'asset_count', 'ready')}, (
+            batch['ready'] != batch['asset_count']
+        )
+    reader = DocumentReader(root, args.run)
+    if action == 'inspect':
+        return reader.manifest, not reader.complete
+    if action == 'replay':
+        second = DocumentReader(root, args.second_run)
+        result = compare_replay(reader, second)
+        return result, not (reader.complete and second.complete and
+                            all(entry['within_tolerance'] for entry in result.values()))
+    if action == 'read':
+        return reader.context(args.asset, page=args.page, kind=args.kind), False
+    if action == 'evidence':
+        return reader.evidence(args.asset, args.block, cell=args.cell), False
+    from catalystkb.document_ir import materialize_image
+
+    args.provider = args.library = args.scope = None
+    scope = _registry_scope(args, private / 'zotero.json')
+    return materialize_image(reader, registry, scope, args.asset, args.block, args.fragment, args.output), False
+
+
+def _release_commands(sub):
+    release = sub.add_parser("release", help="Build and inspect the K5 local research snapshot")
+    actions = release.add_subparsers(dest="release_command", required=True)
+    actions.add_parser("build", help="Build the approved immutable local package")
+    candidate = actions.add_parser("candidate", help="Build or validate the M4 local admission candidate")
+    candidate.add_argument("action", choices=("build", "validate"))
+    candidate.add_argument("package", type=Path)
+    validate = actions.add_parser("validate", help="Replay a K5 local or historical K0 package")
+    validate.add_argument("package", type=Path)
+    query = actions.add_parser("query", help="Filter a validated local snapshot using exact source values")
+    query.add_argument("package", type=Path)
+    query.add_argument("--channel", choices=("K2", "K3"), required=True)
+    query.add_argument("--family", choices=("A01", "A03"))
+    query.add_argument("--source-key")
+    query.add_argument("--metric")
+    query.add_argument("--role", choices=("measured", "predicted", "characterization"))
+    query.add_argument("--subject")
+    query.add_argument("--conditions-json", help="Exact condition map (K2) or condition list (K3)")
+    resolve = actions.add_parser("resolve", help="Recheck and return a restricted evidence locator")
+    resolve.add_argument("package", type=Path)
+    resolve.add_argument("evidence_id", type=UUID)
+    lifecycle = actions.add_parser("lifecycle", help="Apply or replay the local synthetic release history")
+    lifecycle.add_argument("--catalog", required=True)
+    lifecycle_actions = lifecycle.add_subparsers(dest="lifecycle_action", required=True)
+    lifecycle_actions.add_parser("apply").add_argument("delta", type=Path)
+    lifecycle_replay = lifecycle_actions.add_parser("replay")
+    lifecycle_replay.add_argument("--release-id", type=UUID)
+    lifecycle_replay.add_argument("--expected-manifest-sha256")
+
+
+def _release(args):
+    from catalystkb.offline import decode
+    from catalystkb.release_local import build, query, replay, resolve
+
+    root = Path.cwd()
+    if args.release_command == "candidate":
+        from catalystkb import release_candidate
+
+        operation = release_candidate.build if args.action == "build" else release_candidate.validate
+        return operation(root, args.package)
+    if args.release_command == "lifecycle":
+        from catalystkb import release_lifecycle
+
+        if args.lifecycle_action == "apply":
+            return release_lifecycle.apply(root, args.catalog, args.delta)
+        return release_lifecycle.replay(root, args.catalog, args.release_id,
+                                        expected_manifest_sha256=args.expected_manifest_sha256)
+    if args.release_command == "build":
+        return build(root)
+    if args.release_command == "validate":
+        return replay(root, args.package)[0]
+    if args.release_command == "resolve":
+        return resolve(root, args.package, args.evidence_id)
+    conditions = decode(args.conditions_json) if args.conditions_json is not None else None
+    if args.conditions_json is not None and not isinstance(conditions, dict if args.channel == "K2" else list):
+        raise ValueError("conditions JSON has the wrong shape for this channel")
+    if (args.channel == "K2" and args.subject) or (args.channel == "K3" and (args.metric or args.role)):
+        raise ValueError("query filter belongs to a different research channel")
+    return query(root, args.package, args.channel, family=args.family, source_key=args.source_key,
+                 metric=args.metric, role=args.role, subject=args.subject, conditions=conditions)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog='catalystkb')
     sub = parser.add_subparsers(dest='command', required=True)
@@ -131,6 +263,20 @@ def main(argv=None):
     validate = sub.add_parser('validate')
     validate.add_argument('package')
     _literature_commands(sub)
+    _document_commands(sub)
+    _release_commands(sub)
+    prototype = sub.add_parser('prototype-run', help='Run the private K2/K3 mock probe on A04/A02')
+    prototype.add_argument('run', help='Document IR run ID')
+    prototype.add_argument('--case', choices=('baseline', 'challenge'), default='baseline')
+    prototype.add_argument('--previous', help='Failed attempt ID for a correction run')
+    responses = sub.add_parser('prototype-responses', help='Run the private six-request K2/K3 pilot')
+    actions = responses.add_subparsers(dest='action', required=True)
+    freeze = actions.add_parser('freeze')
+    freeze.add_argument('run', help='Document IR run ID')
+    send = actions.add_parser('send')
+    send.add_argument('step', choices=STEPS)
+    send.add_argument('--target', choices=('k2', 'k3'), help='Affected channel for the shared correction slot')
+    actions.add_parser('report', help='Replay saved requests and responses locally')
     args = parser.parse_args(argv)
     try:
         if args.command == 'offline-run':
@@ -139,22 +285,58 @@ def main(argv=None):
             validate_package(args.package)
         elif args.command == 'literature':
             print(json.dumps(_literature(args), ensure_ascii=True))
+        elif args.command == 'document':
+            result, failed = _document(args)
+            print(json.dumps(result, ensure_ascii=True))
+            return int(failed)
+        elif args.command == "release":
+            print(json.dumps(_release(args), ensure_ascii=True))
+        elif args.command == 'prototype-run':
+            from catalystkb.prototype import run as run_prototype
+
+            try:
+                result = run_prototype(Path.cwd(), args.run, args.case, args.previous)
+            except (OSError, ValueError, RuntimeError, KeyError, TypeError, IndexError) as exc:
+                _report_error(args.command, type(exc).__name__, 'local prototype preflight or state operation failed')
+                return 1
+            print(json.dumps(result, ensure_ascii=True))
+            return 2 if result['failed'] else 0
+        elif args.command == 'prototype-responses':
+            try:
+                pilot = Pilot(Path.cwd())
+                if args.action == 'freeze':
+                    result = pilot.freeze(args.run)
+                elif args.action == 'send':
+                    result = public_result(pilot.send(args.step, args.target))
+                else:
+                    result = pilot.report()
+            except (OSError, ValueError, RuntimeError, KeyError, TypeError, IndexError) as exc:
+                detail = str(exc) if isinstance(exc, PilotError) else 'private pilot state or filesystem operation failed'
+                _report_error(args.command, type(exc).__name__, detail)
+                return 1
+            print(json.dumps(result, ensure_ascii=True))
+            return 2 if result.get('failed') else 0
         else:
             validate_preview(args.output)
     except ValidationError as exc:
         errors = exc.errors(include_context=False, include_input=False, include_url=False)
-        if args.command == 'literature':
+        if args.command in ('literature', 'document', 'release'):
             errors = [{'type': error['type']} for error in errors]
         _report_error(args.command, 'schema_validation', errors)
         return 1
-    except (OSError, ValueError, RuntimeError, sqlite3.Error) as exc:
+    except (OSError, ValueError, RuntimeError, sqlite3.Error, KeyError) as exc:
         detail = str(exc)
         if args.command == 'literature' and isinstance(exc, (OSError, sqlite3.Error)):
             detail = 'local filesystem or registry operation failed'
+        if args.command == 'document' and isinstance(exc, (OSError, sqlite3.Error, KeyError)):
+            detail = 'local Document IR input or registry operation failed'
+        if args.command == "release" and isinstance(exc, (OSError, sqlite3.Error, KeyError)):
+            detail = "local release input or registry operation failed"
         _report_error(args.command, type(exc).__name__, detail)
         return 1
     except KeyboardInterrupt:
-        detail = 'literature command interrupted' if args.command == 'literature' else 'offline command interrupted'
+        detail = {'literature': 'literature command interrupted',
+                  'prototype-responses': 'pilot command interrupted'}.get(args.command, 'offline command interrupted')
         _report_error(args.command, 'interrupted', detail)
         return 130
     return 0

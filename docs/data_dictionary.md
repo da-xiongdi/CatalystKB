@@ -1,6 +1,6 @@
 # CatalystKB 实验数据与科学知识数据字典
 
-版本 0.1 · 逻辑字段候选，K0 冻结后用于 schema 与测试夹具。带 `*` 为该记录存在时的必填项。P0 指底座首期覆盖，字段值可因证据缺失而缺省，前提是带相应原因。P1+ 随科研需求扩展。
+版本 0.2 · 逻辑字段候选，更新生产自动核验与修订。K0 的合成 schema 与夹具按原版本冻结。带 `*` 为该记录存在时的必填项。P0 指底座首期覆盖，字段值可因证据缺失而缺省，前提是带相应原因。P1+ 随科研需求扩展。
 
 ## 通用类型与取值
 
@@ -13,7 +13,7 @@
 | `missing_reason` | `not_reported/unparseable/identity_unresolved/not_applicable/not_measured/withheld/unknown`。原文存在而定义不明由基准或定义状态表达。空值不能表示零。原文有证据的 `0` 保持数值零。 |
 | `normalization_status` | `normalized/as_reported/incompatible_basis/insufficient_context/unknown_unit`。获准图数字化和推导有独立获取方式及不确定度。 |
 | `available_stage` / `field_availability` | `design_time/post_synthesis/in_reaction/post_reaction/external_knowledge/unknown`。交换记录的 `payload.field_availability` 按 payload 内 JSON Pointer 指定消费字段条目，各条含 `stage`、`value_origin=planned/reported/measured/derived`、溯源依据和可得日期（可选）。每个候选输入字段或作为整体消费的复合量单独标记。未标记取 `unknown`，禁止依对象标签默认提升。 |
-| `record_status` | `candidate/accepted/rejected/deferred/superseded/withdrawn`。接受只表示特定修订完成审核。发布由快照成员及用途许可决定。 |
+| `record_status` | `candidate/accepted/rejected/deferred/superseded/withdrawn`。接受表示特定修订在相应策略下通过质量门禁。发布还取决于策略适用范围、快照成员及用途许可。 |
 | `basis` | 注册表中的版本化语义键，至少注明适用对象、分子分母、质量或摩尔/碳口径、物料状态和必要参考条件。多个口径只在科学上相容时转换。 |
 
 ## 来源、材料与身份
@@ -57,7 +57,7 @@
 | `ClaimEvidence` / `ClaimRelation` | 论断证据边带 `stance*`（支持、反对、限定、不确定）、证据类型（实验、表征、计算、作者文字、转引等）、是否一手及关联理由。冲突或转述边带关系类型与相关论断/来源。 |
 | `Evidence` / `FieldEvidence` | `evidence_id*`、`asset_id*`、`asset_sha256*`、`physical_page`、`anchor_type*`、正文块/行列/表头脚注/图号/子图或可验证的非 PDF 定位线索，`locator_version*`、原生位置别名、可选边界框及坐标系、受许可摘录或其哈希。字段级关系指定记录修订、`field_path*`（JSON Pointer）、证据修订和证据作用。受限资产可仅导出可授权解析的同指纹元数据。 |
 | `SourceDependency` | 受影响记录修订、源版本修订或待核引用、证据、关系类型（转引、转载、计算输入、检索依据等）与解析状态。记录条目实际使用的旁源，供严格来源过滤沿链核查。 |
-| `Run` / `ReviewDecision` | `run_id*`、阶段、父运行、版本化输入/产物指纹、schema/工具/模型/提示词/配置标识、耗时、错误和使用量。审核记录含对象修订、审阅角色、时间、决定、理由、证据、被替代决定及修改后修订引用。 |
+| `Run` / `ReviewDecision` | `run_id*`、阶段、父运行、版本化输入/产物指纹、schema/工具/模型/提示词/配置标识、耗时、错误和使用量。保留对象修订、时间、角色、决定、理由、证据及修订关系。自动质量决定还绑定方式、质量策略版本、独立核验和确定性校验运行、允许用途和限制范围。开发人工抽检记录实际核验范围、用时和未查项。生产决定与人工抽检证据可区分，已有决定保留原出处。 |
 | `Release` / `ReleaseMember` | `release_id*`、版本、快照时间、契约及词表版本、前序发布、manifest 及哈希、批准记录、`scope_id`、来源/许可和变更。成员固定记录类型、稳定 ID、修订和用途 `current/dependency_only`。 |
 
 扩展属性随领域词表登记 `owner_type`、键、类型、量纲/单位、基准、可用时点与证据需求。梯度程序、位点定量、详细谱图和多尺度机理可先作为有来源扩展。高覆盖、高使用率字段经回归验证后再提升为结构化字段，保留迁移映射。

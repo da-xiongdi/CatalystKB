@@ -1,0 +1,20 @@
+{
+  "feedback_id": "b173c69c-5404-5c37-930a-f3546e6f3985",
+  "reason": "synthetic fixture reference checked",
+  "release": {
+    "manifest_sha256": "9c8fa0ecf6e574a1c98e771a2fe2a6dc8c7b490790a498128bbdd95cf7c6e6c5",
+    "release_id": "77773246-b4ab-5456-b06b-252dfcdd2604"
+  },
+  "replacement_ref": {
+    "id": "e0524a27-5470-5faa-adef-e77a277910dd",
+    "record_type": "ReportedMeasure",
+    "revision_id": "c5e499a4-ddce-523d-8ccc-0414a18ddfe2"
+  },
+  "status": "corrected",
+  "target_ref": {
+    "id": "e0524a27-5470-5faa-adef-e77a277910dd",
+    "record_type": "ReportedMeasure",
+    "revision_id": "d77a9cd5-f99b-5fbf-837e-d4d740e9e621"
+  },
+  "cat_ai_status": "acknowledged"
+}

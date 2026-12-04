@@ -1,0 +1,1390 @@
+{
+  "frame": {
+    "A01": {
+      "audited_unique": 77,
+      "candidates_sha256": "4ccdbb7e8e33a23bf65e1ecce60ae2c1f49457ae17620f68017f77ef057806fb",
+      "decision_unchecked_note_count": 0,
+      "decisions_sha256": {
+        "A01-K2-decisions-v2.json": "996f280029ed899474505068e9cac48eaebeb039318f0e97b59e7fbbd831942e",
+        "A01-K3-decisions-v3.json": "f7a0264fd3b836c1e46cffdc75b9266abd2c0f969005917e98d104f5177a900e"
+      },
+      "include_issues": {
+        "unbound_or_cross_channel_target": 36,
+        "unreplayable_evidence_locator": 54
+      },
+      "source_targets": {
+        "K2/known": 24,
+        "K3/known": 3
+      },
+      "source_unchecked_note_count": 1,
+      "targets_sha256": "d7fc09321696b903c6e65ea5a2ef930f0492682dfcad76d25bc5f40f1c7f01e4",
+      "unchecked_unique": 0
+    },
+    "A03": {
+      "audited_unique": 20,
+      "candidates_sha256": "78943c9b9bea19918118c49125c064cfc8d0160725e6cb574fd68a7ee6124719",
+      "decision_unchecked_note_count": 1,
+      "decisions_sha256": {
+        "A03-decisions-v2.json": "e4538c0b1607f2af993ca182ae0fb464fbf81c25f35f24e3cb761cd44b59c7dc"
+      },
+      "include_issues": {
+        "unreplayable_evidence_locator": 2
+      },
+      "source_targets": {
+        "K2/known": 8,
+        "K3/known": 7
+      },
+      "source_unchecked_note_count": 1,
+      "targets_sha256": "a1568351178ed253c2a296fb868225e0416ea7a49f928b90ef9ff00d1e9dc570",
+      "unchecked_unique": 0
+    }
+  },
+  "masked_scoring_sha256": "db091fea4eabf9ad69cb4a3e34297fe3792ee972b751182efdd7a55fe6fe6831",
+  "paired": [
+    {
+      "aligned_lineages": 32,
+      "candidate_transitions": {
+        "disposition": {
+          "isolate->isolate": 9,
+          "isolate->reject": 15,
+          "release->release": 8
+        },
+        "eligible": {
+          "no->no": 12,
+          "no->unknown": 2,
+          "unknown->no": 2,
+          "unknown->unknown": 8,
+          "yes->yes": 8
+        },
+        "support": {
+          "correct->correct": 8,
+          "unknown->unknown": 8,
+          "unknown->wrong": 2,
+          "wrong->unknown": 2,
+          "wrong->wrong": 12
+        }
+      },
+      "channel": "K2",
+      "from": "B",
+      "target_count": 32,
+      "target_recall_transitions": {
+        "0->0": 24,
+        "1->1": 8
+      },
+      "to": "C",
+      "unpaired_lineages": 1
+    },
+    {
+      "aligned_lineages": 16,
+      "candidate_transitions": {
+        "disposition": {
+          "isolate->isolate": 16
+        },
+        "eligible": {
+          "no->no": 12,
+          "unknown->no": 2,
+          "yes->yes": 2
+        },
+        "support": {
+          "correct->correct": 2,
+          "unknown->wrong": 2,
+          "wrong->wrong": 12
+        }
+      },
+      "channel": "K3",
+      "from": "B",
+      "target_count": 10,
+      "target_recall_transitions": {
+        "0->0": 10
+      },
+      "to": "C",
+      "unpaired_lineages": 2
+    },
+    {
+      "aligned_lineages": 32,
+      "candidate_transitions": {
+        "disposition": {
+          "release->isolate": 24,
+          "release->release": 8
+        },
+        "eligible": {
+          "no->no": 14,
+          "unknown->unknown": 10,
+          "yes->yes": 8
+        },
+        "support": {
+          "correct->correct": 8,
+          "unknown->unknown": 10,
+          "wrong->wrong": 14
+        }
+      },
+      "channel": "K2",
+      "from": "A",
+      "target_count": 32,
+      "target_recall_transitions": {
+        "0->0": 24,
+        "1->1": 8
+      },
+      "to": "B",
+      "unpaired_lineages": 0
+    },
+    {
+      "aligned_lineages": 16,
+      "candidate_transitions": {
+        "disposition": {
+          "release->isolate": 16
+        },
+        "eligible": {
+          "no->no": 12,
+          "unknown->unknown": 2,
+          "yes->yes": 2
+        },
+        "support": {
+          "correct->correct": 2,
+          "unknown->unknown": 2,
+          "wrong->wrong": 12
+        }
+      },
+      "channel": "K3",
+      "from": "A",
+      "target_count": 10,
+      "target_recall_transitions": {
+        "0->0": 8,
+        "1->0": 2
+      },
+      "to": "B",
+      "unpaired_lineages": 0
+    }
+  ],
+  "reference_type": "independent_model_audit",
+  "results": [
+    {
+      "candidate_accuracy": {
+        "denominator": 22,
+        "numerator": 8,
+        "value": 0.36363636363636365
+      },
+      "candidate_coverage": {
+        "denominator": 33,
+        "numerator": 22,
+        "value": 0.6666666666666666
+      },
+      "candidate_support": {
+        "correct": 8,
+        "unknown": 11,
+        "wrong": 14
+      },
+      "candidates": 33,
+      "channel": "K2",
+      "critical_false_release": 0,
+      "dispositions": {
+        "isolate": 9,
+        "reject": 16,
+        "release": 8
+      },
+      "eligible_isolated": 0,
+      "false_reject": {
+        "denominator": 8,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "false_release": {
+        "denominator": 8,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "family": null,
+      "k2_group_omission": {
+        "denominator": 7,
+        "numerator": 3,
+        "value": 0.42857142857142855
+      },
+      "known_contributing_families": 2,
+      "layer": "source",
+      "model_numerical_thresholds_met": null,
+      "model_sample_minima_met": false,
+      "plan": "C",
+      "released_candidate_accuracy": {
+        "denominator": 8,
+        "numerator": 8,
+        "value": 1.0
+      },
+      "source_omission": {
+        "denominator": 32,
+        "numerator": 24,
+        "value": 0.75
+      },
+      "source_recall": {
+        "denominator": 32,
+        "numerator": 8,
+        "value": 0.25
+      },
+      "target_coverage": {
+        "denominator": 32,
+        "numerator": 32,
+        "value": 1.0
+      },
+      "target_status": {
+        "known": 32
+      },
+      "targets": 32
+    },
+    {
+      "candidate_accuracy": {
+        "denominator": 18,
+        "numerator": 2,
+        "value": 0.1111111111111111
+      },
+      "candidate_coverage": {
+        "denominator": 18,
+        "numerator": 18,
+        "value": 1.0
+      },
+      "candidate_support": {
+        "correct": 2,
+        "wrong": 16
+      },
+      "candidates": 18,
+      "channel": "K3",
+      "critical_false_release": 0,
+      "dispositions": {
+        "isolate": 18
+      },
+      "eligible_isolated": 2,
+      "false_reject": {
+        "denominator": 2,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "false_release": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "family": null,
+      "k2_group_omission": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "known_contributing_families": 2,
+      "layer": "source",
+      "model_numerical_thresholds_met": null,
+      "model_sample_minima_met": false,
+      "plan": "C",
+      "released_candidate_accuracy": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "source_omission": {
+        "denominator": 10,
+        "numerator": 10,
+        "value": 1.0
+      },
+      "source_recall": {
+        "denominator": 10,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "target_coverage": {
+        "denominator": 10,
+        "numerator": 10,
+        "value": 1.0
+      },
+      "target_status": {
+        "known": 10
+      },
+      "targets": 10
+    },
+    {
+      "candidate_accuracy": {
+        "denominator": 14,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "candidate_coverage": {
+        "denominator": 25,
+        "numerator": 14,
+        "value": 0.56
+      },
+      "candidate_support": {
+        "unknown": 11,
+        "wrong": 14
+      },
+      "candidates": 25,
+      "channel": "K2",
+      "critical_false_release": 0,
+      "dispositions": {
+        "isolate": 9,
+        "reject": 16
+      },
+      "eligible_isolated": 0,
+      "false_reject": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "false_release": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "family": "A01",
+      "k2_group_omission": {
+        "denominator": 3,
+        "numerator": 3,
+        "value": 1.0
+      },
+      "known_contributing_families": 1,
+      "layer": "source",
+      "model_numerical_thresholds_met": null,
+      "model_sample_minima_met": false,
+      "plan": "C",
+      "released_candidate_accuracy": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "source_omission": {
+        "denominator": 24,
+        "numerator": 24,
+        "value": 1.0
+      },
+      "source_recall": {
+        "denominator": 24,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "target_coverage": {
+        "denominator": 24,
+        "numerator": 24,
+        "value": 1.0
+      },
+      "target_status": {
+        "known": 24
+      },
+      "targets": 24
+    },
+    {
+      "candidate_accuracy": {
+        "denominator": 16,
+        "numerator": 2,
+        "value": 0.125
+      },
+      "candidate_coverage": {
+        "denominator": 16,
+        "numerator": 16,
+        "value": 1.0
+      },
+      "candidate_support": {
+        "correct": 2,
+        "wrong": 14
+      },
+      "candidates": 16,
+      "channel": "K3",
+      "critical_false_release": 0,
+      "dispositions": {
+        "isolate": 16
+      },
+      "eligible_isolated": 2,
+      "false_reject": {
+        "denominator": 2,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "false_release": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "family": "A01",
+      "k2_group_omission": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "known_contributing_families": 1,
+      "layer": "source",
+      "model_numerical_thresholds_met": null,
+      "model_sample_minima_met": false,
+      "plan": "C",
+      "released_candidate_accuracy": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "source_omission": {
+        "denominator": 3,
+        "numerator": 3,
+        "value": 1.0
+      },
+      "source_recall": {
+        "denominator": 3,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "target_coverage": {
+        "denominator": 3,
+        "numerator": 3,
+        "value": 1.0
+      },
+      "target_status": {
+        "known": 3
+      },
+      "targets": 3
+    },
+    {
+      "candidate_accuracy": {
+        "denominator": 8,
+        "numerator": 8,
+        "value": 1.0
+      },
+      "candidate_coverage": {
+        "denominator": 8,
+        "numerator": 8,
+        "value": 1.0
+      },
+      "candidate_support": {
+        "correct": 8
+      },
+      "candidates": 8,
+      "channel": "K2",
+      "critical_false_release": 0,
+      "dispositions": {
+        "release": 8
+      },
+      "eligible_isolated": 0,
+      "false_reject": {
+        "denominator": 8,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "false_release": {
+        "denominator": 8,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "family": "A03",
+      "k2_group_omission": {
+        "denominator": 4,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "known_contributing_families": 1,
+      "layer": "source",
+      "model_numerical_thresholds_met": null,
+      "model_sample_minima_met": false,
+      "plan": "C",
+      "released_candidate_accuracy": {
+        "denominator": 8,
+        "numerator": 8,
+        "value": 1.0
+      },
+      "source_omission": {
+        "denominator": 8,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "source_recall": {
+        "denominator": 8,
+        "numerator": 8,
+        "value": 1.0
+      },
+      "target_coverage": {
+        "denominator": 8,
+        "numerator": 8,
+        "value": 1.0
+      },
+      "target_status": {
+        "known": 8
+      },
+      "targets": 8
+    },
+    {
+      "candidate_accuracy": {
+        "denominator": 2,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "candidate_coverage": {
+        "denominator": 2,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "candidate_support": {
+        "wrong": 2
+      },
+      "candidates": 2,
+      "channel": "K3",
+      "critical_false_release": 0,
+      "dispositions": {
+        "isolate": 2
+      },
+      "eligible_isolated": 0,
+      "false_reject": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "false_release": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "family": "A03",
+      "k2_group_omission": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "known_contributing_families": 1,
+      "layer": "source",
+      "model_numerical_thresholds_met": null,
+      "model_sample_minima_met": false,
+      "plan": "C",
+      "released_candidate_accuracy": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "source_omission": {
+        "denominator": 7,
+        "numerator": 7,
+        "value": 1.0
+      },
+      "source_recall": {
+        "denominator": 7,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "target_coverage": {
+        "denominator": 7,
+        "numerator": 7,
+        "value": 1.0
+      },
+      "target_status": {
+        "known": 7
+      },
+      "targets": 7
+    },
+    {
+      "candidate_accuracy": {
+        "denominator": 22,
+        "numerator": 8,
+        "value": 0.36363636363636365
+      },
+      "candidate_coverage": {
+        "denominator": 32,
+        "numerator": 22,
+        "value": 0.6875
+      },
+      "candidate_support": {
+        "correct": 8,
+        "unknown": 10,
+        "wrong": 14
+      },
+      "candidates": 32,
+      "channel": "K2",
+      "critical_false_release": 0,
+      "dispositions": {
+        "isolate": 24,
+        "release": 8
+      },
+      "eligible_isolated": 0,
+      "false_reject": {
+        "denominator": 8,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "false_release": {
+        "denominator": 8,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "family": null,
+      "k2_group_omission": {
+        "denominator": 7,
+        "numerator": 3,
+        "value": 0.42857142857142855
+      },
+      "known_contributing_families": 2,
+      "layer": "source",
+      "model_numerical_thresholds_met": null,
+      "model_sample_minima_met": false,
+      "plan": "B",
+      "released_candidate_accuracy": {
+        "denominator": 8,
+        "numerator": 8,
+        "value": 1.0
+      },
+      "source_omission": {
+        "denominator": 32,
+        "numerator": 24,
+        "value": 0.75
+      },
+      "source_recall": {
+        "denominator": 32,
+        "numerator": 8,
+        "value": 0.25
+      },
+      "target_coverage": {
+        "denominator": 32,
+        "numerator": 32,
+        "value": 1.0
+      },
+      "target_status": {
+        "known": 32
+      },
+      "targets": 32
+    },
+    {
+      "candidate_accuracy": {
+        "denominator": 14,
+        "numerator": 2,
+        "value": 0.14285714285714285
+      },
+      "candidate_coverage": {
+        "denominator": 16,
+        "numerator": 14,
+        "value": 0.875
+      },
+      "candidate_support": {
+        "correct": 2,
+        "unknown": 2,
+        "wrong": 12
+      },
+      "candidates": 16,
+      "channel": "K3",
+      "critical_false_release": 0,
+      "dispositions": {
+        "isolate": 16
+      },
+      "eligible_isolated": 2,
+      "false_reject": {
+        "denominator": 2,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "false_release": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "family": null,
+      "k2_group_omission": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "known_contributing_families": 2,
+      "layer": "source",
+      "model_numerical_thresholds_met": null,
+      "model_sample_minima_met": false,
+      "plan": "B",
+      "released_candidate_accuracy": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "source_omission": {
+        "denominator": 10,
+        "numerator": 10,
+        "value": 1.0
+      },
+      "source_recall": {
+        "denominator": 10,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "target_coverage": {
+        "denominator": 10,
+        "numerator": 10,
+        "value": 1.0
+      },
+      "target_status": {
+        "known": 10
+      },
+      "targets": 10
+    },
+    {
+      "candidate_accuracy": {
+        "denominator": 14,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "candidate_coverage": {
+        "denominator": 24,
+        "numerator": 14,
+        "value": 0.5833333333333334
+      },
+      "candidate_support": {
+        "unknown": 10,
+        "wrong": 14
+      },
+      "candidates": 24,
+      "channel": "K2",
+      "critical_false_release": 0,
+      "dispositions": {
+        "isolate": 24
+      },
+      "eligible_isolated": 0,
+      "false_reject": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "false_release": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "family": "A01",
+      "k2_group_omission": {
+        "denominator": 3,
+        "numerator": 3,
+        "value": 1.0
+      },
+      "known_contributing_families": 1,
+      "layer": "source",
+      "model_numerical_thresholds_met": null,
+      "model_sample_minima_met": false,
+      "plan": "B",
+      "released_candidate_accuracy": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "source_omission": {
+        "denominator": 24,
+        "numerator": 24,
+        "value": 1.0
+      },
+      "source_recall": {
+        "denominator": 24,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "target_coverage": {
+        "denominator": 24,
+        "numerator": 24,
+        "value": 1.0
+      },
+      "target_status": {
+        "known": 24
+      },
+      "targets": 24
+    },
+    {
+      "candidate_accuracy": {
+        "denominator": 14,
+        "numerator": 2,
+        "value": 0.14285714285714285
+      },
+      "candidate_coverage": {
+        "denominator": 14,
+        "numerator": 14,
+        "value": 1.0
+      },
+      "candidate_support": {
+        "correct": 2,
+        "wrong": 12
+      },
+      "candidates": 14,
+      "channel": "K3",
+      "critical_false_release": 0,
+      "dispositions": {
+        "isolate": 14
+      },
+      "eligible_isolated": 2,
+      "false_reject": {
+        "denominator": 2,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "false_release": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "family": "A01",
+      "k2_group_omission": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "known_contributing_families": 1,
+      "layer": "source",
+      "model_numerical_thresholds_met": null,
+      "model_sample_minima_met": false,
+      "plan": "B",
+      "released_candidate_accuracy": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "source_omission": {
+        "denominator": 3,
+        "numerator": 3,
+        "value": 1.0
+      },
+      "source_recall": {
+        "denominator": 3,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "target_coverage": {
+        "denominator": 3,
+        "numerator": 3,
+        "value": 1.0
+      },
+      "target_status": {
+        "known": 3
+      },
+      "targets": 3
+    },
+    {
+      "candidate_accuracy": {
+        "denominator": 8,
+        "numerator": 8,
+        "value": 1.0
+      },
+      "candidate_coverage": {
+        "denominator": 8,
+        "numerator": 8,
+        "value": 1.0
+      },
+      "candidate_support": {
+        "correct": 8
+      },
+      "candidates": 8,
+      "channel": "K2",
+      "critical_false_release": 0,
+      "dispositions": {
+        "release": 8
+      },
+      "eligible_isolated": 0,
+      "false_reject": {
+        "denominator": 8,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "false_release": {
+        "denominator": 8,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "family": "A03",
+      "k2_group_omission": {
+        "denominator": 4,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "known_contributing_families": 1,
+      "layer": "source",
+      "model_numerical_thresholds_met": null,
+      "model_sample_minima_met": false,
+      "plan": "B",
+      "released_candidate_accuracy": {
+        "denominator": 8,
+        "numerator": 8,
+        "value": 1.0
+      },
+      "source_omission": {
+        "denominator": 8,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "source_recall": {
+        "denominator": 8,
+        "numerator": 8,
+        "value": 1.0
+      },
+      "target_coverage": {
+        "denominator": 8,
+        "numerator": 8,
+        "value": 1.0
+      },
+      "target_status": {
+        "known": 8
+      },
+      "targets": 8
+    },
+    {
+      "candidate_accuracy": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "candidate_coverage": {
+        "denominator": 2,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "candidate_support": {
+        "unknown": 2
+      },
+      "candidates": 2,
+      "channel": "K3",
+      "critical_false_release": 0,
+      "dispositions": {
+        "isolate": 2
+      },
+      "eligible_isolated": 0,
+      "false_reject": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "false_release": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "family": "A03",
+      "k2_group_omission": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "known_contributing_families": 1,
+      "layer": "source",
+      "model_numerical_thresholds_met": null,
+      "model_sample_minima_met": false,
+      "plan": "B",
+      "released_candidate_accuracy": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "source_omission": {
+        "denominator": 7,
+        "numerator": 7,
+        "value": 1.0
+      },
+      "source_recall": {
+        "denominator": 7,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "target_coverage": {
+        "denominator": 7,
+        "numerator": 7,
+        "value": 1.0
+      },
+      "target_status": {
+        "known": 7
+      },
+      "targets": 7
+    },
+    {
+      "candidate_accuracy": {
+        "denominator": 22,
+        "numerator": 8,
+        "value": 0.36363636363636365
+      },
+      "candidate_coverage": {
+        "denominator": 32,
+        "numerator": 22,
+        "value": 0.6875
+      },
+      "candidate_support": {
+        "correct": 8,
+        "unknown": 10,
+        "wrong": 14
+      },
+      "candidates": 32,
+      "channel": "K2",
+      "critical_false_release": 14,
+      "dispositions": {
+        "release": 32
+      },
+      "eligible_isolated": 0,
+      "false_reject": {
+        "denominator": 8,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "false_release": {
+        "denominator": 22,
+        "numerator": 14,
+        "value": 0.6363636363636364
+      },
+      "family": null,
+      "k2_group_omission": {
+        "denominator": 7,
+        "numerator": 3,
+        "value": 0.42857142857142855
+      },
+      "known_contributing_families": 2,
+      "layer": "source",
+      "model_numerical_thresholds_met": null,
+      "model_sample_minima_met": false,
+      "plan": "A",
+      "released_candidate_accuracy": {
+        "denominator": 22,
+        "numerator": 8,
+        "value": 0.36363636363636365
+      },
+      "source_omission": {
+        "denominator": 32,
+        "numerator": 24,
+        "value": 0.75
+      },
+      "source_recall": {
+        "denominator": 32,
+        "numerator": 8,
+        "value": 0.25
+      },
+      "target_coverage": {
+        "denominator": 32,
+        "numerator": 32,
+        "value": 1.0
+      },
+      "target_status": {
+        "known": 32
+      },
+      "targets": 32
+    },
+    {
+      "candidate_accuracy": {
+        "denominator": 14,
+        "numerator": 2,
+        "value": 0.14285714285714285
+      },
+      "candidate_coverage": {
+        "denominator": 16,
+        "numerator": 14,
+        "value": 0.875
+      },
+      "candidate_support": {
+        "correct": 2,
+        "unknown": 2,
+        "wrong": 12
+      },
+      "candidates": 16,
+      "channel": "K3",
+      "critical_false_release": 12,
+      "dispositions": {
+        "release": 16
+      },
+      "eligible_isolated": 0,
+      "false_reject": {
+        "denominator": 2,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "false_release": {
+        "denominator": 14,
+        "numerator": 12,
+        "value": 0.8571428571428571
+      },
+      "family": null,
+      "k2_group_omission": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "known_contributing_families": 2,
+      "layer": "source",
+      "model_numerical_thresholds_met": false,
+      "model_sample_minima_met": true,
+      "plan": "A",
+      "released_candidate_accuracy": {
+        "denominator": 14,
+        "numerator": 2,
+        "value": 0.14285714285714285
+      },
+      "source_omission": {
+        "denominator": 10,
+        "numerator": 8,
+        "value": 0.8
+      },
+      "source_recall": {
+        "denominator": 10,
+        "numerator": 2,
+        "value": 0.2
+      },
+      "target_coverage": {
+        "denominator": 10,
+        "numerator": 10,
+        "value": 1.0
+      },
+      "target_status": {
+        "known": 10
+      },
+      "targets": 10
+    },
+    {
+      "candidate_accuracy": {
+        "denominator": 14,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "candidate_coverage": {
+        "denominator": 24,
+        "numerator": 14,
+        "value": 0.5833333333333334
+      },
+      "candidate_support": {
+        "unknown": 10,
+        "wrong": 14
+      },
+      "candidates": 24,
+      "channel": "K2",
+      "critical_false_release": 14,
+      "dispositions": {
+        "release": 24
+      },
+      "eligible_isolated": 0,
+      "false_reject": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "false_release": {
+        "denominator": 14,
+        "numerator": 14,
+        "value": 1.0
+      },
+      "family": "A01",
+      "k2_group_omission": {
+        "denominator": 3,
+        "numerator": 3,
+        "value": 1.0
+      },
+      "known_contributing_families": 1,
+      "layer": "source",
+      "model_numerical_thresholds_met": null,
+      "model_sample_minima_met": false,
+      "plan": "A",
+      "released_candidate_accuracy": {
+        "denominator": 14,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "source_omission": {
+        "denominator": 24,
+        "numerator": 24,
+        "value": 1.0
+      },
+      "source_recall": {
+        "denominator": 24,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "target_coverage": {
+        "denominator": 24,
+        "numerator": 24,
+        "value": 1.0
+      },
+      "target_status": {
+        "known": 24
+      },
+      "targets": 24
+    },
+    {
+      "candidate_accuracy": {
+        "denominator": 14,
+        "numerator": 2,
+        "value": 0.14285714285714285
+      },
+      "candidate_coverage": {
+        "denominator": 14,
+        "numerator": 14,
+        "value": 1.0
+      },
+      "candidate_support": {
+        "correct": 2,
+        "wrong": 12
+      },
+      "candidates": 14,
+      "channel": "K3",
+      "critical_false_release": 12,
+      "dispositions": {
+        "release": 14
+      },
+      "eligible_isolated": 0,
+      "false_reject": {
+        "denominator": 2,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "false_release": {
+        "denominator": 14,
+        "numerator": 12,
+        "value": 0.8571428571428571
+      },
+      "family": "A01",
+      "k2_group_omission": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "known_contributing_families": 1,
+      "layer": "source",
+      "model_numerical_thresholds_met": null,
+      "model_sample_minima_met": false,
+      "plan": "A",
+      "released_candidate_accuracy": {
+        "denominator": 14,
+        "numerator": 2,
+        "value": 0.14285714285714285
+      },
+      "source_omission": {
+        "denominator": 3,
+        "numerator": 1,
+        "value": 0.3333333333333333
+      },
+      "source_recall": {
+        "denominator": 3,
+        "numerator": 2,
+        "value": 0.6666666666666666
+      },
+      "target_coverage": {
+        "denominator": 3,
+        "numerator": 3,
+        "value": 1.0
+      },
+      "target_status": {
+        "known": 3
+      },
+      "targets": 3
+    },
+    {
+      "candidate_accuracy": {
+        "denominator": 8,
+        "numerator": 8,
+        "value": 1.0
+      },
+      "candidate_coverage": {
+        "denominator": 8,
+        "numerator": 8,
+        "value": 1.0
+      },
+      "candidate_support": {
+        "correct": 8
+      },
+      "candidates": 8,
+      "channel": "K2",
+      "critical_false_release": 0,
+      "dispositions": {
+        "release": 8
+      },
+      "eligible_isolated": 0,
+      "false_reject": {
+        "denominator": 8,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "false_release": {
+        "denominator": 8,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "family": "A03",
+      "k2_group_omission": {
+        "denominator": 4,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "known_contributing_families": 1,
+      "layer": "source",
+      "model_numerical_thresholds_met": null,
+      "model_sample_minima_met": false,
+      "plan": "A",
+      "released_candidate_accuracy": {
+        "denominator": 8,
+        "numerator": 8,
+        "value": 1.0
+      },
+      "source_omission": {
+        "denominator": 8,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "source_recall": {
+        "denominator": 8,
+        "numerator": 8,
+        "value": 1.0
+      },
+      "target_coverage": {
+        "denominator": 8,
+        "numerator": 8,
+        "value": 1.0
+      },
+      "target_status": {
+        "known": 8
+      },
+      "targets": 8
+    },
+    {
+      "candidate_accuracy": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "candidate_coverage": {
+        "denominator": 2,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "candidate_support": {
+        "unknown": 2
+      },
+      "candidates": 2,
+      "channel": "K3",
+      "critical_false_release": 0,
+      "dispositions": {
+        "release": 2
+      },
+      "eligible_isolated": 0,
+      "false_reject": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "false_release": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "family": "A03",
+      "k2_group_omission": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "known_contributing_families": 1,
+      "layer": "source",
+      "model_numerical_thresholds_met": null,
+      "model_sample_minima_met": false,
+      "plan": "A",
+      "released_candidate_accuracy": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null
+      },
+      "source_omission": {
+        "denominator": 7,
+        "numerator": 7,
+        "value": 1.0
+      },
+      "source_recall": {
+        "denominator": 7,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "target_coverage": {
+        "denominator": 7,
+        "numerator": 7,
+        "value": 1.0
+      },
+      "target_status": {
+        "known": 7
+      },
+      "targets": 7
+    }
+  ],
+  "version": "k4-model-audit-0.1"
+}

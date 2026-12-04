@@ -1,0 +1,133 @@
+{
+  "blind_status": "preregistered_pending_semantic_overlap_and_use_authorization",
+  "document_ir_run": "0782f674a8924f9ab965f64e58c5c085",
+  "families": {
+    "10.1016/j.apcatb.2026.126614": {
+      "assets": [
+        {
+          "alias": "A05",
+          "asset_ref": {
+            "id": "eee7106e-2b0b-5294-9fe5-87ca4e61d385",
+            "record_type": "Asset",
+            "revision_id": "d1530e6d-1035-5cc4-adde-65eab58db971"
+          },
+          "asset_sha256": "14ac5404b7809414c31ccda771633dc80df855c8f7eddfcaa402e2e7001d22b9",
+          "ir_sha256": "0753a2cb05d745eebeab379b3275eff8e9681c1d588abd0ea7a7e7f54fab21ce",
+          "role": "main"
+        }
+      ],
+      "role": "development_control",
+      "source_version_ref": {
+        "id": "ed1ad0f4-8824-5998-8e58-18894d3629ca",
+        "record_type": "SourceVersion",
+        "revision_id": "2b11fa18-75af-540a-9920-abf6f89763c0"
+      }
+    },
+    "10.1016/j.jcat.2024.115344": {
+      "assets": [
+        {
+          "alias": "A01",
+          "asset_ref": {
+            "id": "5af727b9-174f-53e8-bb63-fa5fb1db2326",
+            "record_type": "Asset",
+            "revision_id": "bde8bf86-c18a-522d-bd11-36f3a99632e6"
+          },
+          "asset_sha256": "213b83bcbe97c1ad3acb2cefbf39778608fab790038a4b26c55d8903a2bebf05",
+          "ir_sha256": "fa5b22b9f67e7e66592235d7603ed028cf34fb8ff0cb34186a0602dba5a62c1a",
+          "role": "main"
+        }
+      ],
+      "physical_pages": [
+        9,
+        11
+      ],
+      "role": "blind_candidate",
+      "source_version_ref": {
+        "id": "979c86de-799f-56c0-9923-b1e81afadc4b",
+        "record_type": "SourceVersion",
+        "revision_id": "5e59a7eb-269f-5f44-9c1e-22e3ab241111"
+      },
+      "table_locators": [
+        {
+          "block": "#/tables/0",
+          "caption_ids": [
+            "#/texts/127"
+          ],
+          "detected_rows_including_header": 10
+        }
+      ]
+    },
+    "10.1021/jacs.4c01077": {
+      "assets": [
+        {
+          "alias": "A03",
+          "asset_ref": {
+            "id": "c3924b0b-9434-5162-b8b1-5cebf2cba47a",
+            "record_type": "Asset",
+            "revision_id": "082cd15a-6478-56b1-8bba-5d2ba288a328"
+          },
+          "asset_sha256": "78617b507722d7564f22078812f3421398a366444b24de44047ed9340c555aaa",
+          "ir_sha256": "f39525a3b7408a7da13a91dc12571533283cba9976333293aaa8f4e9089f2fa5",
+          "role": "main"
+        }
+      ],
+      "physical_pages": [
+        3,
+        8
+      ],
+      "role": "blind_candidate",
+      "source_version_ref": {
+        "id": "0d44fe33-c43e-5887-9540-0d23a7328b8d",
+        "record_type": "SourceVersion",
+        "revision_id": "cc20e56d-2a80-5e1b-8762-953d89c972e5"
+      },
+      "table_locators": [
+        {
+          "block": "#/tables/0",
+          "caption_ids": [
+            "#/texts/54"
+          ],
+          "detected_rows_including_header": 5
+        }
+      ]
+    },
+    "10.1098/rsos.221213": {
+      "assets": [
+        {
+          "alias": "A02",
+          "asset_ref": {
+            "id": "a3a51489-414e-5fd3-ba00-f1be57fa3493",
+            "record_type": "Asset",
+            "revision_id": "34ba853d-05a6-5b15-a76d-7e4cf1338be9"
+          },
+          "asset_sha256": "8cb2d93282eea9a847d67f445e638a199b540dabc12c264e783f535f089dbb2b",
+          "ir_sha256": "6d3ef37e7ce458f6a29b99ce2b47c1018f5c9c0273daad3efacb7896c753fe13",
+          "main_asset": "A04",
+          "role": "si"
+        },
+        {
+          "alias": "A04",
+          "asset_ref": {
+            "id": "d9cd00e3-19d9-5077-9f76-829e08b7e3f0",
+            "record_type": "Asset",
+            "revision_id": "b2d99c2b-8943-571b-b63a-30bb0660a0de"
+          },
+          "asset_sha256": "be41e17868ddae3f7b3af8bbb74be8da2bd970a084261375346fc6a2ac61d396",
+          "ir_sha256": "ee6b89a61a6c271e2d9ec214d76d6d4044a905db27a55dfaae077c8f03381d82",
+          "role": "main"
+        }
+      ],
+      "role": "development_control",
+      "source_version_ref": {
+        "id": "95a63865-c82a-5945-8065-0bcf5a96f123",
+        "record_type": "SourceVersion",
+        "revision_id": "11daf541-e70c-5e71-912d-650c6472e96c"
+      }
+    }
+  },
+  "human_reference_status": "empty",
+  "ir_batch_sha256": "1b9065a9edba8e1802163276884ac3964efc59e19cd20bf03d655850ec1508f5",
+  "ir_version": "0.2",
+  "locator_version": "k1-source-1",
+  "protocol_version": "k4-quality-0.1"
+}

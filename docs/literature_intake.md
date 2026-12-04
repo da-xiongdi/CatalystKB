@@ -57,3 +57,21 @@ uv run --locked --offline catalystkb literature inputs
   }
 }
 ```
+
+## K1 Document IR
+
+本地 `document build` 读取已批准的 Zotero 登记修订及 K1-02 的固定批次。待核许可的附件可保留正文内链接。每次构建生成独立运行 ID，`document inspect RUN` 查询全批状态与解析记录，`document replay FIRST SECOND` 对照稳定 ID、原文内容与框坐标。失败资产按新运行重试，旧运行保留供复验。 [K1-03 实测与运行参数](../artifacts/K1/K1-03/ir_validation.md)
+
+```powershell
+uv run --locked --offline catalystkb document build
+uv run --locked --offline catalystkb document read RUN A04 --page 4
+uv run --locked --offline catalystkb document read RUN A04 --kind table
+uv run --locked --offline catalystkb document evidence RUN A04 '#/tables/0' --cell 1 1
+uv run --locked --offline catalystkb document evidence RUN A03 'page:9:link:3'
+uv run --locked --offline catalystkb document image RUN A05 '#/pictures/3' --output .catalystkb/example-figure.png
+```
+
+- `read` 返回 JSON。PDF 的 `pages` 保存原生逐页全文和链接，`blocks` 保存 Docling 结构与阅读顺序；DOCX 以 OOXML 正文块、表格、脚注与图片关系呈现。可按物理页或块类型缩小模型输入。通过 `registered_si` 的资产别名读同一登记来源下的 SI。
+- `evidence` 支持块 ID 与可定位链接 ID，也可用零基行列访问显式单元格。合并单元格的覆盖坐标定位到同一源单元格。响应包含资产修订、SHA-256、稳定证据 ID、位置与适用的复核限制。PDF 用一基物理页及左上原点点坐标，保留解析器原坐标。原生文字探针用页内 Unicode 字符跨度。DOCX 用包内 XML 成员与一基路径，无固定物理页。
+- `image` 从复核 SHA-256 的登记原件生成 PDF PNG 裁剪或提取 DOCX 内嵌的原格式图片，写入 `.catalystkb/` 下的新文件，返回来源定位及图像哈希。生成图像、IR、运行清单和日志仅供本地使用。
+- 字段缺失、几何歧义及探针分歧可从诊断读取。科研阅读时以证据 ID 与资产修订回查原件，并按后续获准接口使用 Luna。工程 IR 与现有 K0 合成 0.1 各自版本化，K1 接口面向待核验文献阅读。 [M1 送审范围及人工抽检](../artifacts/K1/M1_acceptance.md)

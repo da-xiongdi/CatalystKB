@@ -1,0 +1,23 @@
+{
+  "feedback_id": "b173c69c-5404-5c37-930a-f3546e6f3985",
+  "release": {
+    "manifest_sha256": "d2cd2a93e7d2be7cb572b876166a62a8f7c88d4c46ebdd3b010f271f670c75c8",
+    "release_id": "bca8a279-5181-5b70-bd71-097fa1ad861f"
+  },
+  "target_ref": {
+    "id": "e0524a27-5470-5faa-adef-e77a277910dd",
+    "record_type": "ReportedMeasure",
+    "revision_id": "d77a9cd5-f99b-5fbf-837e-d4d740e9e621"
+  },
+  "field_path": "/fields/quantity/raw_literal",
+  "type": "reported_value_discrepancy",
+  "evidence_ref": {
+    "id": "c683d0b9-d12c-52d5-85e2-e3c9c9bcd915",
+    "record_type": "Evidence",
+    "revision_id": "cd953a91-128d-5cc3-b8eb-e8be100a16d5"
+  },
+  "source_key": "S01-measure",
+  "suggested_literal": "22",
+  "priority": "normal",
+  "purpose": "synthetic_only"
+}

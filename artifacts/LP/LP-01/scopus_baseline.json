@@ -1,0 +1,127 @@
+{
+  "protocol": "lp-intake-1.0",
+  "input_path": "docs/export_f52d56c2-4e16-4a0e-a2a1-c518359e4d70_2026-12-04T063342.968351975.csv",
+  "input_sha256": "7c98b8459501cc2424c1556d8fe76486c31c3c9f286a30fd7c1c248fb50acfea",
+  "byte_count": 7941783,
+  "utf8_bom": true,
+  "columns": [
+    "Authors",
+    "Author full names",
+    "Author(s) ID",
+    "Title",
+    "Year",
+    "Source title",
+    "Volume",
+    "Issue",
+    "Art. No.",
+    "Page start",
+    "Page end",
+    "Cited by",
+    "DOI",
+    "Link",
+    "Affiliations",
+    "Authors with affiliations",
+    "Abstract",
+    "Publisher",
+    "Language of Original Document",
+    "Document Type",
+    "Publication Stage",
+    "Open Access",
+    "Source"
+  ],
+  "last_physical_line": 2412,
+  "raw_records": 2411,
+  "records_without_doi": 132,
+  "records_with_doi": 2279,
+  "unique_nonempty_dois_before_type_filter": 2276,
+  "duplicate_dois_before_type_filter": {
+    "10.1039/b105235g": 2,
+    "10.3866/pku.whxb202007089": 2,
+    "10.3866/pku.whxb202009101": 2
+  },
+  "types_without_doi": {
+    "Book chapter": 2,
+    "Article": 78,
+    "Conference paper": 48,
+    "Conference review": 1,
+    "Note": 2,
+    "Review": 1
+  },
+  "types_with_doi": {
+    "Article": 2078,
+    "Erratum": 7,
+    "Review": 100,
+    "Book chapter": 16,
+    "Note": 4,
+    "Letter": 3,
+    "Conference paper": 69,
+    "Short survey": 2
+  },
+  "excluded_by_type_after_doi": 101,
+  "eligible_records_before_deduplication": 2178,
+  "eligible_nonstandard_doi_records": 0,
+  "eligible_records_changed_by_doi_normalization": 192,
+  "unique_eligible_dois": 2175,
+  "unique_eligible_dois_by_type": {
+    "Article": 2075,
+    "Review": 100
+  },
+  "duplicate_surplus_records": 3,
+  "duplicate_groups": {
+    "10.1039/b105235g": {
+      "data_rows_1_based": [
+        2144,
+        2213
+      ],
+      "differing_columns": [
+        "Authors",
+        "Author full names",
+        "Author(s) ID",
+        "Title",
+        "Cited by",
+        "Link",
+        "Affiliations",
+        "Authors with affiliations",
+        "Abstract"
+      ]
+    },
+    "10.3866/pku.whxb202007089": {
+      "data_rows_1_based": [
+        1164,
+        1401
+      ],
+      "differing_columns": [
+        "Title",
+        "Source title",
+        "Cited by",
+        "Link",
+        "Abstract",
+        "Language of Original Document"
+      ]
+    },
+    "10.3866/pku.whxb202009101": {
+      "data_rows_1_based": [
+        1201,
+        1478
+      ],
+      "differing_columns": [
+        "Title",
+        "Source title",
+        "Cited by",
+        "Link"
+      ]
+    }
+  },
+  "missing_abstract_raw_records": 12,
+  "missing_abstract_eligible_records": 3,
+  "eligible_dois_all_abstracts_missing": 3,
+  "year_2027_raw_records": 35,
+  "year_2027_eligible_records": 35,
+  "year_2027_eligible_dois": 35,
+  "runtime": {
+    "python": "D:\\work\\CatalystKB\\.venv\\Scripts\\python.exe",
+    "python_version": "3.12.13",
+    "uv_lock_sha256": "8972dc11faab251e3f00c2db09f384df656c691c799de7922fca5fc68730a0d2",
+    "dependencies": "Python standard library"
+  }
+}

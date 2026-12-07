@@ -43,6 +43,19 @@ def _literature_commands(sub):
         command.add_argument('--scope')
         if name == 'inputs':
             command.add_argument('--revision', help='Replay a specific approved Asset revision')
+    scopus = commands.add_parser('scopus-intake', help='Preview or register a frozen local Scopus export')
+    scopus.add_argument('csv', type=Path)
+    scopus.add_argument('--sha256', required=True)
+    scopus.add_argument('--provenance', type=Path, required=True)
+    scopus.add_argument('--expect-k1-sha256')
+    scopus.add_argument('--apply', action='store_true')
+    batch = commands.add_parser('scopus-batch', help='Read a batch receipt or a single original row')
+    batch.add_argument('sha256')
+    batch.add_argument('--row', type=int)
+    doi = commands.add_parser('scopus-doi', help='Resolve a candidate DOI and its source records')
+    doi.add_argument('doi')
+    doi.add_argument('--batch', help='Limit lookup to a particular batch SHA-256')
+    doi.add_argument('--details', action='store_true', help='Include locally held original field values')
 
 
 def _configured_source(path):
@@ -77,6 +90,19 @@ def _literature(args):
         raise ValueError('literature state directory must be project-owned')
     registry = LiteratureRegistry(private / 'literature')
     config = private / 'zotero.json'
+    if command.startswith('scopus-'):
+        from catalystkb.literature_pool import BatchProvenance, ScopusIntake
+
+        intake = ScopusIntake(registry)
+        if command == 'scopus-intake':
+            return intake.register(
+                args.csv, expected_sha256=args.sha256,
+                provenance=BatchProvenance.model_validate_json(args.provenance.read_bytes()),
+                apply=args.apply, expected_k1_sha256=args.expect_k1_sha256,
+            )
+        if command == 'scopus-batch':
+            return intake.batch(args.sha256, row_number=args.row)
+        return intake.doi(args.doi, batch=args.batch, details=args.details)
     if command == 'configure':
         server, collection = ZoteroClient().discover_personal_collection(args.personal_collection_name)
         private.mkdir(exist_ok=True)
@@ -196,6 +222,8 @@ def _release_commands(sub):
     candidate = actions.add_parser("candidate", help="Build or validate the M4 local admission candidate")
     candidate.add_argument("action", choices=("build", "validate"))
     candidate.add_argument("package", type=Path)
+    formal = actions.add_parser("formal-build", help="Freeze the approved same-account M4 query admission")
+    formal.add_argument("destination", type=Path)
     validate = actions.add_parser("validate", help="Replay a K5 local or historical K0 package")
     validate.add_argument("package", type=Path)
     query = actions.add_parser("query", help="Filter a validated local snapshot using exact source values")
@@ -224,6 +252,10 @@ def _release(args):
     from catalystkb.release_local import build, query, replay, resolve
 
     root = Path.cwd()
+    if args.release_command == "formal-build":
+        from catalystkb.release_formal import build as build_formal
+
+        return build_formal(root, args.destination)
     if args.release_command == "candidate":
         from catalystkb import release_candidate
 

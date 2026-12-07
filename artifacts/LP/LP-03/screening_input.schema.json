@@ -1,0 +1,286 @@
+{
+  "$defs": {
+    "Bibliography": {
+      "additionalProperties": false,
+      "properties": {
+        "Abstract": {
+          "title": "Abstract",
+          "type": "string"
+        },
+        "Document Type": {
+          "title": "Document Type",
+          "type": "string"
+        },
+        "Source title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Title"
+        },
+        "Title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "Year": {
+          "title": "Year",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Title",
+        "Abstract",
+        "Document Type",
+        "Source title",
+        "Year"
+      ],
+      "title": "Bibliography",
+      "type": "object"
+    },
+    "BibliographyVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "abstract_state": {
+          "enum": [
+            "present",
+            "blank",
+            "placeholder"
+          ],
+          "title": "Abstract State",
+          "type": "string"
+        },
+        "document_type": {
+          "enum": [
+            "Article",
+            "Review"
+          ],
+          "title": "Document Type",
+          "type": "string"
+        },
+        "fields": {
+          "$ref": "#/$defs/Bibliography"
+        },
+        "identity": {
+          "$ref": "#/$defs/Identity"
+        },
+        "source_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "identity",
+        "fields",
+        "document_type",
+        "abstract_state",
+        "source_sha256"
+      ],
+      "title": "BibliographyVersion",
+      "type": "object"
+    },
+    "Identity": {
+      "additionalProperties": false,
+      "properties": {
+        "doi": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Doi",
+          "type": "string"
+        },
+        "input_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Input Sha256",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceRow"
+        }
+      },
+      "required": [
+        "doi",
+        "source",
+        "input_sha256"
+      ],
+      "title": "Identity",
+      "type": "object"
+    },
+    "K1Match": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "const": "same_normalized_doi",
+          "title": "Basis",
+          "type": "string"
+        },
+        "batch_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Batch Sha256",
+          "type": "string"
+        },
+        "doi": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Doi",
+          "type": "string"
+        },
+        "revision_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision Id",
+          "type": "string"
+        },
+        "source_version_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Source Version Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "batch_sha256",
+        "doi",
+        "source_version_id",
+        "revision_id",
+        "basis"
+      ],
+      "title": "K1Match",
+      "type": "object"
+    },
+    "SourceMapping": {
+      "additionalProperties": false,
+      "properties": {
+        "batch_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Batch Sha256",
+          "type": "string"
+        },
+        "disposition": {
+          "enum": [
+            "ELIGIBLE",
+            "DOCUMENT_TYPE_OUT_OF_SCOPE"
+          ],
+          "title": "Disposition",
+          "type": "string"
+        },
+        "document_type": {
+          "title": "Document Type",
+          "type": "string"
+        },
+        "row_number": {
+          "minimum": 1,
+          "title": "Row Number",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "batch_sha256",
+        "row_number",
+        "disposition",
+        "document_type"
+      ],
+      "title": "SourceMapping",
+      "type": "object"
+    },
+    "SourceRow": {
+      "additionalProperties": false,
+      "properties": {
+        "batch_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Batch Sha256",
+          "type": "string"
+        },
+        "row_number": {
+          "minimum": 1,
+          "title": "Row Number",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "batch_sha256",
+        "row_number"
+      ],
+      "title": "SourceRow",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "blockers": {
+      "items": {
+        "enum": [
+          "DOI_UNVERIFIED_FORMAT",
+          "DOCUMENT_TYPE_CONFLICT",
+          "METADATA_CONFLICT"
+        ],
+        "type": "string"
+      },
+      "title": "Blockers",
+      "type": "array"
+    },
+    "doi": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Doi",
+      "type": "string"
+    },
+    "k1_doi_matches": {
+      "items": {
+        "$ref": "#/$defs/K1Match"
+      },
+      "title": "K1 Doi Matches",
+      "type": "array"
+    },
+    "preferred_source": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SourceRow"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "selection_basis": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Selection Basis"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/SourceMapping"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "versions": {
+      "items": {
+        "$ref": "#/$defs/BibliographyVersion"
+      },
+      "minItems": 1,
+      "title": "Versions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "doi",
+    "blockers",
+    "preferred_source",
+    "selection_basis",
+    "sources",
+    "k1_doi_matches",
+    "versions"
+  ],
+  "title": "ScreeningInput",
+  "type": "object"
+}

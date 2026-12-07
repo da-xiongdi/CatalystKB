@@ -243,3 +243,121 @@ K1-02 独立工程审核发现旧私有批准 JSON 与输入导出中部分中�
 ### 2026-12-04 M4 首候选本地送验
 
 冻结 `0.3-m4-local` 首候选 `06700027-ddfc-5ada-918f-2c30cfe44e51`，manifest SHA-256 `02db1b2aac8bc22e019aceb28e5e7e41f976e906b026d89430ecf61bb9eca2be`。仅限双方本地联调及 A01/A03 既有获准范围，按 M3 限定策略和 CatalystKB 本机原件复核放行；51 条科学记录原修订保持，均限本地探索。Cat_AI 通过原 CLI 入口实导和逐项回读 546 个成员。候选完整性、87 条证据修订绑定、来源隔离、21 项拒收及回滚、幂等、合成更正撤回、历史重放、检查点恢复和反馈处置回执通过。双方 88/294 项回归和离线锁校验通过，项目 API 调用 0。提交本地准入验收，正式 M4 门禁保持 `pending`。 [送验报告](../artifacts/K5/M4/local_admission_review.md#2026-12-04-首候选本地准入送验)
+
+### M4 首候选本地验收
+
+2026-12-04 · 用户验收 `0.3-m4-local` 首候选本地准入，按前条固定发布 ID 和 manifest SHA-256 登记。正式 M4 门禁待审。 [任务台账](tasks.yaml) · [联合及生命周期回执](../artifacts/K5/M4/candidate-20261204-final/candidate_verification.json)
+
+### M4 正式准入补证授权
+
+2026-12-04 · 用户单独授权 M4 正式准入补证，限 `D:\work\CatalystKB`、`D:\work\Cat_AI` 和 A01/A03 既有获准范围，项目 API 额度为 0。只读复用首候选与联合及生命周期回执，核对接收角色、可披露字段和证据路径，按现有权限实测并记录逐项缺口。提出生产放行规则，对 51 条记录逐条试算并补测规则覆盖缺口。仅当补证要求改变包内容时，在既有授权内生成独立候选并按新哈希经 Cat_AI 实际入口重验。正式发布、权限扩大、真实数据更正、训练与评价、K6 执行各待独立授权。 [任务台账](tasks.yaml)
+
+### M4 正式门禁送审
+
+2026-12-04 · 只读复验已验收 `0.3-m4-local` 的发布 ID、manifest 哈希和 546 个存档成员，复用联合实导及合成生命周期。按 `m4-production-admission-draft-0.1` 逐条试算，51 条的历史质量绑定与闭包、87 条冻结 IR 定位通过。正式角色和字段许可未获批准，登记原件路径在本轮目录范围外。正式试算隔离 51 条，现有本地探索范围继续适用。Cat_AI 拒收拟正式用途及合成不可达证据。候选按原哈希保留，项目 API 调用 0。补证送用户审议，正式 M4 门禁保持 `pending`。 [准入报告](../artifacts/K5/M4/local_admission_review.md#m4-正式准入补证送审) · [生产规则草案](../artifacts/K5/M4/production_admission_policy.md) · [逐条结果](../artifacts/K5/M4/production_admission_trials.json)
+
+### M4 同账号原件回查授权
+
+2026-12-04 · 用户确认允许只读打开 A01/A03 两份已登记正文原件，即上述目录范围对这两份精确资产的例外，并用现有本机账号继续 Cat_AI 只读查询验证。工作文件和结果留在原两个工作区，项目 API 额度 0。核对原件与 87 个证据定位，重新试算 51 条处置。生产规则、正式用途和披露范围审批、发布及 K6 授权按门禁台账办理。 [任务台账](tasks.yaml)
+
+### LP-01 执行授权
+
+2026-12-04 · 用户授权 LP-01，限现状核查、Scopus 原始 CSV 本地复算、协议冻结送审、计划和工作台任务登记及 LP-01 验证。批准原则包括 DOI 唯一去重且冲突保留、Article/Review 类型约束、K2 只允许研究论文、K3 可用两种类型、铜基直接热催化与证据不足待确认，以及分开治理文献准入与科研记录资格。正式导入、全量 AI 筛选、新增付费 API、批量全文、已有科学数据及资格修改均在本轮执行范围之外。 [专项初始方案](CatalystKB_文献池处理实施方案_V1.0.md) · [任务台账](tasks.yaml)
+
+### LP-01 协议冻结候选送审
+
+2026-12-04 · `lp-intake-1.0` 冻结候选提交用户审阅。复算指纹及三个重复组和原方案一致。设计采用 DOI 候选身份与原 K1 来源修订分层，筛选保留并校验对应研究部分的题录证据。实质冲突隔离于自动生产。实际工作台、元数据许可及补充来源、独立评价门槛与真实模型执行另有待确认条目。LP-01 记录为 `in_review`，协议验收与 LP-02 执行分别记录。 [协议](literature_pool_protocol.md) · [专项实施计划](plans/LP_implementation_plan.md) · [送审证据](../artifacts/LP/LP-01/review_submission.md)
+
+### LP-01 用户验收与 Scopus 检索式补登
+
+2026-12-04 · 用户验收 LP-01 和 `lp-intake-1.0`，并补充本次 Scopus CSV 的原始检索式。LP-01 及 `LP_PROTOCOL` 均记 `done`。LP-02 仍处于 `planned`，执行授权为 `pending`。 [台账](tasks.yaml) · [验收回执](../artifacts/LP/LP-01/review_submission.md#用户验收)
+
+```text
+TITLE-ABS-KEY ( ( "CO2" OR "carbon dioxide" ) AND methanol AND ( Cu OR copper ) AND catalys* AND ( hydrogenat* OR "methanol synthesis" ) ) AND PUBYEAR > 1996
+```
+
+检索式由用户补登，关联 `export_f52d56c2-4e16-4a0e-a2a1-c518359e4d70_2026-12-04T063342.968351975.csv`，SHA-256 为 `7c98b8459501cc2424c1556d8fe76486c31c3c9f286a30fd7c1c248fb50acfea`。用户随后确认实际检索日期为 2026-12-04（上海本地日期），检索式之外没有额外过滤条件。 [原始输入统计](../artifacts/LP/LP-01/scopus_baseline.json)
+
+### LP-02 执行授权
+
+2026-12-04 · 用户授权执行 LP-02，范围为 CatalystKB 工作区内当前冻结 Scopus CSV 的本地导入及确定性治理。执行依据为已验收的 `lp-intake-1.0`。本次授权覆盖本地实现、测试、迁移验证、同一登记库的导入部署与独立审核。题录外传、外部 DOI 核验、批量全文获取、AI 筛选和科研发布各按独立授权办理。本次先登记授权并交付执行指令。 [任务台账](tasks.yaml) · [LP-02 执行指令](plans/LP_implementation_plan.md#lp-02-执行指令)
+
+### LP-02 本地导入送验
+
+2026-12-04 · 冻结 Scopus 批次按 `lp-intake-1.0` 导入现有登记库。2,411 条原始记录及 2,175 个候选 DOI 已回读对账，三个重复组的六条来源均保留。`10.1039/b105235g` 题录冲突待确认。隔离库验证及正式库 K1 修订回查通过，LP-02 记 `in_review`。 [送验记录](../artifacts/LP/LP-02/intake_verification.md) · [独立审核](../artifacts/LP/LP-02/independent_review.md)
+
+### LP-02 用户验收
+
+2026-12-04 · 用户验收 LP-02，台账更新为 `done`。使用项目 uv 锁定环境重新调用 `verify_intake.applied()`，结果与送验 JSON 完全一致。通过 `ScopusIntake.batch()` 核对回执的全部固存字段及 K1 逻辑指纹，复算 CSV、登记库、导入实现及锁文件指纹均吻合。Git `main` 与本地 `origin/main` 引用同为 `16ba48ee45b79eb0dd01c0a15135600b5c4ad440`，保留送验时已有的工作树改动，`git diff --check` 通过。冲突 DOI 继续待确认。 [送验记录](../artifacts/LP/LP-02/intake_verification.md) · [导入回执](../artifacts/LP/LP-02/import_receipt.json)
+
+### LP-03 离线执行授权
+
+2026-12-04 · 用户授权 LP-03 在 CatalystKB 工作区内以合成夹具和模拟 provider 开展本地离线开发、验证及独立审核。LP-02 已验收，LP-03 开始执行，台账记 `doing`。冻结筛选输入、输出 JSON Schema、提示词、确定性判定及运行标识。真实题录交给模型、API 调用、LP-04 样本筛选及 LP-05 全量筛选分别另行授权。 [任务台账](tasks.yaml)
+
+### LP-03 离线验证送验
+
+2026-12-04 · 冻结 `lp-screening-1.0` 的输入、输出 JSON Schema、提示词、确定性判定和运行标识。定向离线测试 22 项、全量回归 112 项通过，独立只读工程审核及锁等待整改复验完成。台账记 `in_review`。LP-04、LP-05 执行授权保持待批。 [验收材料](../artifacts/LP/LP-03/screening_validation.md) · [独立审核](../artifacts/LP/LP-03/independent_review.md)
+
+### LP 论文 AI 筛选模型选型
+
+2026-12-04 · 用户指定实际论文相关性 AI 筛选使用 GPT-6 Luna High。适用于 LP-04 获准的开发与独立评价中的筛选运行，以及 LP-05 获准的全量筛选。Codex 席位显式请求 `model = gpt-6-luna`、`reasoning_effort = high`，实际运行配置随提示词、schema 和输入快照一并冻结和记录。运行端若使用 API，实际端点与部署模型 ID、可传字段和预算随执行授权单独确认。各阶段的验收和授权按任务台账分别登记。 [实施计划](plans/LP_implementation_plan.md) · [任务台账](tasks.yaml)
+
+### LP-03 用户验收
+
+2026-12-07 · 用户验收 `lp-screening-1.0` 和运行库格式 1，LP-03 记 `done`。主 Agent 对照送验材料与独立审核的最终复核段，重算两份 schema、提示词、判定与运行实现、合成测试、依赖锁及 LP-02 登记库的 SHA-256，均与最终记录一致。项目锁和环境检查通过，定向 22 项、全量 112 项离线复验通过。Git 差异检查通过，保留在途改动。 [送验材料](../artifacts/LP/LP-03/screening_validation.md) · [独立审核](../artifacts/LP/LP-03/independent_review.md)
+
+### LP-04 本地准备授权
+
+2026-12-07 · 用户授权只读使用 LP-02 登记库，在本地预登记抽样规则、生成本地 DOI 清单、编写可复验的抽样与评分脚本、起草盲评方案、以合成夹具验证并独立审核。LP-04 记 `doing`。人工参考标签采集、真实题录发送给模型、API 调用、实际 AI 筛选、外部 DOI 核验、LP-05 全量筛选及远程推送待分别授权。真实论文筛选待获准后沿用 GPT-6 Luna High，Codex 席位显式指定 `gpt-6-luna` / `high`。质量门禁 `LP_SCREENING_QUALITY` 保持 `pending`。 [任务台账](tasks.yaml)
+
+### LP-04 本地准备送审
+
+2026-12-07 · 本地准备子范围送审。从 LP-02 冻结批次的 2,175 个 DOI 中按预登记产生 50 个开发 DOI、400 个概率评价 DOI、33 个定向挑战候选，三个集合交集均为 0。版本与归属已只读重放。盲评方案、评分分母与失败处置已用合成夹具复验，并单独归档独立审核。LP-04 仍为 `doing`，质量门禁为 `pending`。人工参考采集、质量策略批准及真实筛选待授权。 [本地送审](../artifacts/LP/LP-04/quality_evaluation.md) · [任务台账](tasks.yaml)
+
+### LP-04 本地准备验收
+
+2026-12-07 · 用户验收本地抽样与评价准备子范围。只读重放的冻结清单、三组成员与顺序、逐 DOI 来源版本、组间交集和挑战配额缺口均与送审证据一致。LP-04 整体为 `doing`。 [复验和交付记录](../artifacts/LP/LP-04/quality_evaluation.md)
+
+### LP-04 本地人工盲评授权
+
+2026-12-07 · 用户批准按送审方案生成本地两名独立参考员的盲评材料，验证回收、盲裁与封存，导入用户提供的参考标签。真实题录限本地保存及获准人工评阅。真实题录发送给模型、API、实际 AI 筛选、外部 DOI 核验、LP-05 全量筛选和远程推送分别待授权。真实筛选获准后 Codex 席位显式请求 `gpt-6-luna` / `high`。 [盲评协议](../artifacts/LP/LP-04/blind_evaluation_protocol.md)
+
+### LP-04 质量判法批准
+
+2026-12-07 · 用户批准概率样本的相关召回率 ≥95%、可判精确率 ≥90%。各主指标的最低分母为 100，以双侧 95% Wilson 置信区间下限分别判定，两项均须满足。定向挑战集沿送审草案单列描述，边界矩阵以该边界覆盖数为分母，边界误排率和误纳率分别以该边界参考相关和参考不相关数为分母，最低分母均为 10，低于标注证据不足。挑战集无推断区间及通过阈值。质量门禁为 `pending`。 [完整指标口径](../artifacts/LP/LP-04/blind_evaluation_protocol.md)
+
+### LP-04 模型盲裁限定授权
+
+2026-12-07 · 用户授权由 AI 担任独立盲裁员，范围限 A、B 封存回件产生的 251 条争议。逐条裁定仅依据盲裁包的三份材料。模型回件保存到私有目录 `.catalystkb/lp04/inbox/C-ai.csv`，记录实际模型、推理档位、材料及回件指纹，保留 A、B 人工原件。若当前封存流程仅支持人工 C，模型回件待具备来源标识的流程。实际 AI 筛选、项目运行端 API、外部 DOI 核验、LP-05 和远程推送仍待授权。
+
+同轮指定 `gpt-6-terra` / `high`，并限定真实题录仅供获准的 Luna 席位读取。当前 Codex 可用的 Terra 标识为 `gpt-6.1-terra`。逐条裁定等待用户确认执行席位。LP-04 为 `doing`，质量门禁为 `pending`。 [材料复验与执行记录](../artifacts/LP/LP-04/quality_evaluation.md#2026-12-07-模型盲裁材料复验)
+
+2026-12-07 · 用户将本轮逐条盲裁席位确认为 `gpt-6-luna` / `high`。输入范围仍为盲裁包内 251 条争议，聊天、工具日志和交付摘要公开字段限计数、指纹和必要诊断。 [材料复验与执行记录](../artifacts/LP/LP-04/quality_evaluation.md#2026-12-07-模型盲裁材料复验)
+
+### LP-04 边界证据复核与模型来源封存授权
+
+2026-12-07 · 用户授权在本地复核 42 条模型回件的边界定位缺口，真实输入限盲裁包对应条目的题录及 A/B 判断，内容复核席为 Codex `gpt-6-luna` / `high`。保留原始回件、回执、批次和 A/B 原件，以 `C-ai-v2.csv` 另存修订，相关性疑点单独登记以供后续复裁。批准使用记录逐行来源的本地封存入口，独立工程审核仅用合成数据。封存参考供主评还是敏感性分析待用户确认。LP-04 保持 `doing`，质量门禁保持 `pending`。实际 AI 筛选、运行端 API、外部 DOI 核验、LP-05 和远程推送待另行授权。 [复核与封存记录](../artifacts/LP/LP-04/quality_evaluation.md)
+
+### LP-04 Terra High 盲裁复跑授权
+
+2026-12-07 · 用户指定 Terra High 重新执行一次盲裁。按既有 251 条争议盲裁包同范围复跑，Codex 席位配置为 `gpt-6.1-terra` / `high`，题录仅交该席位。以同一份包内题录、A/B 判断和填写说明独立裁定，保存新回件并记录执行来源。LP-04 参考的评价用途与实际筛选的执行授权继续按台账管理。 [任务台账](tasks.yaml) · [质量报告](../artifacts/LP/LP-04/quality_evaluation.md)
+
+### LP-04 A/B 最终判断复核
+
+2026-12-07 · 用户要求基于摘要人工回查提炼的通用判据，先复核 A/B 最终相关性结论不同的条目。范围为已封存盲裁包中对应的 74 条，Codex `gpt-6-luna` / `high` 按题录和 A/B 意见逐条核查四项证据，标识可判候选和仍需补证的条目。已有人工判断单独保留，候选用于参考复核。 [质量报告](../artifacts/LP/LP-04/quality_evaluation.md)
+
+### M4 同账号原件回查送审
+
+2026-12-04 · CatalystKB 和 Cat_AI 使用同一 Windows 用户身份实测。两份登记原件的指纹及 87 条证据定位通过，51 条同账号访问均通过。Cat_AI 本地只读预检及 CatalystKB 逐源样例回查通过，越界证据 ID、合成不可达证据及拟正式用途按现有入口拒收。保持同一候选哈希，项目 API 调用 0。生产规则、正式字段和用途及自动决定待审，正式门禁保持 `pending`。 [更新报告](../artifacts/K5/M4/local_admission_review.md#m4-同账号原件回查结果) · [同账号实测](../artifacts/K5/M4/same_account_access_20261204.json)
+
+### M4 同账号正式只读查询授权
+
+2026-12-04 · 用户批准按已送审的 `m4-production-admission-draft-0.1` 原稿，在完成同账号实测的现有本机账号下，让 Cat_AI 正式只读查询已冻结的 51 条 A01/A03 记录。披露限基线原有科学查询字段、限制和必要证据及审核摘要，覆盖结构化量值及条件化论断的字面精确查询。沿用两项目本地范围、两份登记原件只读回查例外与项目 API 额度 0。执行自动放行和同版实际消费验证，阶段门禁验收单独记录。正式对外发布、真实数据更正、特征、训练、评价和 K6 沿用独立授权。 [批准策略](../artifacts/K5/M4/production_admission_policy.md) · [同账号实测](../artifacts/K5/M4/same_account_access_20261204.json)
+
+### M4 同账号正式查询实测送验
+
+2026-12-04 · 独立发布 `0.4-m4-query`，ID `a2155d97-0774-53c7-89f5-6d5c4f12d011`，manifest SHA-256 `be4483a3c4f3c7cab1aba685db9d1a8ef65881f6e2c960857ebada39e612f2ad`。正式本机用途启用，同账号活体核对 2 份原件及 87 个证据定位，Cat_AI 实导并逐项查回 546 个成员，其中 K2 32 条、K3 19 条获准查询。10 项拒绝、完整恢复与截断拒收、旧版本地预检和双方 88/294 项回归通过。项目 API 调用 0。M4 阶段提交用户验收，台账保持 `pending`。 [正式查询送验](../artifacts/K5/M4/local_admission_review.md#m4-同账号正式查询实测送验) · [实际命令与回执](../artifacts/K5/M4/formal_query_verification_20261204.json)
+
+### M4 本机只读查询限定验收
+
+2026-12-04 · 用户明确验收 M4，范围限现有获准 Windows 账号通过 Cat_AI 本机只读查询 `0.4-m4-query` 的 A01/A03 51 条记录。沿用上条已实测的发布 ID、manifest SHA-256 与逐条回执。M4 按限定范围记为 `done`。K6 执行及查询用途扩展按各自授权办理。 [任务台账](tasks.yaml) · [验收报告](../artifacts/K5/M4/local_admission_review.md#m4-本机只读查询验收)

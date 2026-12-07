@@ -58,6 +58,14 @@ uv run --locked --offline catalystkb literature inputs
 }
 ```
 
+## LP-02 Scopus 题录登记
+
+`literature scopus-intake CSV --sha256 SHA256 --provenance FILE` 在内存副本预览。`--apply` 在现有 `.catalystkb/literature/registry.sqlite3` 中将增量迁移、批次登记、行处置和映射一次提交，须同时通过 `--expect-k1-sha256` 提供预检得到的 K1 库逻辑指纹。批次身份为输入原始字节的 SHA-256。重新登记相同字节沿用首个文件名及导入时间，来源登记内容发生变化时会拒绝覆盖。实际导入证据及复验命令见 [LP-02 验收材料](../artifacts/LP/LP-02/intake_verification.md)。
+
+`literature scopus-batch SHA256` 查看批次回执，`--row N` 回查一条原始记录。`literature scopus-doi DOI` 查看 DOI 及来源，`--batch SHA256` 将处置限定在指定批次，`--details` 在本机返回原字段。行号为从 1 开始的 CSV 逻辑数据行。只有合格行有候选映射，同 DOI 的类型排除行在查询中仍可见其排除处置。无法确定的题录和类型冲突保留各来源，不设主版本。已记录为等价的来源组按固定批次和行号择一供回查。
+
+K1 的来源和资产沿原接口按其修订号回查。批次记录与 K1 来源修订之间的同规范化 DOI 关系，供后续追溯。资产内容、题录归属和权限继续分别按原证据核对。Scopus 登记结果仅供本地文献池治理。
+
 ## K1 Document IR
 
 本地 `document build` 读取已批准的 Zotero 登记修订及 K1-02 的固定批次。待核许可的附件可保留正文内链接。每次构建生成独立运行 ID，`document inspect RUN` 查询全批状态与解析记录，`document replay FIRST SECOND` 对照稳定 ID、原文内容与框坐标。失败资产按新运行重试，旧运行保留供复验。 [K1-03 实测与运行参数](../artifacts/K1/K1-03/ir_validation.md)

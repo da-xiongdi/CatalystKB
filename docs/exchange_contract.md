@@ -82,3 +82,9 @@ K5-02 已实测 Cat_AI 通过 `ingest --adapter catalystkb-local --purpose local
 ### K5-03 合成生命周期验证
 
 `catalystkb release lifecycle` 以冻结 K0 `0.1` 包和固定 manifest 哈希作为基线。`k5-03-synthetic-1` 增量带 `synthetic_only`、父发布 ID、父 manifest SHA-256、目标复合引用、简要理由及更正或撤回内容。更正保留记录 ID 并更换修订。一次增量校验完整当前视图，受影响的字段证据、派生及来源关系随更正或撤回同步处理。提交通过事务追加。历史由 K0 基线和逐版日志重放。`replay` 可按发布 ID 选择版本，以调用方保存的 manifest SHA-256 核验结果。备份恢复依赖基包、日志备份及预先留存的检查点。该入口适用 K5-03 本地合成验证，真实包消费沿用已批准契约。 [验证报告](../artifacts/K5/K5-03/replay_and_recovery.md)
+
+### M4 同账号正式只读查询
+
+`0.4-m4-query`、`m4-a01-a03-formal-local`、`structured_source_query` 是获准的同账号本机查询契约。独立包内 `admissions.json` 含 51 个自动决定，逐项绑定基线科学、来源、历史审核和证据修订及两个核验运行。manifest 固定决定文件指纹、生产策略指纹、批准记录、账号摘要及精确父包。父包 `0.3-m4-local` 提供 546 个成员，数据和科学修订沿用原包。正式回执单独绑定新发布 ID、manifest 哈希和当前账号的 87 个证据访问核对。
+
+Cat_AI 在本机信任配置中固定获准账号、正式 manifest 和独立回执的哈希，消费和查询前调用 CatalystKB 在同一 Windows 身份下回查两份登记原件及定位。批准配置缺失或关闭、身份不符、带入旧策略或错修订、证据失效时拒收。正式消费目录与研究库分开，查询从对应正式快照只读检索已批准的字段和精确条件。51 条仅供获准的本机只读查询。生产外部受众、特征、训练和评价按各自批准执行。 [授权](decision_log.md#m4-同账号正式只读查询授权) · [生产规则](../artifacts/K5/M4/production_admission_policy.md)

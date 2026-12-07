@@ -2,6 +2,10 @@
 
 2026-11-30 · 从获准的 A04 正文与 A02 SI 的同一来源修订开始。主 Agent 集成 Document IR 读取、样品与来源行关联、文本范围与证据、模拟 provider、校验及复验。独立 Agent 对集成代码及合成数据做只读审核。 [执行授权](../decision_log.md#k2k3-本地离线原型执行授权) · [执行与审核记录](../reviews/K2_K3_agent_execution_log.md)
 
+## 文献池候选的后续接入
+
+后续获准的 LP 文献池批次按候选视图派发。K2 限定相关 Article 的目标研究部分和原始实测来源，K3 可使用相关 Article 和 Review 的获准部分并保留作者与转引归属。候选沿 K1 的资产、IR 和来源修订进入现有双通道。筛选证据面向文献相关性，科研提取和核验继续绑定正文/SI。 [LP 处理协议](../literature_pool_protocol.md) · [LP 实施计划](LP_implementation_plan.md)
+
 ## 离线切片
 
 | 通道 | 本轮入口与检查 | 真实运行中续做 |

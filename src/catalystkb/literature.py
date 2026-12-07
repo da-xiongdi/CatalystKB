@@ -247,17 +247,17 @@ class LiteratureRegistry:
         self.directory = directory
         self.database = directory / 'registry.sqlite3'
 
-    def _connect(self, *, write):
+    def _connect(self, *, write, existing=False):
         for directory in (self.directory.parent, self.directory):
             if directory.is_symlink() or directory.is_junction():
                 raise ValueError('registry directory must be project-owned')
-        if write:
+        if write and not existing:
             self.directory.mkdir(parents=True, exist_ok=True)
         if self.database.is_symlink():
             raise ValueError('registry must be a project-owned file')
-        mode = 'rwc' if write else 'ro'
+        mode = ('rw' if existing else 'rwc') if write else 'ro'
         db = sqlite3.connect(f'{self.database.absolute().as_uri()}?mode={mode}', uri=True)
-        if not write and db.execute('PRAGMA application_id').fetchone()[0] != REGISTRY_ID:
+        if (existing or not write) and db.execute('PRAGMA application_id').fetchone()[0] != REGISTRY_ID:
             db.close()
             raise ValueError('file is not a CatalystKB literature registry')
         return db

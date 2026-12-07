@@ -105,3 +105,110 @@ uv run --locked --offline --no-sync ruff check src/catalyst_ai/sources/catalystk
 终验脚本运行 31.55 秒，记录 53 条子命令和 21 项带前后行数的拒收或回滚检查。两项目离线锁校验通过，全量回归分别为 88 项（4.42 秒）和 294 项（54.11 秒）。Cat_AI 回归保留一条 Starlette 测试客户端弃用警告，定向 Ruff 检查通过。初跑修正了复验脚本的发行包名、回滚库目录初始化和故障夹具生成路径。Cat_AI 初次直接执行 `pytest` 因仓库根目录未进入模块搜索路径而中断收集，改用上述入口后的回归结果计入验收证据。
 
 主 Agent 按项目登记为 Sol High。独立审核显式请求 `gpt-6.1-terra` / `high`，新启 1 次、续派 1 次。Agent 执行时长、后端模型实测、Token 与缓存命中遥测未提供。 [独立审核记录](candidate_independent_review.md)
+
+## M4 正式准入补证送审
+
+2026-12-04 · 首候选本地准入已获用户验收。单独补证授权限两项目本地工作区、既有 A01/A03 范围及项目 API 额度 0。M4 正式门禁送审，建议保持 `pending`。 [本地验收](../../../docs/decision_log.md#m4-首候选本地验收) · [补证授权](../../../docs/decision_log.md#m4-正式准入补证授权)
+
+只读基线为 `0.3-m4-local`，发布 ID `06700027-ddfc-5ada-918f-2c30cfe44e51`，manifest SHA-256 `02db1b2aac8bc22e019aceb28e5e7e41f976e906b026d89430ecf61bb9eca2be`。11 个文件逐项匹配原回执，546 个成员与前版及 Cat_AI 原实导目录的只读回读逐项一致。Cat_AI 以同一入口按原哈希 `dry-run` 复验，51 条逐项回执一致。候选和目录库核验前后未变。草案的正式生产试算和权限缺口作为审议证据交付，已验收本地契约仍适用，现阶段无需改包。 [首候选实导](candidate-20261204-final/import_receipt.json) · [本轮试算和复验](production_admission_trials.json)
+
+### 接收角色、字段与证据路径
+
+| 核对项 | 现有批准与实测 | 对正式门禁的影响 |
+|---|---|---|
+| 接收身份与用途 | 既有批准覆盖两项目本地联调人员及 `local_exploration`。拟正式角色为经两方批准的 Cat_AI 只读科研查询及证据复核操作人，拟用途限结构化量值和条件化论断查询。 | 缺少批准到具体操作身份的受众及用途记录，正式角色实测阻塞。Cat_AI 现有入口请求 `structured_source_query` 返回退出码 1。该拒收验证的是用途门禁。 |
+| 披露字段 | 本地包内可交付已核验的科学投影及限制、来源族和 DOI、精确来源/资产/证据修订、资产哈希、物理页和原生表格/IR/跨度定位、访问核对结果及最小审核链。原件、本机路径和私有核验底稿由 CatalystKB 保管。 | 正式字段白名单及使用限制待按拟接收角色批准。两份正文的登记许可证据涵盖 CC BY 4.0，项目受众、目录和用途按项目批准记录执行。 |
+| 授权复核路径 | 已验收路径由获准 CatalystKB 本机操作者使用 K1 资产登记回查，Cat_AI 绑定包内 `access.json` 精确证据和资产哈希。本轮在两本地工作区内实测冻结 IR 与 87 条定位，全部匹配。A01/A03 登记原件在授权工作区之外，本轮原件路径未探测，原件字节与主体 ACL 无本轮实测。 | A01 64、A03 23 条证据缺少面向正式角色的权限与可达回执。`access.json` 历史回执仍支持既有本地用途。待在批准边界内提供精确资产及可用复核路径，按角色重测。 |
+| 负例 | 实际 Cat_AI 入口以既有合成不可达证据包复验，退出码 1，实导库与合成库快照一致。试算另覆盖身份缺失或不匹配、定位字段未准、访问拒绝、路径不可达、仅有发送方声明、不同证据修订及原件指纹未核。 | 合成与草案逻辑的拒收或隔离证据已取得。正式角色和实际 ACL 负测待同一正式路径配置后验证。 |
+
+角色依据见 [交换契约](../../../docs/exchange_contract.md#m4-首候选本地验证契约) · [M3 限定验收](../../../docs/decision_log.md#m3-限定验收) · [K1 登记与回查范围](../../../docs/decision_log.md#k1-01-用户验收与-k1-02-本轮范围)。
+
+### 生产规则逐条试算
+
+| 来源 | K2 | K3 | 证据修订 | 正式拟放行 | 正式限制使用 | 正式隔离 | 既有本地限制使用 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A01 | 24 | 10 | 64 | 0 | 0 | 34 | 34 |
+| A03 | 8 | 9 | 23 | 0 | 0 | 17 | 17 |
+| 合计 | 32 | 19 | 87 | 0 | 0 | 51 | 51 |
+
+从指纹固定的 M3 材料重算冻结投影，核对历史独立原文核验和确定性检查与精确修订的绑定，复用其质量结论。逐条回核字段证据和同源闭包，本轮证据定位以冻结 IR 作确定性复核。历史质量支持覆盖 51/51 条，限其既有用途及科学语义。逐条 `rows` 记录 K2/K3 类型、原用途、核验运行、精确修订、闭包及处置原因。逐条确认闭包内证据与直接引用相等，`evidence` 登记 87 个证据修订及其全部受影响记录、路径核对状态和资产修订。正式规则仍待批准。对全部 51 条，正式角色、披露、用途、访问和同版自动决定缺失，且本轮无法回查登记原件字节，因此正式处置均为隔离。 [生产放行规则](production_admission_policy.md) · [逐条及逐证据结果](production_admission_trials.json)
+
+### 生命周期和回归
+
+只读复用合成基线、更正和撤回包，逐版对照恢复目录的成员与已存 manifest 哈希。恢复目录匹配外部检查点，截断副本指纹失配。反馈、处置和确认回执匹配检查点。已验收的 K5-03 增量日志、失败回滚和历史重放继续提供本地证据。草案试算覆盖同 ID 新修订复验、旧修订与其他发布决定失效、撤回后当前视图隔离、现有授权下的合成历史读取，以及恢复成功但无现行授权仍隔离。新增场景覆盖角色及资产指纹错配、两条必选证据缺一、授权撤销与过期。草案函数对标准化事实试算，正式生命周期的授权、保管责任及运行入口仍待评审。 [合成检查点](candidate-20261204-final/checkpoint.json) · [既有生命周期回执](candidate-20261204-final/candidate_verification.json) · [草案用例](production_admission_trials.json)
+
+本轮 CatalystKB 88 项回归通过（4.41 秒），26 项合成规则试算符合预期。双方源码集合指纹与候选终验一致。本轮在 Cat_AI 原入口运行 3 项定向检查，294 项全量回归引用首候选终验。双方离线锁检查通过。项目 API 调用 0。
+
+```powershell
+# D:/work/CatalystKB，复验输出须为新文件
+uv run --locked --offline --no-sync python -X utf8 artifacts/K5/M4/verify_production_admission.py --output .catalystkb/m4-production-admission-submission-20261204.json
+uv run --locked --offline --no-sync python -m pytest -q -p no:cacheprovider
+```
+
+逐条回执保留两项目命令实参、退出码、拒收理由、解释器、锁和源码指纹。CatalystKB 使用 `D:/work/CatalystKB/.venv/Scripts/python.exe`（3.12.13），Git `16ba48ee45b79eb0dd01c0a15135600b5c4ad440` 加补证文件。Cat_AI 使用 `D:/work/Cat_AI/.venv/Scripts/python.exe`（3.14.3），Git `3b18662ee86d0ca0bd4be9569bc707302baf329e` 加已存在的消费适配。最终补证脚本耗时 2.41 秒，回执归档为 `production_admission_trials.json`，SHA-256 `ab5a9905540071d7f91bf32884483e5c37b85835d39011bc060d92ad00c0be59`。 [机器回执](production_admission_trials.json)
+
+主 Agent 按项目登记使用 Sol High。独立只读审核显式请求 `gpt-6.1-terra` / `high`，新启 1 次、续派 1 次。后端模型实测、Token、缓存及 Agent 全程用时未提供。 [独立审核及复审](production_admission_independent_review.md)
+
+### 待审议与未决项
+
+- 确认拟正式接收身份、用途、字段白名单和复核路径，明确原件在批准边界内的提供方式。按该角色逐证据实测可达性和拒绝行为。
+- 审议生产策略及历史 M3 证据的用途衔接，冻结正式交换字段和最终自动决定格式。实际完成同版权限及证据接入后，按获准范围判断是否生成独立候选，并以新哈希经 Cat_AI 原入口重验。
+- 审议正式生命周期角色、保管方式及检查点的适用范围。正式发布、权限扩大、真实数据更正、训练与评价、K6 执行各待独立授权。
+
+## M4 同账号原件回查结果
+
+2026-12-04 · 用户确认允许现有本机账号只读回查 A01/A03 已登记正文原件并继续 Cat_AI 本地只读验证。两项目运行使用同一个 Windows 用户 SID，回执只保存按发布指纹计算的账号摘要。此次把「接收人」落到已有账号，无需新建账号。 [新增授权](../../../docs/decision_log.md#m4-同账号原件回查授权)
+
+| 核对项 | 本轮结果 |
+|---|---|
+| 原件和候选 | `catalystkb release candidate validate` 实际打开两份登记原件，校验资产 SHA-256、登记与冻结 IR 绑定、87 个定位并逐字节对照首候选。发布 ID `06700027-ddfc-5ada-918f-2c30cfe44e51`，manifest SHA-256 `02db1b2aac8bc22e019aceb28e5e7e41f976e906b026d89430ecf61bb9eca2be`。 |
+| 消费与复核入口 | Cat_AI `ingest --adapter catalystkb-local --purpose local_exploration --dry-run` 通过，51 条逐项回执与原实导一致。从 Cat_AI 回执选取 A01 K2 `A01-r11-c1` 和 A03 K3 `EXT-A03-01`，用同账号在 CatalystKB 的前版快照实际执行 `release query` 和 `release resolve`，两条科学记录及其证据都精确匹配。前版与候选的封装成员逐项相等。全部 87 个位置由同账号候选校验覆盖。Cat_AI 侧验证为导入预检与存档回读，量值和论断查询实测在 CatalystKB 入口运行。 |
+| 拒绝行为 | CatalystKB 拒绝未随包的证据 ID。Cat_AI 拒绝已有合成包的不可达证据及原候选的拟正式用途请求，三项各退出 1。无权限的应用拒绝仍采用合成证据，实际文件访问使用现有本机账号。 |
+| 逐条试算 | A01 34 条依赖 64 个证据修订，A03 17 条依赖 23 个证据修订。51 条全数通过同账号原件访问与定位检查。正式试算仍隔离 51 条，待批准现有账号为正式接收角色并确认当前访问范围、正式字段及用途、策略和同版自动决定。另存条件试算显示，若以该账号和实测访问范围承担正式角色，访问这一项可以通过。现有本地探索按既有许可继续。 |
+
+沿用原包和既有生命周期回执。源核验和科学结论照历史 M3 记录绑定，本轮验证原件内容指纹、证据定位及访问。原件及本机路径留在登记环境，工作区回执仅记证据引用、定位和指纹。本轮未改包，Cat_AI 消费与合成目录前后回读一致。项目 API 调用 0。 [逐条更新及实际命令](same_account_access_20261204.json)
+
+```powershell
+# D:/work/CatalystKB。输出路径需为新文件
+uv run --locked --offline --no-sync python -X utf8 artifacts/K5/M4/verify_same_account_access.py --output .catalystkb/m4-same-account-20261204-submission.json
+uv run --locked --offline --no-sync python -m pytest -q -p no:cacheprovider
+```
+
+最终脚本用时 7.73 秒，回执 SHA-256 `191c03923cf4bfd2710f7d6d2fc3b3c884eb4224ad2640491430ea1d9fc1735a`。两项目 `uv lock --check --offline` 通过。CatalystKB 与 Cat_AI 分别用各自 `.venv` 的 Python 3.12.13 和 3.14.3，依赖锁和源码指纹与上一轮一致。CatalystKB 回归 88 项通过（4.78 秒），Cat_AI 本轮沿用实导和全量回归证据并复跑上述入口。
+
+主 Agent 按项目登记使用 Sol High。独立审核沿用 `gpt-6.1-terra` / `high` 原线程，续派 2 次。席位 Token、缓存命中和 Agent 全程用时未提供。 [独立复审](production_admission_independent_review.md#同账号原件回查复审)
+
+M4 保持 `pending`。下一项审议是在此次已实测的本机账号下，是否按送审规则将 A01/A03 现有字段用于正式只读查询。审议通过后可按批准范围处理正式自动决定与消费回执，再提交 M4 验收。 [规则草案](production_admission_policy.md)
+
+## M4 同账号正式查询实测送验
+
+2026-12-04 · 用户批准按原稿规则在现有 Windows 账号下正式只读查询指定 51 条记录。核对批准策略 SHA-256 `969f1a8909f231d114115edfb05df2936b115692e00c8344fd9e131af64e3a9e`。正式用途已启用，阶段验收提交用户。 [授权记录](../../../docs/decision_log.md#m4-同账号正式只读查询授权) · [交换契约](../../../docs/exchange_contract.md#m4-同账号正式只读查询)
+
+| 核对项 | 实测与适用范围 |
+|---|---|
+| 正式发布身份 | `0.4-m4-query`，`a2155d97-0774-53c7-89f5-6d5c4f12d011`，manifest SHA-256 `be4483a3c4f3c7cab1aba685db9d1a8ef65881f6e2c960857ebada39e612f2ad`。用途 `structured_source_query`。原 `0.3-m4-local` 只读基线按发布 ID 和哈希引用。新包只装载正式决定及 manifest。 |
+| 逐记录自动决定 | A01 34 条、A03 17 条，合计放行 51、限制或隔离 0。每条决定绑定科学及来源修订、历史审核、独立核验及确定性运行、证据集合和批准策略。原 546 个成员和科学修订继续按原哈希读取。 |
+| 受众与证据 | 独立回执 SHA-256 `716ca724b249255c12f557f30a3f8fd52c50a948cf002146c29d8b940f422630`，绑定当前 Windows 账号和最终发布。Cat_AI 每次导入或查询均校验获准账号、有效授权配置、包与回执指纹，并在同账号下通过 CatalystKB 校验两份原件和 87 个定位。包和回执可在两项目本地边界内读取，正式库写入 Cat_AI 工作区。 |
+| 真实查询与隔离 | 实导 546 个成员后从独立目录只读查询，K2 32 条、K3 19 条，逐项回读对应科学投影、用途、限制和证据。两条精确条件查询命中，改变条件均无结果。导入预检无落盘，同版复导复用，研究库指纹和各表计数保持一致。 |
+| 拒绝及恢复 | 权限文件缺失、撤销或账号绑定不符，旧包请求正式用途、正式包请求训练或探索、出包目录越界、正式决定变动、回执改动及恢复目录截断均拒绝。恢复自预存内容检查点的目录通过当前授权和活体原件核验，并成功重放查询。0.3 本地探索入口在同轮通过预检。更正及撤回的版本链证据来自既有合成版本，0.4 的本轮验证范围为正式首快照、只读恢复和授权撤销拒绝。 |
+
+正式包和回执保存在 `.catalystkb/m4-formal-query-20261204`。Cat_AI 使用 `configs/catalystkb-formal-query.json` 固定回执、manifest 和账号，用 `configs/catalystkb-m4-local.yaml` 指向最终隔离目录。`enabled` 设置为 `false` 后以现有正式入口拒绝后续读取。该配置和接收账号供本机获准范围使用。 [Cat_AI 可运行命令](../../../../Cat_AI/docs/api_contracts.md#catalystkb-m4-同账号正式只读查询) · [联合机器回执](formal_query_verification_20261204.json)
+
+```powershell
+# D:/work/CatalystKB。构建和复验输出应使用新路径
+uv run --locked --offline --no-sync catalystkb release formal-build .catalystkb/m4-formal-query-20261204
+uv run --locked --offline --no-sync python -X utf8 artifacts/K5/M4/verify_formal_query.py --output .catalystkb/m4-formal-query-verification-reviewed.json
+# 两项目根目录分别执行
+uv lock --check --offline
+uv run --locked --offline --no-sync python -m pytest -q -p no:cacheprovider
+```
+
+正式查询只在已批准账号和 A01/A03 现有范围内启用。项目 API 调用 0。M4 阶段、正式对外发布、真实数据更正、特征、训练、评价和 K6 按各自审批记录执行。 [任务台账](../../../docs/tasks.yaml)
+
+两项目使用各自项目解释器，CatalystKB Python 3.12.13，Cat_AI Python 3.14.3。最终两边分别通过 88 项（4.26 秒）和 294 项（52.59 秒）回归及离线锁校验。Cat_AI 有一条 Starlette 测试客户端弃用警告，新查询适配 Ruff 检查通过。正式 CLI 终验用时 24.19 秒，整合回执 SHA-256 `5788da072fbf221223ae5fab877875e729273d06f8471b801baaf6a542d6cff3`。 [回执](formal_query_verification_20261204.json)
+
+主 Agent 按项目登记使用 Sol High。Cat_AI 执行显式请求 `gpt-6.1-terra` / `high`，新启 1 次、续派 1 次。独立只读审核沿用原 `gpt-6.1-terra` / `high` 线程，本轮续派 3 次。席位 Token、缓存命中和全程时长未提供。 [独立复审](production_admission_independent_review.md#同账号正式查询审核)
+
+## M4 本机只读查询验收
+
+2026-12-04 · 用户按指定范围验收 M4。验收覆盖现有获准 Windows 账号通过 Cat_AI 对 `0.4-m4-query` 中 A01/A03 的 51 条记录进行本机只读查询，其中 K2 32 条、K3 19 条。以本报告的同版实导、逐条查询、拒收和恢复回执为验收证据。 [用户验收记录](../../../docs/decision_log.md#m4-本机只读查询限定验收) · [联合回执](formal_query_verification_20261204.json)

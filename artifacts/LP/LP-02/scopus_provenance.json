@@ -1,0 +1,23 @@
+{
+  "authorization": "docs/decision_log.md#lp-02-执行授权",
+  "license_basis": "用户批准当前冻结 Scopus 批次在 CatalystKB 内本地登记。题录外传、导出及后续处理许可待单独核对。",
+  "search_query": "TITLE-ABS-KEY ( ( \"CO2\" OR \"carbon dioxide\" ) AND methanol AND ( Cu OR copper ) AND catalys* AND ( hydrogenat* OR \"methanol synthesis\" ) ) AND PUBYEAR > 1996",
+  "search_date": "2026-12-04",
+  "additional_filters": [],
+  "export_timestamp": null,
+  "equivalence_batch_sha256": "7c98b8459501cc2424c1556d8fe76486c31c3c9f286a30fd7c1c248fb50acfea",
+  "equivalent_rows": [
+    {
+      "doi": "10.3866/pku.whxb202007089",
+      "rows": [1164, 1401],
+      "preferred": 1164,
+      "evidence": "LP-01 adaptation_report.md 同 DOI 双语题录。作者、年份、文章编号相同，摘要忽略大小写后的字符相似度 0.9997。取英文题录 1164，保留两条原始记录。"
+    },
+    {
+      "doi": "10.3866/pku.whxb202009101",
+      "rows": [1201, 1478],
+      "preferred": 1201,
+      "evidence": "LP-01 adaptation_report.md 同 DOI 题名和来源字段差异。作者、年份、文章编号及摘要相同。两条来源语种均为 Chinese，按行号取 1201，保留两条原始记录。"
+    }
+  ]
+}

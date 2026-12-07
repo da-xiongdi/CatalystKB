@@ -1,0 +1,38 @@
+{
+  "registry_legacy_snapshot": {
+    "sha256": "5fee54f41535bd023bb792e3170da1e5e9079566c994d7a8cc3b7964f3b834c6",
+    "counts": {
+      "revisions": 9,
+      "observations": 9,
+      "latest": 9,
+      "scope_versions": 1
+    }
+  },
+  "preview_and_failed_write_preserved_copy_bytes": true,
+  "schema_version_before_after": [
+    0,
+    1
+  ],
+  "idempotent_repeat_preserved_copy_bytes_and_receipt": true,
+  "k1_history_entries": 9,
+  "k1_approved_assets": 5,
+  "k1_asset_revision_replays": 5,
+  "raw_rows_read_back": 2411,
+  "duplicate_source_rows": {
+    "10.1039/b105235g": [
+      2144,
+      2213
+    ],
+    "10.3866/pku.whxb202007089": [
+      1164,
+      1401
+    ],
+    "10.3866/pku.whxb202009101": [
+      1201,
+      1478
+    ]
+  },
+  "k1_revisions_found": 9,
+  "integrity_check": "ok",
+  "foreign_key_violations": 0
+}

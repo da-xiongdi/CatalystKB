@@ -1,0 +1,172 @@
+{
+    "batch_sha256":  "7c98b8459501cc2424c1556d8fe76486c31c3c9f286a30fd7c1c248fb50acfea",
+    "manifest":  {
+                     "byte_count":  7941783,
+                     "columns":  [
+                                     "Authors",
+                                     "Author full names",
+                                     "Author(s) ID",
+                                     "Title",
+                                     "Year",
+                                     "Source title",
+                                     "Volume",
+                                     "Issue",
+                                     "Art. No.",
+                                     "Page start",
+                                     "Page end",
+                                     "Cited by",
+                                     "DOI",
+                                     "Link",
+                                     "Affiliations",
+                                     "Authors with affiliations",
+                                     "Abstract",
+                                     "Publisher",
+                                     "Language of Original Document",
+                                     "Document Type",
+                                     "Publication Stage",
+                                     "Open Access",
+                                     "Source"
+                                 ],
+                     "encoding":  "UTF-8",
+                     "filename":  "export_f52d56c2-4e16-4a0e-a2a1-c518359e4d70_2026-12-04T063342.968351975.csv",
+                     "protocol":  "lp-intake-1.0",
+                     "provenance":  {
+                                        "additional_filters":  [
+
+                                                               ],
+                                        "authorization":  "docs/decision_log.md#lp-02-执行授权",
+                                        "equivalence_batch_sha256":  "7c98b8459501cc2424c1556d8fe76486c31c3c9f286a30fd7c1c248fb50acfea",
+                                        "equivalent_rows":  [
+                                                                {
+                                                                    "doi":  "10.3866/pku.whxb202007089",
+                                                                    "evidence":  "LP-01 adaptation_report.md 同 DOI 双语题录。作者、年份、文章编号相同，摘要忽略大小写后的字符相似度 0.9997。取英文题录 1164，保留两条原始记录。",
+                                                                    "preferred":  1164,
+                                                                    "rows":  [
+                                                                                 1164,
+                                                                                 1401
+                                                                             ]
+                                                                },
+                                                                {
+                                                                    "doi":  "10.3866/pku.whxb202009101",
+                                                                    "evidence":  "LP-01 adaptation_report.md 同 DOI 题名和来源字段差异。作者、年份、文章编号及摘要相同。两条来源语种均为 Chinese，按行号取 1201，保留两条原始记录。",
+                                                                    "preferred":  1201,
+                                                                    "rows":  [
+                                                                                 1201,
+                                                                                 1478
+                                                                             ]
+                                                                }
+                                                            ],
+                                        "export_timestamp":  null,
+                                        "license_basis":  "用户批准当前冻结 Scopus 批次在 CatalystKB 内本地登记。题录外传、导出及后续处理许可待单独核对。",
+                                        "search_date":  "2026-12-04",
+                                        "search_query":  "TITLE-ABS-KEY ( ( \"CO2\" OR \"carbon dioxide\" ) AND methanol AND ( Cu OR copper ) AND catalys* AND ( hydrogenat* OR \"methanol synthesis\" ) ) AND PUBYEAR \u003e 1996"
+                                    },
+                     "schema_version":  1,
+                     "source":  "Scopus",
+                     "utf8_bom":  true
+                 },
+    "imported_at":  "2026-12-04T08:19:09.524623+00:00",
+    "raw_records":  2411,
+    "dispositions":  {
+                         "ELIGIBLE":  2178,
+                         "DOCUMENT_TYPE_OUT_OF_SCOPE":  101,
+                         "NO_DOI":  132
+                     },
+    "unique_dois":  2175,
+    "unique_dois_by_type":  {
+                                "Article":  2075,
+                                "Review":  100
+                            },
+    "duplicate_groups":  {
+                             "10.1039/b105235g":  {
+                                                      "source_rows":  [
+                                                                          2144,
+                                                                          2213
+                                                                      ],
+                                                      "document_types":  [
+                                                                             "Article"
+                                                                         ],
+                                                      "status":  "pending_confirmation",
+                                                      "reasons":  [
+                                                                      "METADATA_CONFLICT"
+                                                                  ],
+                                                      "preferred_source":  null,
+                                                      "selection_basis":  null
+                                                  },
+                             "10.3866/pku.whxb202007089":  {
+                                                               "source_rows":  [
+                                                                                   1164,
+                                                                                   1401
+                                                                               ],
+                                                               "document_types":  [
+                                                                                      "Article"
+                                                                                  ],
+                                                               "status":  "registered",
+                                                               "reasons":  [
+
+                                                                           ],
+                                                               "preferred_source":  {
+                                                                                        "batch_sha256":  "7c98b8459501cc2424c1556d8fe76486c31c3c9f286a30fd7c1c248fb50acfea",
+                                                                                        "row_number":  1164
+                                                                                    },
+                                                               "selection_basis":  "documented_equivalence"
+                                                           },
+                             "10.3866/pku.whxb202009101":  {
+                                                               "source_rows":  [
+                                                                                   1201,
+                                                                                   1478
+                                                                               ],
+                                                               "document_types":  [
+                                                                                      "Article"
+                                                                                  ],
+                                                               "status":  "registered",
+                                                               "reasons":  [
+
+                                                                           ],
+                                                               "preferred_source":  {
+                                                                                        "batch_sha256":  "7c98b8459501cc2424c1556d8fe76486c31c3c9f286a30fd7c1c248fb50acfea",
+                                                                                        "row_number":  1201
+                                                                                    },
+                                                               "selection_basis":  "documented_equivalence"
+                                                           }
+                         },
+    "pending_confirmation":  {
+                                 "10.1039/b105235g":  [
+                                                          "METADATA_CONFLICT"
+                                                      ]
+                             },
+    "k1_doi_matches":  [
+                           {
+                               "batch_sha256":  "7c98b8459501cc2424c1556d8fe76486c31c3c9f286a30fd7c1c248fb50acfea",
+                               "doi":  "10.1016/j.apcatb.2026.126614",
+                               "source_version_id":  "ed1ad0f4-8824-5998-8e58-18894d3629ca",
+                               "revision_id":  "2b11fa18-75af-540a-9920-abf6f89763c0",
+                               "basis":  "same_normalized_doi"
+                           },
+                           {
+                               "batch_sha256":  "7c98b8459501cc2424c1556d8fe76486c31c3c9f286a30fd7c1c248fb50acfea",
+                               "doi":  "10.1021/jacs.4c01077",
+                               "source_version_id":  "0d44fe33-c43e-5887-9540-0d23a7328b8d",
+                               "revision_id":  "cc20e56d-2a80-5e1b-8762-953d89c972e5",
+                               "basis":  "same_normalized_doi"
+                           },
+                           {
+                               "batch_sha256":  "7c98b8459501cc2424c1556d8fe76486c31c3c9f286a30fd7c1c248fb50acfea",
+                               "doi":  "10.1098/rsos.221213",
+                               "source_version_id":  "95a63865-c82a-5945-8065-0bcf5a96f123",
+                               "revision_id":  "11daf541-e70c-5e71-912d-650c6472e96c",
+                               "basis":  "same_normalized_doi"
+                           }
+                       ],
+    "preview":  false,
+    "inserted":  true,
+    "k1_snapshot":  {
+                        "sha256":  "5fee54f41535bd023bb792e3170da1e5e9079566c994d7a8cc3b7964f3b834c6",
+                        "counts":  {
+                                       "revisions":  9,
+                                       "observations":  9,
+                                       "latest":  9,
+                                       "scope_versions":  1
+                                   }
+                    }
+}

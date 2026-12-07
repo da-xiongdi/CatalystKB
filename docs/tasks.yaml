@@ -41,20 +41,62 @@ gates:
     title: "正式发布、Cat_AI 联合读取和重放"
     task_dependencies: ["K5-01","K5-02","K5-03"]
     required_evidence: "Cat_AI 实际读取获准版本包的双方联调记录，包括 release_id、消费结果与来源隔离核对"
-    status: pending
-    approval_evidence: null
+    status: done
+    approval_evidence: docs/decision_log.md#m4-本机只读查询限定验收
+    acceptance_scope: "现有获准 Windows 账号下，Cat_AI 仅对 0.4-m4-query 固定的 A01/A03 51 条记录进行本机只读查询。"
     local_review_authorization_evidence: docs/decision_log.md#k5-03-验收与-m4-本地准入评审授权
     local_review_status: in_review
-    candidate_validation_status: in_review
+    candidate_validation_status: done
+    candidate_validation_approval_evidence: docs/decision_log.md#m4-首候选本地验收
+    formal_supplement_authorization: approved_local_only
+    formal_supplement_authorization_evidence: docs/decision_log.md#m4-正式准入补证授权
+    formal_local_query_authorization: approved
+    formal_local_query_authorization_evidence: docs/decision_log.md#m4-同账号正式只读查询授权
+    formal_local_query_status: done
+    formal_local_query_approval_evidence: docs/decision_log.md#m4-本机只读查询限定验收
+    formal_local_query_submission: artifacts/K5/M4/local_admission_review.md#m4-同账号正式查询实测送验
+    formal_local_query_evidence: artifacts/K5/M4/formal_query_verification_20261204.json
+    formal_local_query_independent_review: artifacts/K5/M4/production_admission_independent_review.md#同账号正式查询审核
+    formal_local_query_release_id: "a2155d97-0774-53c7-89f5-6d5c4f12d011"
+    formal_local_query_manifest_sha256: "be4483a3c4f3c7cab1aba685db9d1a8ef65881f6e2c960857ebada39e612f2ad"
+    formal_local_query_result: "2026-12-04 用户验收 51 条记录的本机只读查询。Cat_AI 独立目录实导 546 个成员，K2 32 条和 K3 19 条逐条查回，同版复用及检查点恢复通过。10 项边界与损坏拒绝通过，项目 API 调用 0。"
+    same_account_probe_authorization_evidence: docs/decision_log.md#m4-同账号原件回查授权
+    same_account_probe_status: in_review
+    same_account_probe_evidence: artifacts/K5/M4/same_account_access_20261204.json
+    same_account_probe_submission: artifacts/K5/M4/local_admission_review.md#m4-同账号原件回查结果
+    same_account_probe_independent_review: artifacts/K5/M4/production_admission_independent_review.md#同账号原件回查复审
+    formal_supplement_status: in_review
+    formal_supplement_submission: artifacts/K5/M4/local_admission_review.md#m4-正式准入补证送审
+    formal_supplement_policy: artifacts/K5/M4/production_admission_policy.md
+    formal_supplement_evidence: artifacts/K5/M4/production_admission_trials.json
+    formal_supplement_independent_review: artifacts/K5/M4/production_admission_independent_review.md
+    formal_supplement_result: "2026-12-04 同账号只读回查覆盖 2 份原件、87 条证据及 51 条记录。51 条自动放行并按新哈希经 Cat_AI 实导和实际查询。用户按 51 条本机只读查询范围验收 M4，项目 API 调用 0。"
     candidate_validation_authorization_evidence: docs/decision_log.md#2026-12-04-k5-02-复验验收与-m4-首候选本地验证授权
     candidate_validation_submission: artifacts/K5/M4/local_admission_review.md#2026-12-04-首候选本地准入送验
     candidate_validation_evidence: artifacts/K5/M4/candidate-20261204-final/candidate_verification.json
     candidate_release_id: "06700027-ddfc-5ada-918f-2c30cfe44e51"
     candidate_manifest_sha256: "02db1b2aac8bc22e019aceb28e5e7e41f976e906b026d89430ecf61bb9eca2be"
-    candidate_validation_result: "2026-12-04 已提交首候选本地准入验收。Cat_AI 回读 546 个成员，接收 K2 32、K3 19，全部限本地探索。87 条证据修订由 CatalystKB 本机回查并经消费端逐项绑定。21 项拒收、回滚及合成反例通过，重复导入、合成更正、撤回、历史重放、检查点恢复和反馈回执通过。88/294 项回归通过，项目 API 调用 0。正式门禁仍待生产策略、权限及发布授权评审。"
+    candidate_validation_result: "2026-12-04 用户验收首候选本地准入。Cat_AI 回读 546 个成员，接收 K2 32、K3 19，全部限本地探索。原终验的 87 条证据绑定、21 项拒收及回滚、合成生命周期和 88/294 项回归通过。正式门禁按独立补证与批准记录审议。"
     submission_evidence: artifacts/K5/M4/local_admission_review.md
     local_review_verification_evidence: artifacts/K5/M4/local_review_verification.json
     local_review_result: "2026-12-03 已提交用户审阅。K5-01 至 K5-03 本地交付均已验收。固定 0.2-local 包实导、来源与用途隔离、拒收及回滚通过，合成更正、撤回、恢复与历史重放通过。本轮复跑和原始/复跑库只读对照一致，项目 API 调用 0。M4 待正式候选包及双方契约、质量策略与受众许可冻结、同版实导和生产适用的生命周期证据，保持 pending。K6-01 按独立授权执行。"
+  - id: LP01_APPROVAL
+    title: "LP-01 本地协议与核查执行授权"
+    task_dependencies: []
+    status: done
+    approval_evidence: docs/decision_log.md#lp-01-执行授权
+  - id: LP_PROTOCOL
+    title: "文献池处理协议验收"
+    task_dependencies: ["LP-01"]
+    status: done
+    approval_evidence: docs/decision_log.md#lp-01-用户验收与-scopus-检索式补登
+    submission_evidence: artifacts/LP/LP-01/review_submission.md
+  - id: LP_SCREENING_QUALITY
+    title: "文献池全量筛选质量门禁"
+    task_dependencies: ["LP-04"]
+    required_evidence: "获准的冻结协议、独立评价、边界覆盖及质量指标通过。正式执行许可单列。"
+    status: pending
+    approval_evidence: null
 tasks:
   - id: K0-01
     stage: K0
@@ -385,4 +427,147 @@ tasks:
     planned_evidence: artifacts/K6/K6-01/expansion_case.md
     observed_evidence: []
     acceptance_criteria: "问题、质量、成本和权限可行性与批准范围"
+    acceptance_result: null
+  - id: LP-01
+    stage: LP
+    title: "文献池处理协议冻结与项目任务登记"
+    role: "主 Agent 集成、工程核查与独立审核"
+    depends_on: []
+    required_gate: LP01_APPROVAL
+    authorization: approved_local_only
+    authorization_evidence: docs/decision_log.md#lp-01-执行授权
+    status: done
+    approval_evidence: docs/decision_log.md#lp-01-用户验收与-scopus-检索式补登
+    planned_evidence: artifacts/LP/LP-01/review_submission.md
+    observed_evidence:
+      - docs/literature_pool_protocol.md
+      - docs/plans/LP_implementation_plan.md
+      - artifacts/LP/LP-01/adaptation_report.md
+      - artifacts/LP/LP-01/scopus_baseline.json
+      - artifacts/LP/LP-01/verify_scopus.py
+      - artifacts/LP/LP-01/independent_review.md
+      - artifacts/LP/LP-01/review_submission.md
+    acceptance_criteria: "只读核查 K1–K6 和 Scopus 指纹、确定性分母及重复组；冻结候选处理协议、验证口径、未决事项及 LP-01～LP-07 计划；独立审核并提交用户验收。"
+    acceptance_result: "2026-12-04 用户验收 lp-intake-1.0 及 LP-01 本地交付，并提供 Scopus 原始检索式。LP-02 启动授权待定。"
+    submission_result: "2026-12-04 本地送审。2,411 行、2,175 个候选 DOI 和三个重复组通过双实现复算。工作台任务视图与本台账对齐，外部同步无回执。"
+  - id: LP-02
+    stage: LP
+    title: "Scopus 导入与确定性文献治理"
+    role: "登记工程与独立审核"
+    depends_on: ["LP-01"]
+    required_gate: LP_PROTOCOL
+    authorization: approved_local_only
+    authorization_evidence: docs/decision_log.md#lp-02-执行授权
+    status: done
+    approval_evidence: docs/decision_log.md#lp-02-用户验收
+    planned_evidence: artifacts/LP/LP-02/intake_verification.md
+    observed_evidence:
+      - artifacts/LP/LP-02/intake_verification.md
+      - artifacts/LP/LP-02/preflight_baseline.json
+      - artifacts/LP/LP-02/isolated_verification.json
+      - artifacts/LP/LP-02/import_receipt.json
+      - artifacts/LP/LP-02/applied_verification.json
+      - artifacts/LP/LP-02/independent_review.md
+    acceptance_criteria: "2,411 行逐行映射，2,175 个唯一 DOI、2,075 Article、100 Review，三组重复和确定性排除可回查。迁移兼容、幂等、回滚和历史重放通过。"
+    acceptance_result: "2026-12-04 用户验收。正式库只读复验与送验快照、导入回执一致。冲突 DOI 保持待确认。"
+  - id: LP-03
+    stage: LP
+    title: "AI 文献相关性筛选能力"
+    role: "工程执行、提示词设计与独立测试"
+    depends_on: ["LP-02"]
+    required_gate: LP_PROTOCOL
+    authorization: approved_local_only
+    authorization_evidence: docs/decision_log.md#lp-03-离线执行授权
+    status: done
+    approval_evidence: docs/decision_log.md#lp-03-用户验收
+    planned_evidence: artifacts/LP/LP-03/screening_validation.md
+    observed_evidence:
+      - artifacts/LP/LP-03/screening_validation.md
+      - artifacts/LP/LP-03/screening_input.schema.json
+      - artifacts/LP/LP-03/screening_response.schema.json
+      - artifacts/LP/LP-03/screening_prompt.txt
+      - artifacts/LP/LP-03/independent_review.md
+      - tests/LP/test_screening.py
+    acceptance_criteria: "冻结 schema、提示词、判定与运行键。通过四维同范围、结构和证据、Review 禁入 K2、模拟重试隔离、断点续跑和旧结果保留验证。"
+    submission_result: "2026-12-04 本地离线送验。lp-screening-1.0 与运行库格式 1 已冻结。项目 uv 环境定向 22 项、全量 112 项通过。Terra High 独立审核及整改复验通过。"
+    acceptance_result: "2026-12-07 用户验收。最终版契约、实现、合成测试、锁和登记库指纹吻合，定向 22 项、全量 112 项离线复验通过。"
+  - id: LP-04
+    stage: LP
+    title: "开发验证及独立筛选评价"
+    role: "研究质量、盲参考托管与独立审核"
+    depends_on: ["LP-03"]
+    required_gate: LP_PROTOCOL
+    authorization: approved_local_human_blind_review
+    authorization_evidence: docs/decision_log.md#lp-04-本地人工盲评授权
+    status: doing
+    local_preparation_status: done
+    local_preparation_submission: docs/decision_log.md#lp-04-本地准备送审
+    local_preparation_acceptance: docs/decision_log.md#lp-04-本地准备验收
+    quality_policy: docs/decision_log.md#lp-04-质量判法批准
+    human_reference_status: agreement_sealed
+    model_adjudication_authorization_evidence: docs/decision_log.md#lp-04-模型盲裁限定授权
+    model_boundary_review_authorization_evidence: docs/decision_log.md#lp-04-边界证据复核与模型来源封存授权
+    model_adjudication_status: sealed_pending_evaluation_use
+    terra_adjudication_authorization_evidence: docs/decision_log.md#lp-04-terra-high-盲裁复跑授权
+    terra_adjudication_status: validated_pending_evaluation_use
+    terra_adjudication_result: "2026-12-07 以 Codex gpt-6.1-terra / high 独立盲裁 251 条，相关 148、不相关 35、证据不可判 68。17 个批次通过，离线重放一致。本地回件 SHA-256 1da44f8d173b978aaab442dafd435b09bda4b7fa7d2a52dfd02a1a4da3b4e611。评价用途待确认。"
+    reference_evaluation_use: pending_user_confirmation
+    model_boundary_review_result: "2026-12-07 复核 42 条、87 个边界，保留 70 个、移除 17 个，另登记 6 条相关性疑点。251 条原标签和绑定保留。本地封存 182 条人工一致和 251 条模型裁定。定向 19 项、全量离线 131 项及合成独立审核复验通过。指纹和执行证据见质量报告。"
+    planned_evidence: artifacts/LP/LP-04/quality_evaluation.md
+    observed_evidence:
+      - artifacts/LP/LP-04/sampling_preregistration.md
+      - artifacts/LP/LP-04/blind_evaluation_protocol.md
+      - artifacts/LP/LP-04/quality_evaluation.md
+      - artifacts/LP/LP-04/independent_review.md
+      - artifacts/LP/LP-04/blind_custody_independent_review.md
+      - artifacts/LP/LP-04/model_custody_independent_review.md
+      - artifacts/LP/LP-04/blind_return_instructions.md
+      - artifacts/LP/LP-04/reviewer_instructions.md
+      - src/catalystkb/lp04_sampling.py
+      - src/catalystkb/lp04_evaluation.py
+      - src/catalystkb/lp04_blind.py
+      - src/catalystkb/lp04_model_custody.py
+      - tests/LP/test_lp04_sampling.py
+      - tests/LP/test_lp04_evaluation.py
+      - tests/LP/test_lp04_blind.py
+    acceptance_criteria: "约 50 个 DOI 的开发组与独立组分离；冻结配置和评价设计；按获准分母、边界、置信区间和阈值复验。"
+    acceptance_result: null
+  - id: LP-05
+    stage: LP
+    title: "获准范围的全量 AI 筛选"
+    role: "筛选运行与对账审核"
+    depends_on: ["LP-04"]
+    required_gate: LP_SCREENING_QUALITY
+    authorization: pending
+    authorization_evidence: null
+    status: planned
+    planned_evidence: artifacts/LP/LP-05/screening_run.md
+    observed_evidence: []
+    acceptance_criteria: "2,175 个 DOI 全部有处置状态；有效结果结构、证据及原因完整，待确认和失败单列，回执带运行、版本及对账证据。"
+    acceptance_result: null
+  - id: LP-06
+    stage: LP
+    title: "独立复核与文献池快照冻结"
+    role: "独立复核、版本集成与用户验收"
+    depends_on: ["LP-05"]
+    required_gate: LP_SCREENING_QUALITY
+    authorization: pending
+    authorization_evidence: null
+    status: planned
+    planned_evidence: artifacts/LP/LP-06/snapshot_acceptance.md
+    observed_evidence: []
+    acceptance_criteria: "完成独立复核及修订留痕；获准相关池、K2/K3 视图和未决隔离清单可按指纹重放，综述不得进入 K2。"
+    acceptance_result: null
+  - id: LP-07
+    stage: LP
+    title: "文献池工作台集成"
+    role: "工作台集成与用户验收"
+    depends_on: ["LP-02", "LP-06"]
+    required_gate: LP_PROTOCOL
+    authorization: pending
+    authorization_evidence: null
+    status: planned
+    planned_evidence: artifacts/LP/LP-07/workbench_acceptance.md
+    observed_evidence: []
+    acceptance_criteria: "获准工作台上通过同版统计对账、DOI/标题查询、状态与资格筛选、复核入口、权限及快照版本切换。LP-02 后另获授权可先做基础展示，最终验收需 LP-06 快照。"
     acceptance_result: null

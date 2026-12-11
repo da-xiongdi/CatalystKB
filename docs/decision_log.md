@@ -262,7 +262,7 @@ K1-02 独立工程审核发现旧私有批准 JSON 与输入导出中部分中�
 
 ### LP-01 执行授权
 
-2026-12-04 · 用户授权 LP-01，限现状核查、Scopus 原始 CSV 本地复算、协议冻结送审、计划和工作台任务登记及 LP-01 验证。批准原则包括 DOI 唯一去重且冲突保留、Article/Review 类型约束、K2 只允许研究论文、K3 可用两种类型、铜基直接热催化与证据不足待确认，以及分开治理文献准入与科研记录资格。正式导入、全量 AI 筛选、新增付费 API、批量全文、已有科学数据及资格修改均在本轮执行范围之外。 [专项初始方案](CatalystKB_文献池处理实施方案_V1.0.md) · [任务台账](tasks.yaml)
+2026-12-04 · 用户授权 LP-01，限现状核查、Scopus 原始 CSV 本地复算、协议冻结送审、计划和工作台任务登记及 LP-01 验证。批准原则包括 DOI 唯一去重且冲突保留、Article/Review 类型约束、K2 只允许研究论文、K3 可用两种类型、铜基直接热催化与证据不足待确认，以及分开治理文献准入与科研记录资格。正式导入、全量 AI 筛选、新增付费 API、批量全文、已有科学数据及资格修改均在本轮执行范围之外。 [专项初始方案](references/CatalystKB_文献池处理实施方案_V1.0.md) · [任务台账](tasks.yaml)
 
 ### LP-01 协议冻结候选送审
 
@@ -312,39 +312,103 @@ TITLE-ABS-KEY ( ( "CO2" OR "carbon dioxide" ) AND methanol AND ( Cu OR copper ) 
 
 ### LP-04 本地准备送审
 
-2026-12-07 · 本地准备子范围送审。从 LP-02 冻结批次的 2,175 个 DOI 中按预登记产生 50 个开发 DOI、400 个概率评价 DOI、33 个定向挑战候选，三个集合交集均为 0。版本与归属已只读重放。盲评方案、评分分母与失败处置已用合成夹具复验，并单独归档独立审核。LP-04 仍为 `doing`，质量门禁为 `pending`。人工参考采集、质量策略批准及真实筛选待授权。 [本地送审](../artifacts/LP/LP-04/quality_evaluation.md) · [任务台账](tasks.yaml)
+2026-12-07 · 本地准备子范围送审。从 LP-02 冻结批次的 2,175 个 DOI 中按预登记产生 50 个开发 DOI、400 个概率评价 DOI、33 个定向挑战候选，三个集合交集均为 0。版本与归属已只读重放。盲评方案、评分分母与失败处置已用合成夹具复验，并单独归档独立审核。LP-04 仍为 `doing`，质量门禁为 `pending`。人工参考采集、质量策略批准及真实筛选待授权。 [本地送审](../artifacts/LP/LP-04/archive/four_dimension/quality_evaluation.md) · [任务台账](tasks.yaml)
 
 ### LP-04 本地准备验收
 
-2026-12-07 · 用户验收本地抽样与评价准备子范围。只读重放的冻结清单、三组成员与顺序、逐 DOI 来源版本、组间交集和挑战配额缺口均与送审证据一致。LP-04 整体为 `doing`。 [复验和交付记录](../artifacts/LP/LP-04/quality_evaluation.md)
+2026-12-07 · 用户验收本地抽样与评价准备子范围。只读重放的冻结清单、三组成员与顺序、逐 DOI 来源版本、组间交集和挑战配额缺口均与送审证据一致。LP-04 整体为 `doing`。 [复验和交付记录](../artifacts/LP/LP-04/archive/four_dimension/quality_evaluation.md)
 
 ### LP-04 本地人工盲评授权
 
-2026-12-07 · 用户批准按送审方案生成本地两名独立参考员的盲评材料，验证回收、盲裁与封存，导入用户提供的参考标签。真实题录限本地保存及获准人工评阅。真实题录发送给模型、API、实际 AI 筛选、外部 DOI 核验、LP-05 全量筛选和远程推送分别待授权。真实筛选获准后 Codex 席位显式请求 `gpt-6-luna` / `high`。 [盲评协议](../artifacts/LP/LP-04/blind_evaluation_protocol.md)
+2026-12-07 · 用户批准按送审方案生成本地两名独立参考员的盲评材料，验证回收、盲裁与封存，导入用户提供的参考标签。真实题录限本地保存及获准人工评阅。真实题录发送给模型、API、实际 AI 筛选、外部 DOI 核验、LP-05 全量筛选和远程推送分别待授权。真实筛选获准后 Codex 席位显式请求 `gpt-6-luna` / `high`。 [盲评协议](../artifacts/LP/LP-04/protocol/blind_evaluation_protocol.md)
 
 ### LP-04 质量判法批准
 
-2026-12-07 · 用户批准概率样本的相关召回率 ≥95%、可判精确率 ≥90%。各主指标的最低分母为 100，以双侧 95% Wilson 置信区间下限分别判定，两项均须满足。定向挑战集沿送审草案单列描述，边界矩阵以该边界覆盖数为分母，边界误排率和误纳率分别以该边界参考相关和参考不相关数为分母，最低分母均为 10，低于标注证据不足。挑战集无推断区间及通过阈值。质量门禁为 `pending`。 [完整指标口径](../artifacts/LP/LP-04/blind_evaluation_protocol.md)
+2026-12-07 · 用户批准概率样本的相关召回率 ≥95%、可判精确率 ≥90%。各主指标的最低分母为 100，以双侧 95% Wilson 置信区间下限分别判定，两项均须满足。定向挑战集沿送审草案单列描述，边界矩阵以该边界覆盖数为分母，边界误排率和误纳率分别以该边界参考相关和参考不相关数为分母，最低分母均为 10，低于标注证据不足。挑战集无推断区间及通过阈值。质量门禁为 `pending`。 [完整指标口径](../artifacts/LP/LP-04/protocol/blind_evaluation_protocol.md)
 
 ### LP-04 模型盲裁限定授权
 
 2026-12-07 · 用户授权由 AI 担任独立盲裁员，范围限 A、B 封存回件产生的 251 条争议。逐条裁定仅依据盲裁包的三份材料。模型回件保存到私有目录 `.catalystkb/lp04/inbox/C-ai.csv`，记录实际模型、推理档位、材料及回件指纹，保留 A、B 人工原件。若当前封存流程仅支持人工 C，模型回件待具备来源标识的流程。实际 AI 筛选、项目运行端 API、外部 DOI 核验、LP-05 和远程推送仍待授权。
 
-同轮指定 `gpt-6-terra` / `high`，并限定真实题录仅供获准的 Luna 席位读取。当前 Codex 可用的 Terra 标识为 `gpt-6.1-terra`。逐条裁定等待用户确认执行席位。LP-04 为 `doing`，质量门禁为 `pending`。 [材料复验与执行记录](../artifacts/LP/LP-04/quality_evaluation.md#2026-12-07-模型盲裁材料复验)
+同轮指定 `gpt-6-terra` / `high`，并限定真实题录仅供获准的 Luna 席位读取。当前 Codex 可用的 Terra 标识为 `gpt-6.1-terra`。逐条裁定等待用户确认执行席位。LP-04 为 `doing`，质量门禁为 `pending`。 [材料复验与执行记录](../artifacts/LP/LP-04/archive/four_dimension/quality_evaluation.md#2026-12-07-模型盲裁材料复验)
 
-2026-12-07 · 用户将本轮逐条盲裁席位确认为 `gpt-6-luna` / `high`。输入范围仍为盲裁包内 251 条争议，聊天、工具日志和交付摘要公开字段限计数、指纹和必要诊断。 [材料复验与执行记录](../artifacts/LP/LP-04/quality_evaluation.md#2026-12-07-模型盲裁材料复验)
+2026-12-07 · 用户将本轮逐条盲裁席位确认为 `gpt-6-luna` / `high`。输入范围仍为盲裁包内 251 条争议，聊天、工具日志和交付摘要公开字段限计数、指纹和必要诊断。 [材料复验与执行记录](../artifacts/LP/LP-04/archive/four_dimension/quality_evaluation.md#2026-12-07-模型盲裁材料复验)
 
 ### LP-04 边界证据复核与模型来源封存授权
 
-2026-12-07 · 用户授权在本地复核 42 条模型回件的边界定位缺口，真实输入限盲裁包对应条目的题录及 A/B 判断，内容复核席为 Codex `gpt-6-luna` / `high`。保留原始回件、回执、批次和 A/B 原件，以 `C-ai-v2.csv` 另存修订，相关性疑点单独登记以供后续复裁。批准使用记录逐行来源的本地封存入口，独立工程审核仅用合成数据。封存参考供主评还是敏感性分析待用户确认。LP-04 保持 `doing`，质量门禁保持 `pending`。实际 AI 筛选、运行端 API、外部 DOI 核验、LP-05 和远程推送待另行授权。 [复核与封存记录](../artifacts/LP/LP-04/quality_evaluation.md)
+2026-12-07 · 用户授权在本地复核 42 条模型回件的边界定位缺口，真实输入限盲裁包对应条目的题录及 A/B 判断，内容复核席为 Codex `gpt-6-luna` / `high`。保留原始回件、回执、批次和 A/B 原件，以 `C-ai-v2.csv` 另存修订，相关性疑点单独登记以供后续复裁。批准使用记录逐行来源的本地封存入口，独立工程审核仅用合成数据。封存参考供主评还是敏感性分析待用户确认。LP-04 保持 `doing`，质量门禁保持 `pending`。实际 AI 筛选、运行端 API、外部 DOI 核验、LP-05 和远程推送待另行授权。 [复核与封存记录](../artifacts/LP/LP-04/archive/four_dimension/quality_evaluation.md)
 
 ### LP-04 Terra High 盲裁复跑授权
 
-2026-12-07 · 用户指定 Terra High 重新执行一次盲裁。按既有 251 条争议盲裁包同范围复跑，Codex 席位配置为 `gpt-6.1-terra` / `high`，题录仅交该席位。以同一份包内题录、A/B 判断和填写说明独立裁定，保存新回件并记录执行来源。LP-04 参考的评价用途与实际筛选的执行授权继续按台账管理。 [任务台账](tasks.yaml) · [质量报告](../artifacts/LP/LP-04/quality_evaluation.md)
+2026-12-07 · 用户指定 Terra High 重新执行一次盲裁。按既有 251 条争议盲裁包同范围复跑，Codex 席位配置为 `gpt-6.1-terra` / `high`，题录仅交该席位。以同一份包内题录、A/B 判断和填写说明独立裁定，保存新回件并记录执行来源。LP-04 参考的评价用途与实际筛选的执行授权继续按台账管理。 [任务台账](tasks.yaml) · [质量报告](../artifacts/LP/LP-04/archive/four_dimension/quality_evaluation.md)
 
 ### LP-04 A/B 最终判断复核
 
-2026-12-07 · 用户要求基于摘要人工回查提炼的通用判据，先复核 A/B 最终相关性结论不同的条目。范围为已封存盲裁包中对应的 74 条，Codex `gpt-6-luna` / `high` 按题录和 A/B 意见逐条核查四项证据，标识可判候选和仍需补证的条目。已有人工判断单独保留，候选用于参考复核。 [质量报告](../artifacts/LP/LP-04/quality_evaluation.md)
+2026-12-07 · 用户要求基于摘要人工回查提炼的通用判据，先复核 A/B 最终相关性结论不同的条目。范围为已封存盲裁包中对应的 74 条，Codex `gpt-6-luna` / `high` 按题录和 A/B 意见逐条核查四项证据，标识可判候选和仍需补证的条目。已有人工判断单独保留，候选用于参考复核。 [质量报告](../artifacts/LP/LP-04/archive/four_dimension/quality_evaluation.md)
+
+### LP 三维科研筛选决策
+
+2026-12-07 · 用户确认将 LP 文献相关性的四项硬性维度调整为 D1 CO₂ 加氢制甲醇催化剂及与目标反应明确相关的催化科学问题、D2 热催化、D3 Cu 为主要或共同主要活性组分。证据须属于同一研究部分。宏观路线的必要边界纳入 D1。CO 生成、微观 CO 中间体、与甲醇合成明确相关的 RWGS 及竞争行为、低或零甲醇选择性均可以具有科研价值。单独路线不明不触发待确认。仅研究间接法工艺、纯工艺模拟或无目标关联的反应部分仍在排除范围。宏观路线与微观路径可在后续按证据分别登记。文献及研究部分纳入、K2/K3 潜在价值、科研数据治理、发布和 Cat_AI 训练准入各按自身条件判断。 [三维协议草案](literature_screening_protocol_v2.md)
+
+四维 `lp-screening-1.0` 已验收为历史基线，其协议、代码、冻结件、样本及各来源参考均保留。已曝光样本用于开发、归因和回归，三维正式评价须基于新轮次的未曝光样本和独立人工参考，沿用已批准的质量判法。模型盲裁保留模型来源，先前的评价用途仍待确认。当时提议 LP-03-R1 为技术适配任务，后续批准另见授权记录。LP-04 继续 `doing`，三维重新评价的技术冻结、样本和参考安排、真实模型执行及质量验收分别记录批准。`LP_SCREENING_QUALITY` 为 `pending`。LP-05 仍为 `planned`、授权 `pending`，三维质量验收和全量执行分别审批。 [影响分析与重新评价计划](plans/LP_screening_v2_change_plan.md) · [质量判法](#lp-04-质量判法批准) · [后续适配授权](#lp-03-r1-多-agent-离线执行授权) · [台账](tasks.yaml)
+
+### LP-04 三维正式评价批准
+
+2026-12-07 · 用户批准 LP-04 三维正式评价，沿用先前批准的质量判法。LP-04 启动本地准备，按规范化 DOI 建立新一轮曝光排除账，准备独立人工参考、抽样与评分安排。正式批次依赖 LP-03-R1 离线适配验收和三维运行配置冻结。LP-03-R1 的实施授权继续按独立任务记录。实际模型运行前需落实真实题录处理许可、执行席位和额度。质量验收待实际评价后提交，LP-05 全量执行另行授权。 [任务台账](tasks.yaml) · [本地准备记录](../artifacts/LP/LP-04/evaluation/three_dimension_quality_evaluation.md)
+
+2026-12-07 · 用户批准新一轮准备 400 个概率样本及约 40–60 个挑战样本，并使用 Codex `gpt-6-luna` / `high` 进行真实题录筛选。遵循三维契约和既有独立人工参考及质量判法。执行过程记录实际运行席位、输入范围、尝试和额度，模型输出按模型来源封存。 [三维评价记录](../artifacts/LP/LP-04/evaluation/three_dimension_quality_evaluation.md)
+
+2026-12-08 · 真实题录预测保持暂停。本轮执行授权覆盖本地只读排查、合成整改、独立审核和送验。原运行按指纹与已有尝试保留。整改配置先本地冻结，正式复验拟将已冻结的本轮 450 个 DOI 按全部版本列入下一轮曝光排除账，重新预登记未曝光样本、参考和运行额度。原批次恢复与整改配置正式复验均待用户决定。LP-04 为 `doing`，`LP_SCREENING_QUALITY` 为 `pending`。 [失败对账](../artifacts/LP/LP-04/archive/three_dimension/three_dimension_prediction_failure_audit.md) · [三维评价记录](../artifacts/LP/LP-04/evaluation/three_dimension_quality_evaluation.md)
+
+#### LP-04 证据位置作为复核提示
+
+2026-12-08 · 用户确认题录证据可定位到一行、一句或相邻两句。模型根据上下文判断引文的研究部分归属和支持关系。位置只辅助复核，位置不一致或缺失时保留预测。新版 LP-04 响应携带原文引文与可空的行句提示。可识别的行句错位、来源字段对不上、重复匹配或引文超出模型范围提示时登记复核标记。程序仍区分找不到的引文和缺少引文的明确判断。旧配置及其重放契约按原版本保留。真实题录预测继续暂停。 [三维评价记录](../artifacts/LP/LP-04/evaluation/three_dimension_quality_evaluation.md)
+
+#### LP-04 沿用原冻结样本池
+
+2026-12-08 · 用户选择沿用原冻结样本池，保留原概率组 400、挑战组 50 及逐 DOI 题录版本绑定。撤回整批排除 450 个 DOI 的提议。只读复核显示，历史预测启动涉及概率组的 11 个题录版本，概率组其余 389 个和全部 50 个挑战版本无历史启动事件。空白评阅包的生成事实与实际评阅曝光分开登记。原池保留全部 450 条，正式未曝光评价的纳入资格按独立性、实际曝光与已批准口径另行核对。真实题录预测继续暂停。 [三维评价记录](../artifacts/LP/LP-04/evaluation/three_dimension_quality_evaluation.md#沿用原冻结样本池)
+
+同日 · 用户确认 11 条有历史预测尝试的概率样本直接参与新版评价。新版的样本范围按原清单整池 450 条确定。已启动的历史预测作为独立运行证据保留，人工参考按原 A/B/C 遮盲安排采集，评分使用新版预测。评价报告标明复用原池及历史尝试数量。真实题录预测仍处在暂停状态。 [盲评材料与回收状态](../artifacts/LP/LP-04/evaluation/three_dimension_quality_evaluation.md#全池盲评材料)
+
+#### LP-04 新版十篇独立预测授权
+
+2026-12-08 · 用户授权先对 10 篇真实题录执行新版独立预测，指定 Codex `gpt-6-luna` / `high`，要求记录执行消耗的 Token。主 Agent 按原概率组冻结顺序取前 10 篇，单独固化清单。沿用逐版本最多 2 次尝试，本批总上限 20 次启动。预测使用新版位置提示配置和原冻结题录，封存尝试及用量回执。十篇完成后的正式全池执行另行安排。 [三维评价记录](../artifacts/LP/LP-04/evaluation/three_dimension_quality_evaluation.md)
+
+#### LP-04 引文匹配作为证据复核提示
+
+2026-12-08 · 用户要求降低逐字符引文匹配对运行和复核精力的占用。LP-04 新预测允许简短原文或标明的转述。程序可忽略空白差异，定位同字段内有序的分段引文。转述、找不到对应原文或明确判断缺少依据时保留预测并按判断记录复核提示。模型继续负责判断原文是否支持同一研究部分的结论，独立人工参考用于评价。旧位置提示版真实十篇结果按原指纹保留。 [三维评价记录](../artifacts/LP/LP-04/evaluation/three_dimension_quality_evaluation.md#引文匹配整改)
+
+#### LP-04 新版五十篇独立预测授权
+
+2026-12-08 · 用户授权用新版配置跑 50 篇并提供实际 Prompt。沿用 Codex `gpt-6-luna` / `high` 与逐次 Token 记录。选取原冻结概率组顺序前 50 篇，分五个互斥组，每组 10 篇。每版本最多两次尝试，批次总上限 100 次启动。五组使用同一冻结 Prompt 与判定配置，登记原文、响应及用量于私有运行库。 [实际 Prompt](../artifacts/LP/LP-04/three_dimension_evidence_review_prompt.txt)
+
+#### LP-04 三维 A/B 回件参考用途批准
+
+2026-12-08 · 用户确认 `blind-3d-v2-4` 的 A、B 两份回件均具备参考价值，授权按与人工判读同等的参考用途纳入对照复核和辅助评价。授权绑定审查记录中的两份原 CSV 指纹。A 记为 AI 预填、未见独立人工确认，B 记为评阅来源未核实，保留逐条校验发现。388 条最终标签一致可作为一致候选，62 条分歧保留双方判断。正式质量门禁按原登记的独立人工参考及判法执行。 [回件审查与授权落地](../artifacts/LP/LP-04/evaluation/three_dimension_quality_evaluation.md#ab-参考用途批准)
+
+#### LP-04 三维第三方复核人工等效授权
+
+2026-12-08 · 用户授权将 `independent-review-37-v1` 批次回件按人工复核等效使用，范围为 A/B 最终相关性直接冲突的 37 条，绑定回件 SHA-256 `2507225a8cd6e04a5622a27c88536b52a0e5b7eed56eb9eeb281c392b28066e3`。登记来源为用户提交并授权使用的第三方复核，交付未附具名声明。采用通过校验的 7 条明确判定，保留 30 条不可判及逐条异常。其余 25 条 A/B 分歧仍留待复核，正式评分按原质量判法和托管口径执行。 [校验记录](../artifacts/LP/LP-04/evaluation/three_dimension_quality_evaluation.md#第三方复核回件校验)
+
+2026-12-09 · 用户对 `independent_review` 中的第三方修订材料授权人工等效使用。授权对应 CSV SHA-256 `480c735d1df989f08c95c8f4b2827c34d525c79148927d468a1f79b2dc03c130` 和声明 SHA-256 `b6647402f73903a1c83c002c5a0732d4a598bb947a80ee2f2513c45675e16f73`，声明署名 Codex（AI 评阅者）。37 条结构校验通过。按声明中的补充判据登记人工等效对照结果，相关 21、不相关 16。补充判据与冻结 `lp-screening-2.0` 存在 D1、D2、D3 口径差异，正式评分参考的归入仍须按冻结协议逐条核对受影响条目。上一版复核证据、实际来源及其授权留档。 [修订材料校验](../artifacts/LP/LP-04/evaluation/three_dimension_quality_evaluation.md#第三方复核修订材料)
+
+#### LP-04 原冻结全池独立预测授权
+
+2026-12-08 · 用户批准用 Codex `gpt-6-luna` / `high` 对原冻结 450 篇中尚无 `lp04-3d-offline-remediation-1.2` 有效结果的题录执行真实预测。沿用原分组、原版本和人工遮盲边界，11 篇有历史尝试的样本保留在全池。五份已完成的同版 50 篇结果经只读复核复用，另有 400 篇待实际执行。每个版本在本配置下最多启动两次，按原批次指纹及已占用次数恢复。服务明确报告额度限制时保存回执和断点，按可核实的条件恢复。正式质量评分待独立人工参考对照，质量门禁保持 `pending`。 [冻结配置](../artifacts/LP/LP-04/three_dimension_evidence_review_configuration.json) · [全池执行记录](../artifacts/LP/LP-04/evaluation/three_dimension_prediction_full_450.md)
+
+### LP-03-R1 多 Agent 离线执行授权
+
+2026-12-07 · 用户授权执行 LP-03-R1，要求提供执行 Prompt 并采用多 Agent 模式。批准范围为 CatalystKB 本地三维契约、提示词和判定、模拟运行与历史重放、合成测试、只读独立审核及送验。主 Agent 按任务台账单独登记实施与审核证据。LP-04 正式预测的题录处理条件、质量验收和 LP-05 全量执行各按已有决策记录。 [多 Agent 执行 Prompt](plans/LP_03_R1_execution_prompt.md) · [任务台账](tasks.yaml)
+
+### LP-03-R1 三维离线送验
+
+2026-12-07 · 三维 `lp-screening-2.0` 离线制品与模拟运行闭环冻结送验，任务记 `in_review`。主 Agent 完成定向 50 项、全量 159 项验证。完成库和中断库按四维旧 ID 只读回放，原冻结版本续跑保留旧处置与尝试记录。独立审核完成且复验了历史完成库。LP-04 正式批次待本任务用户验收及实际运行条件落实，质量门禁继续 `pending`。 [离线送验](../artifacts/LP/LP-03-R1/screening_validation.md) · [独立审核](../artifacts/LP/LP-03-R1/independent_review.md)
+
+2026-12-07 · 补充送验以更新后的 Prompt、实现及验证指纹为准。保持 `lp-screening-2.0` 契约名和运行库格式 1，离线增加 V2 结果身份复核、深层 JSON 技术失败隔离及历史 V1 自动重放；定向 64 项、全量 173 项通过。LP-03-R1 待用户验收，LP-04 正式批次依赖接口验收、运行配置冻结、独立人工参考安排与实际题录处理条件。真实题录模型和运行端 API 调用均为 0。 [补充送验](../artifacts/LP/LP-03-R1/screening_validation.md#2026-12-07-补充送验) · [独立审核](../artifacts/LP/LP-03-R1/independent_review.md)
+
+### LP-03-R1 用户条件验收与默认版本调整
+
+2026-12-07 · 用户条件验收 LP-03-R1 离线适配，要求后续三维 V2 为默认。默认入口切换及其影响核查作为验收条件，结果见验证记录。四维历史运行保留显式版本入口与原代码回放；历史 LP-04 抽样绑定 V1 题录指纹。LP-04 质量评价和真实运行条件仍按已有记录分别管理。 [默认版本验证](../artifacts/LP/LP-03-R1/screening_validation.md#三维默认入口条件验收复验)
 
 ### M4 同账号原件回查送审
 
@@ -361,3 +425,59 @@ TITLE-ABS-KEY ( ( "CO2" OR "carbon dioxide" ) AND methanol AND ( Cu OR copper ) 
 ### M4 本机只读查询限定验收
 
 2026-12-04 · 用户明确验收 M4，范围限现有获准 Windows 账号通过 Cat_AI 本机只读查询 `0.4-m4-query` 的 A01/A03 51 条记录。沿用上条已实测的发布 ID、manifest SHA-256 与逐条回执。M4 按限定范围记为 `done`。K6 执行及查询用途扩展按各自授权办理。 [任务台账](tasks.yaml) · [验收报告](../artifacts/K5/M4/local_admission_review.md#m4-本机只读查询验收)
+
+## 工作区文档整理
+
+2026-12-09 · 在 `01e888c` 的工作树上新增根目录文档入口，将五份历史设计与科研方案归入 `docs/references/` 并修复引用。四份方案经 SHA-256 核对与迁移前一致，文献池 V1.0 原方案仅调整导航目标。Scopus 原始 CSV、M3 工作簿与阶段运行制品沿用原路径。开发路线和 LP 计划按现有授权、验收与评价证据对账，LP-04 正式评分及验收待完成，LP-05 至 LP-07 待授权。 [文档入口](../README.md) · [任务台账](tasks.yaml) · [三维评价记录](../artifacts/LP/LP-04/evaluation/three_dimension_quality_evaluation.md)
+
+本地核查使用 `git status --short --branch`、`git diff --check` 和项目 Python 的 Markdown 相对路径、标题锚点与指纹检查。修复了 K4-03 四个代码行定位链接。本机 `uv run --offline --locked --no-sync python artifacts/LP/LP-01/verify_scopus.py` 复算得到 2,411 条及 2,175 个候选 DOI，原 CSV 指纹吻合。`uv run --offline --locked --no-sync pytest -q` 通过 212 项（42.71 秒）。解释器为 `D:\work\CatalystKB\.venv\Scripts\python.exe`，Python 3.12.13，`uv.lock` SHA-256 为 `8972dc11faab251e3f00c2db09f384df656c691c799de7922fca5fc68730a0d2`。 [原 CSV 基线](../artifacts/LP/LP-01/scopus_baseline.json)
+
+### LP-04 文档归档
+
+2026-12-09 · 按用户要求建立 LP-04 文档入口，将 12 份 Markdown 分至当前评价、评分协议、四维历史与三维整改试跑。删除已完成且无现行引用的 `docs/plans/LP_04_v2_offline_execution_prompt.md`，实际执行、失败、独立审核及后续授权随各证据保留。六份被执行器读取或用于重放的冻结材料沿用原路径及字节。450 条辅助基准只读重建通过，任务状态保持 `doing`，正式评分及验收待完成。 [LP-04 文档入口](../artifacts/LP/LP-04/README.md) · [任务台账](tasks.yaml)
+
+本轮用项目 Python 校验迁移涉及的 Markdown 相对链接、标题锚点、台账证据路径及六份冻结材料 SHA-256。`uv run --offline --locked --no-sync pytest -q tests/LP/test_lp04_sampling.py tests/LP/test_lp04_blind.py tests/LP/test_lp04_blind_v2.py` 通过 10 项（22.55 秒）。`uv run --offline --locked --no-sync python .catalystkb/lp04/build_auxiliary_reference_450.py --verify` 通过。使用同一项目解释器及依赖锁。
+
+### LP-04 补充判据版预测准备
+
+2026-12-09 · 用户要求按补充判据修订筛选协议并准备下一轮预测。建立显式选择的 `lp-screening-3.0`，按原 400 条概率样本和 50 条挑战样本准备一轮配对诊断，保留原版本题录及 V2 已封存证据。V3 的科学 Prompt、响应 Schema、计划与批清单独立绑定。实际题录预测、V3 正式参考及 LP-05 仍按各自范围登记。 [V3 筛选协议](literature_screening_protocol_v3.md) · [本地准备证据](../artifacts/LP/LP-04/evaluation/v3_prediction_preparation.md) · [任务台账](tasks.yaml)
+
+启动前用户进一步明确三项 V3 判据。D1 只需明确 CO₂ 是制甲醇反应原料，进料比例可缺省。D2 排除液相反应，包括固体催化剂在液相参与反应。D3 的综述条目可同时覆盖 Cu 基和其他催化剂，相关范围内覆盖 Cu 基催化剂即可支持 D3。原样本与修订配置重新绑定，先前准备记录留存。 [V3 判据](literature_screening_protocol_v3.md#按同一研究部分判断) · [修订执行计划](../artifacts/LP/LP-04/evaluation/v3_prediction_preparation.md#输入和配置)
+
+### LP-04 V3 首批真实预测授权
+
+2026-12-09 · 用户批准对 `probability-001` 的 10 条冻结题录执行 V3 遮盲预测，使用 Codex `gpt-6-luna` / `high`。模型输入限冻结题录和 V3 判读 Prompt，沿用冻结配置每条最多两次尝试。依次验证计划、运行首批和只读重放，复核原文、版本绑定、三项澄清边界及用量回执。遇到服务额度暂停时保留同批断点。授权覆盖首批开发复验。 [V3 准备记录](../artifacts/LP/LP-04/evaluation/v3_prediction_preparation.md)
+
+### LP-04 V3 首批三条处置确认
+
+2026-12-09 · 用户确认首批第 6 条排除、第 7 和 9 条纳入。D1 回查关注同一研究部分是否明确研究从 CO₂ 到甲醇的转化。明确针对该转化的机理和反应路径可提供 D1 证据。K2 依据原文是否有适用的原始实测数据独立判断。 [逐条确认](../artifacts/LP/LP-04/evaluation/v3_prediction_probability_001.md#第-679-条用户确认)
+
+### LP-04 V3 同池扩跑授权与暂停
+
+2026-12-09 · 用户条件授权在首批复验通过后，按 r2 冻结计划执行余下 44 批、440 个题录版本。预测使用 Codex `gpt-6-luna` / `high`，每版本最多两次尝试，新增启动最多 880 次。执行由两个互斥批组调度，预测席保持遮盲。服务额度暂停时停止投递新批，恢复时沿用原批次、配置及剩余次数。正式评分按原批准的独立参考要求另行处理。
+
+首批计划和重放通过。独立审核确认，冻结 Prompt 的甲醇生成要求可能排除已获用户确认可支持 D1 的机理及路径研究。按本轮暂停条件，余下批次新增启动 0。提交最小整改方案待审。任务 LP-04 保持 `doing`，质量门禁保持 `pending`。 [执行复验](../artifacts/LP/LP-04/evaluation/v3_same_pool_execution.md) · [独立审核](../artifacts/LP/LP-04/evaluation/v3_same_pool_independent_review.md)
+
+### LP-04 V3.1 D1 整改送审
+
+2026-12-09 · 落实首批科研确认，将 D1 协议和实际 Prompt 对齐。明确研究同一 CO₂ 到甲醇转化的机理或 DFT 路径可支持 D1，泛列候选产物、仅述用途、缺少甲醇目标关联的中间体按各自证据处理。实测结论及 K2 单独判断。V3.1 使用独立配置冻结原池全部 450 个题录版本，V3.0 r2 首批及回执可按原指纹重放。V3.1 真实预测尚待按新指纹授权。 [修订协议](literature_screening_protocol_v3_1.md) · [重新冻结证据](../artifacts/LP/LP-04/evaluation/v3_same_pool_execution.md#v31-d1-整改与重新冻结)
+
+### LP-04 V3.1 首批真实复跑授权
+
+2026-12-09 · 用户批准按已冻结的 V3.1 计划 `0d33b89c7b2764dbfece55b3bbc0fe4b6f011288ca94556f196e9e0b97d9a6c2` 真实复跑 `probability-001` 的原 10 条题录。Codex CLI 请求 `gpt-6-luna` / `high`，每条最多两次、本轮最多 20 次启动。依次校验、遮盲预测并封存、只读重放。额度暂停时保留原批次断点。封存后由 Terra High 独立只读复核第 6、7、9 条，并按实际回件与首批确认对照。授权范围为原首批 10 条，首批复跑、重放及独立复核完成后提交。 [V3.1 执行计划](../artifacts/LP/LP-04/evaluation/v3_same_pool_execution.md#v31-d1-整改与重新冻结)
+
+同日 · 原首批遮盲复跑及只读重放完成，纳入 5、排除 5，10 次启动均有回执。独立审核复核第 6、7、9 条的最终处置与历史用户确认一致，保留第 6 条新增 D1 排除理由和第 7 条热催化证据变化。第 9 条的计算证据及 K2 实测资格分别登记。LP-04 保持 `doing`，余下 44 批、440 条待 V3.1 执行授权，正式评分待参考封存。 [本轮执行与用量](../artifacts/LP/LP-04/evaluation/v3_1_prediction_probability_001.md) · [独立审核回件](../artifacts/LP/LP-04/evaluation/v3_1_probability_001_independent_review.md)
+
+### LP-04 V3.1 余下全池执行授权
+
+2026-12-10 · 用户批准按冻结计划 `0d33b89c7b2764dbfece55b3bbc0fe4b6f011288ca94556f196e9e0b97d9a6c2` 执行余下 44 批、440 个题录版本。预测使用 Codex CLI `gpt-6-luna` / `high`，输入限冻结题录和 V3.1 Prompt，每版本最多两次尝试，本轮最多新增 880 次启动。封存的 `probability-001` 直接进入全池汇总。Sol High 主席负责校验、集成及台账，两名 Terra High 调度席按互斥批次逐批运行。遇服务额度暂停时两席停止投递新批，原批回执与已计入的尝试次数保留，恢复条件核实后沿同一配置续跑。第三名 Terra High 席只读独立复算覆盖、绑定、处置、重试及 V2 配对转移，核查实际覆盖的三维边界。450 条可重放、全池统计独立复算为本轮完成条件。正式评分待独立参考封存后另行执行。
+
+同日 · 新增 44 批均已封存，原首批纳入全池只读重放。450 个版本均可重放，纳入 336、排除 110、待确认 3、技术失败 1，按组处置和与 V2 配对的 450 条标签转移均经独立复算。新增启动 445 次。执行交付提交验收，正式评分维持待独立参考封存。 [执行报告](../artifacts/LP/LP-04/evaluation/v3_1_full_pool_execution.md) · [独立审核](../artifacts/LP/LP-04/evaluation/v3_1_full_pool_independent_review.md) · [用量](../artifacts/LP/LP-04/evaluation/v3_1_full_pool_usage.md)
+
+### LP-04 V3.1 沿用现有复核参考评分
+
+2026-12-10 · 用户确认沿用现有复核参考准备评分，免去对 V3.1 判据改动影响的额外复核，要求提供评分执行指令。按现有参考准备口径，388 个 A/B 一致版本采用最后一版已封存复筛标签，另外 37 加 25 个版本采用合并参考中各自已封存的补评标签。保留实际来源及指纹。准备阶段已核对 450 个盲 ID 与冻结预测版本一一绑定，参考为相关 331、不相关 119。评分与质量验收分别登记。 [评分执行指令](plans/LP_04_V3_1_scoring_execution_prompt.md)
+
+### 生产批次调度与用量优化离线落实
+
+2026-12-10 · 用户要求进一步整理落实生产 Token 优化。按已测用量先实施 Python 批次调度和可复算的耗用口径。日常投递、额度停投、收尾与恢复由程序执行。Luna 继续按获准配置处理论文，独立原文核验及确定性放行沿用质量策略。生产核验模型按对照验证和执行授权确定，Terra 可用于规则变更与异常的独立审核。本轮落实 LP-05 的离线调度准备并提交复验，实际筛选仍按 LP-04 质量门禁及独立授权。 [生产用量方案](plans/production_token_efficiency.md) · [离线验证](../artifacts/LP/LP-05/dispatch_offline_validation.md) · [独立审核](../artifacts/LP/LP-05/dispatch_offline_independent_review.md)

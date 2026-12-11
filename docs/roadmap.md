@@ -1,6 +1,6 @@
 # CatalystKB K0—K6 开发路线
 
-2026-11-30 · V1.1 落地路线。`M0–M4` 是 CatalystKB 的工程门禁，Cat_AI 有自己的阶段评审。M0、K1-01、K1-02 已验收，K1-03 工程交付、补充阅读和用户抽检已完成，M1 待正式验收。后续执行以台账授权为准。 [任务台账](tasks.yaml) · [开发协作](project_management.md#多-agent-执行) · [M1 验收材料](../artifacts/K1/M1_acceptance.md)
+2026-12-09 · `M0–M4` 是 CatalystKB 的工程门禁，Cat_AI 有自己的阶段评审。M0–M4 均已按各自范围验收，M4 限现有获准账号下 51 条记录的 Cat_AI 本机只读查询。K6-01 待授权。 [任务台账](tasks.yaml) · [开发协作](project_management.md#多-agent-执行) · [M4 限定验收](decision_log.md#m4-本机只读查询限定验收)
 
 | 阶段 | 主要任务 | 阶段准入及出口证据 |
 |---|---|---|
@@ -25,9 +25,9 @@ flowchart LR
 
 ## 文献池建设专项
 
-2026-12-04 · LP 是 K1 上游来源治理专项。Scopus 题录经过 DOI、类型、相关性与版本治理后，可按 DOI 对接 K1 已获准资产。K2 消费相关研究论文中的适用实测内容，K3 可消化相关研究论文与综述中的条件化知识。当前铜基直接热催化范围适用于本池，科研记录继续按各自 K4 核验、K5 发布、M4 正式准入及 Cat_AI 用途许可处理。 [方案](CatalystKB_文献池处理实施方案_V1.0.md) · [协议](literature_pool_protocol.md)
+LP 是 K1 上游来源治理专项。Scopus 题录经过 DOI、类型、相关性与版本治理后，可按 DOI 对接 K1 已获准资产。K2 消费相关研究论文中的适用实测内容，K3 可消化相关研究论文与综述中的条件化知识。默认采用三维 `lp-screening-2.0`，三个硬性维度涵盖研究对象、热催化和 Cu 主要或共同主要活性组分。四维 `lp-screening-1.0` 用于历史重放。科研记录继续按各自 K4 核验、K5 发布、M4 正式准入及 Cat_AI 用途许可处理。 [文献池处理协议](literature_pool_protocol.md) · [三维筛选协议](literature_screening_protocol_v2.md) · [三维决策](decision_log.md#lp-三维科研筛选决策)
 
-`LP-01 协议 → LP-02 导入 → LP-03 筛选能力 → LP-04 质量门禁 → LP-05 全量筛选 → LP-06 复核冻结`。LP-07 在 LP-02 后可获准进行基础展示，以 LP-06 快照验收。LP-01 至 LP-03 已由用户验收。LP-04 的本地准备已验收，本地人工盲评及回收已获准，质量门禁待定。LP-05 至 LP-07 待授权。 [LP-03 验收](decision_log.md#lp-03-用户验收) · [LP-04 本地人工盲评授权](decision_log.md#lp-04-本地人工盲评授权) · [实施计划与工作台任务视图](plans/LP_implementation_plan.md) · [任务台账](tasks.yaml)
+`LP-01 协议 → LP-02 导入 → LP-03 筛选能力 → LP-03-R1 三维适配 → LP-04 独立评价 → LP-05 全量筛选 → LP-06 复核冻结`。LP-07 在 LP-02 后可获准进行基础展示，以 LP-06 快照验收。LP-01 至 LP-03-R1 已验收。LP-04 已完成 V2 全池预测、V3.0 首批试跑，以及 V3.1 原首批 10 条复跑、重放和独立复核。V3.1 余下 440 条待执行授权，正式评分待同口径独立参考封存。LP-05 至 LP-07 待授权。 [三维适配验收](decision_log.md#lp-03-r1-用户条件验收与默认版本调整) · [V3.1 首批复跑](../artifacts/LP/LP-04/evaluation/v3_1_prediction_probability_001.md) · [实施计划与工作台任务视图](plans/LP_implementation_plan.md)
 
 ## 数据与评价门禁
 

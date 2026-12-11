@@ -1,5 +1,5 @@
 schema_version: "0.1"
-as_of: "2026-12-04"
+as_of: "2026-12-07"
 phase: K5
 planning_handoff:
   status: done
@@ -94,7 +94,7 @@ gates:
   - id: LP_SCREENING_QUALITY
     title: "文献池全量筛选质量门禁"
     task_dependencies: ["LP-04"]
-    required_evidence: "获准的冻结协议、独立评价、边界覆盖及质量指标通过。正式执行许可单列。"
+    required_evidence: "获准并冻结的三维协议与运行配置、批准的 450 条样本池上的独立评价、人工参考来源、边界覆盖及原批准质量指标通过。正式执行许可单列。"
     status: pending
     approval_evidence: null
 tasks:
@@ -491,15 +491,161 @@ tasks:
     acceptance_criteria: "冻结 schema、提示词、判定与运行键。通过四维同范围、结构和证据、Review 禁入 K2、模拟重试隔离、断点续跑和旧结果保留验证。"
     submission_result: "2026-12-04 本地离线送验。lp-screening-1.0 与运行库格式 1 已冻结。项目 uv 环境定向 22 项、全量 112 项通过。Terra High 独立审核及整改复验通过。"
     acceptance_result: "2026-12-07 用户验收。最终版契约、实现、合成测试、锁和登记库指纹吻合，定向 22 项、全量 112 项离线复验通过。"
+  - id: LP-03-R1
+    stage: LP
+    title: "三维科研筛选协议及离线技术适配"
+    role: "主 Agent 契约集成、工程执行与只读独立审核"
+    depends_on: ["LP-03"]
+    required_gate: LP_PROTOCOL
+    authorization: approved_local_only
+    authorization_evidence: docs/decision_log.md#lp-03-r1-多-agent-离线执行授权
+    scientific_decision: docs/decision_log.md#lp-三维科研筛选决策
+    status: done
+    planned_evidence: artifacts/LP/LP-03-R1/screening_validation.md
+    observed_evidence:
+      - docs/literature_screening_protocol_v2.md
+      - docs/plans/LP_screening_v2_change_plan.md
+      - docs/reviews/LP_screening_v2_plan_review.md
+      - docs/plans/LP_03_R1_execution_prompt.md
+      - artifacts/LP/LP-03-R1/screening_validation.md
+      - artifacts/LP/LP-03-R1/independent_review.md
+      - artifacts/LP/LP-03-R1/screening_prompt.txt
+      - artifacts/LP/LP-03-R1/screening_input.schema.json
+      - artifacts/LP/LP-03-R1/screening_response.schema.json
+      - tests/LP/test_screening_v2.py
+    acceptance_criteria: "冻结三维协议、Prompt、输入与输出 Schema、判定和版本运行键。三维同研究部分，覆盖新科研正反例、原 K2/K3 和 DOI 边界、离线失败恢复及旧版本重放。记录实测与只读独立审核，提交验收。"
+    submission_result: "2026-12-07 lp-screening-2.0 补充离线送验。64 项定向、173 项全量与独立审核通过。覆盖三维结果身份、深层 JSON 失败隔离、断点恢复和冻结四维完成及中断库只读回放与原版本续跑。前次送验记录随证据留存。真实题录模型和运行端 API 调用 0。"
+    acceptance_result: "2026-12-07 用户条件验收离线适配，要求后续默认三维 V2。默认切换及影响复验通过，独立审核和定向复验完成，条件已落实。"
   - id: LP-04
     stage: LP
     title: "开发验证及独立筛选评价"
     role: "研究质量、盲参考托管与独立审核"
-    depends_on: ["LP-03"]
+    depends_on: ["LP-03", "LP-03-R1"]
     required_gate: LP_PROTOCOL
     authorization: approved_local_human_blind_review
     authorization_evidence: docs/decision_log.md#lp-04-本地人工盲评授权
     status: doing
+    three_dimension_requalification:
+      status: doing
+      authorization: approved
+      authorization_evidence: docs/decision_log.md#lp-04-三维正式评价批准
+      scientific_decision: docs/decision_log.md#lp-三维科研筛选决策
+      plan: docs/plans/LP_screening_v2_change_plan.md
+      planned_evidence: artifacts/LP/LP-04/evaluation/three_dimension_quality_evaluation.md
+      observed_evidence: artifacts/LP/LP-04/evaluation/three_dimension_quality_evaluation.md
+      authorization_scope: "用户批准三维新一轮准备 400 个概率样本及约 40–60 个挑战样本，并用 Codex gpt-6-luna / high 筛选真实题录。运行配置与抽样框先冻结，记录实际执行及额度。独立人工参考及质量验收按既有计划进行。"
+      preparation_result: "资格框 1,689，概率 400、挑战 50，450 个题录版本，原样本清单与预测快照保留。2026-12-08 只读复核暂停点 19 次启动、17 次完成（4 次通过、9 次引文失败、4 次 CLI 额度失败），2 次未完成。离线整改证据与恢复选项见三维评价记录。"
+      execution_state: full_pool_prediction_complete
+      full_pool_authorization: docs/decision_log.md#lp-04-原冻结全池独立预测授权
+      full_pool_evidence: artifacts/LP/LP-04/evaluation/three_dimension_prediction_full_450.md
+      full_pool_result: "2026-12-08 引文复核版复用 50 篇并新增执行 400 篇。450 个冻结题录版本各有一个最终处置，纳入 176、排除 90、待确认 183、技术失败 1。新增 405 次尝试及 403 份用量回执。45 份运行库已逐库只读重放，正式质量评分待独立人工参考对照。"
+      human_reference_status: returns_reviewed_pending_correction
+      return_review_result: "2026-12-08 两份回件覆盖 450 个冻结盲 ID，角色绑定均正确。A 通过结构校验，来源为 AI 预填且独立人工声明未签署。B 仅一条结构拒收，交付目录无独立声明，现场空白模板被已填回件覆盖，原 ZIP 可验证重放。两份均未封存。细节见三维评价记录。"
+      ab_reference_authorization_evidence: docs/decision_log.md#lp-04-三维-ab-回件参考用途批准
+      ab_reference_status: approved_for_reference_comparison
+      ab_reference_scope: "两份原回件均按与人工判读同等的参考用途纳入对照复核和辅助评价，保留实际来源、指纹及校验发现。388 条最终标签一致、62 条分歧。正式质量门禁沿用既定独立人工参考判法。"
+      ab_conflict_review_status: revised_return_validated_with_rule_differences
+      ab_conflict_review_evidence: artifacts/LP/LP-04/evaluation/three_dimension_quality_evaluation.md#第三方复核修订材料
+      ab_conflict_review_authorization: docs/decision_log.md#lp-04-三维第三方复核人工等效授权
+      ab_conflict_review_result: "2026-12-09 修订版 51 个研究部分、37 个盲 ID 全部通过结构校验，按声明判据相关 21、不相关 16。旧版 30 条不可判均获标签，另 1 条不相关转相关。已按人工等效登记用于对照，原声明保留 Codex AI 来源，正式评分前按冻结协议复核口径差异。"
+      ab_conflict_review_packet_revision: "v2 补充 K2 判断对象、四个取值的标准及例子。沿用原 37 条冻结题录、盲 ID 和回件绑定。"
+      ab_remaining_review_status: validated_and_included_in_auxiliary_reference
+      ab_remaining_review_evidence: artifacts/LP/LP-04/evaluation/three_dimension_quality_evaluation.md#25-条回件校验与辅助基准合并
+      ab_remaining_review_result: "2026-12-09 用户提交的 25 个盲 ID、36 个研究部分全部通过批次绑定和结构校验。按回件声明判据，相关 14、不相关 11。声明署名 Codex AI，D1、D2、D3 与冻结 V2 有差异，登记用于辅助对照。"
+      auxiliary_reference_status: built_and_replayed
+      auxiliary_reference_result: "辅助基准按 388 条 A/B 一致、37 条此前第三方补评、25 条本次第三方补评合并。450 条为相关 345、不相关 98、不可判 7。全部保留来源，正式评分尚待冻结协议与独立人工参考核查。"
+      agreement_rescreen_status: comparison_complete
+      agreement_rescreen_evidence: artifacts/LP/LP-04/evaluation/three_dimension_quality_evaluation.md#ab-一致条目复筛结果对照
+      agreement_rescreen_result: "2026-12-09 回件的 13 批、388 条、402 个研究部分通过封存指纹、盲 ID、批次绑定及结构验证。原标签与新结论一致 349、变化 39、未完成 0。改判明细和对照回执已保存，供辅助比较。"
+      agreement_rescreen_supplement_status: verified
+      agreement_rescreen_supplement_evidence: artifacts/LP/LP-04/evaluation/three_dimension_quality_evaluation.md#ab-一致条目追加排除判据复筛
+      agreement_rescreen_supplement_criteria: artifacts/LP/LP-04/protocol/third_party_supplemental_rules.md#388-条复筛追加判据
+      agreement_rescreen_supplement_result: "2026-12-09 追加生成甲醇、CO₂ 测试关联、Cu 组成及对照范围判据。13 批、388 条、402 个研究部分通过结构、原文及封存链校验。纳入 296、排除 92；对原 A/B 一致 354、变化 34、未完成 0；比首次复筛有 26 条转为排除。单独用于 388 条辅助复筛。"
+      v3_prediction_preparation:
+        status: in_review
+        protocol: docs/literature_screening_protocol_v3.md
+        authorization_evidence: docs/decision_log.md#lp-04-补充判据版预测准备
+        evidence: artifacts/LP/LP-04/evaluation/v3_prediction_preparation.md
+        independent_review: artifacts/LP/LP-04/archive/three_dimension/v3_prediction_preparation_review.md
+        plan_sha256: "85f8f79ee29b8f0f901a4df857bf2c31913c7180e108163c1127266a674c5d8c"
+        execution_status: expansion_paused_d1_rule_conflict
+        execution_authorization: approved_frozen_r2_after_pilot_review
+        execution_authorization_evidence: docs/decision_log.md#lp-04-v3-同池扩跑授权与暂停
+        execution_evidence: artifacts/LP/LP-04/evaluation/v3_same_pool_execution.md
+        expansion_independent_review: artifacts/LP/LP-04/evaluation/v3_same_pool_independent_review.md
+        expansion_resource_summary: artifacts/LP/LP-04/evaluation/v3_same_pool_resources.md
+        expansion_gate_result: "计划 45 批、450 版本校验通过，首批只读重放一致。冻结 D1 对生成报告的要求与用户确认的机理及路径判据冲突。余下 44 批、440 条暂停，新增启动 0。最小整改、修订配置独立复验及实际运行授权待落实。"
+        execution_observation: "2026-12-09 20:42:51 北京时间，probability-001 的 10 条题录全部完成。只读重放一致，纳入 5、排除 5、待确认 0、技术失败 0，10 次均有用量回执，重试和额度暂停均为 0。用户确认第 6 条排除、第 7、9 条纳入。明确液相制甲醇和相关综述的 Cu 覆盖未覆盖。"
+        pilot_outcome_confirmation: docs/decision_log.md#lp-04-v3-首批三条处置确认
+        result: "2026-12-09 启动前按用户澄清修订 V3：认定 CO₂ 原料无需进料比例，固体催化剂的液相反应排除，综述可同时覆盖 Cu 基与其他催化剂。原 400 概率及 50 挑战题录的 45 批按修订配置冻结并复验，15 项 V3 定向和 227 项全量离线测试通过。"
+      v3_1_prediction_preparation:
+        status: in_review
+        protocol: docs/literature_screening_protocol_v3_1.md
+        evidence: artifacts/LP/LP-04/evaluation/v3_same_pool_execution.md#v31-d1-整改与重新冻结
+        independent_review: artifacts/LP/LP-04/evaluation/v3_same_pool_independent_review.md#v31-d1-整改复核
+        resource_summary: artifacts/LP/LP-04/evaluation/v3_same_pool_resources.md#v31-d1-整改用量
+        plan_sha256: "0d33b89c7b2764dbfece55b3bbc0fe4b6f011288ca94556f196e9e0b97d9a6c2"
+        execution_status: first_batch_rerun_replayed_independently_reviewed
+        execution_authorization: approved_probability_001_only
+        execution_authorization_evidence: docs/decision_log.md#lp-04-v31-首批真实复跑授权
+        execution_evidence: artifacts/LP/LP-04/evaluation/v3_1_prediction_probability_001.md
+        execution_independent_review: artifacts/LP/LP-04/evaluation/v3_1_probability_001_independent_review.md
+        execution_resource_summary: artifacts/LP/LP-04/evaluation/v3_1_prediction_probability_001.md#用量与耗时
+        first_batch_run_id: "623f0ca7c9fe1e8c37787352b144ecf44b45518c538878873d64c47dcf729a3e"
+        first_batch_database_sha256: "8c96d856ab3e6ae1d03998f6a210814429ad6cab86cd2e98d37b38f823c6dba0"
+        expansion_authorization: approved_remaining_440_frozen_v3_1
+        expansion_authorization_evidence: docs/decision_log.md#lp-04-v31-余下全池执行授权
+        expansion_status: full_pool_replayed_independently_reviewed
+        expansion_max_new_starts: 880
+        expansion_observed_new_starts: 445
+        expansion_evidence: artifacts/LP/LP-04/evaluation/v3_1_full_pool_execution.md
+        expansion_independent_review: artifacts/LP/LP-04/evaluation/v3_1_full_pool_independent_review.md
+        expansion_resource_summary: artifacts/LP/LP-04/evaluation/v3_1_full_pool_usage.md
+        expansion_observation: "2026-12-10，44 批 440 条新增预测和原首批 10 条在原冻结计划下全池只读重放通过，450 个版本均有一个终态并获独立复算。纳入 336、排除 110、待确认 3、技术失败 1。新增启动 445、重试 5，6 次失败尝试均为回件身份不符，未完成和服务额度暂停均为 0。与 V2 指纹逐条配对 450 条，标签变化 205 条。"
+        execution_observation: "2026-12-09，原首批 10 条真实复跑、封存和只读重放通过。纳入 5、排除 5、待确认 0、技术失败 0，10 次启动均有回执，重试和额度暂停均为 0。相对 V3.0 最终标签变化 0。Terra High 独立复核与第 6、7、9 条原确认一致，第 6 条新增 D1 排除理由，第 7 条由 assumed_thermal 改 thermal，第 9 条 DFT 与 K2 实测资格分开记录。"
+        result: "D1 协议与实际 Prompt 对齐。明确研究同一 CO₂→甲醇机理或路径可支持 D1，原始实测与 K2 独立判断。D2、D3 及响应结构沿用 V3.0。按原分组重新冻结全部 45 批、450 条。定向 22 项与全量 234 项离线测试通过，独立复核和 V3.0 首批只读重放通过。"
+      v3_1_scoring_submission:
+        status: in_review
+        report: artifacts/LP/LP-04/evaluation/v3_1_scoring_report.md
+        independent_review: artifacts/LP/LP-04/evaluation/v3_1_scoring_independent_review.md
+        acceptance_review: artifacts/LP/LP-04/evaluation/v3_1_scoring_acceptance_review.md
+        scoring_seal_sha256: "b74cefcb5a4a7c9f930f2bf172b1528a94a2dd6d3284b58e22c6524b7f10cb75"
+        reference_use: "按用户批准沿用 388 条封存 AI 复筛标签和 62 条封存 Codex AI 补评标签，用于本次对照评分。独立人工参考仍为质量门禁的既定证据要求。"
+        result: "概率组相关召回率 283/297，Wilson 下限 92.2442%，低于 95% 门槛。可判精确率 283/299，下限 91.4853%，达到 90% 门槛。评分交付经本地审核，建议用户验收。质量门禁和 LP-05 执行授权均为 pending。"
+      v3_reference_preparation:
+        status: existing_reference_selected_scoring_inputs_verified
+        baseline_evidence: artifacts/LP/LP-04/evaluation/three_dimension_quality_evaluation.md#25-条回件校验与辅助基准合并
+        baseline_sha256: "f9cd351fb2675f7ca3fb0bd3a2bbbca04caf2800a30b35bc12037a9ea150222f"
+        preparation_evidence: artifacts/LP/LP-04/evaluation/v3_prediction_preparation.md#v3-参考准备
+        reference_selection_evidence: docs/decision_log.md#lp-04-v31-沿用现有复核参考评分
+        scoring_execution_prompt: docs/plans/LP_04_V3_1_scoring_execution_prompt.md
+        result: "沿用现有封存参考，388 条采用最后一版已封存复筛标签，62 条采用合并参考中既有补评标签，保留实际来源。用户确认免去 V3.1 改动影响的额外复核。正式评分和验收复验均已核对 450 个盲 ID、版本指纹和组别，所选参考为相关 331、不相关 119。评分送验见 v3_1_scoring_submission。"
+      v3_1_scoring:
+        status: formal_scoring_replayed
+        checkpoint: artifacts/LP/LP-04/evaluation/v3_1_scoring_checkpoint.md
+        provisional_independent_recount: artifacts/LP/LP-04/evaluation/v3_1_scoring_independent_review.md
+        continuation: docs/plans/LP_04_V3_1_scoring_execution_prompt.md#从暂定复算检查点续作
+        observation: "检查点的六份冻结输入及 45 批重放一致。正式评分与暂定两组矩阵逐格一致。验收复验从托管映射及原始回件核对 450 个版本和 489 行边界来源，282 条登记边界、168 条明确为 none，定向评分回归 13 项通过。"
+      offline_submission_result: "合成盲评、独立预测及评分接口已集成。P2 经原独立审核席复验关闭。LP 定向 119 项、全量离线 209 项通过。"
+      failure_audit: artifacts/LP/LP-04/archive/three_dimension/three_dimension_prediction_failure_audit.md
+      offline_configuration: artifacts/LP/LP-04/three_dimension_offline_configuration.json
+      offline_independent_review: artifacts/LP/LP-04/archive/three_dimension/three_dimension_offline_independent_review.md
+      location_review_decision: docs/decision_log.md#lp-04-证据位置作为复核提示
+      location_review_configuration: artifacts/LP/LP-04/three_dimension_location_review_configuration.json
+      location_review_result: "LP-04 位置只作提示。省略、错位和范围不符保留预测，原审核席复验关闭两项发现。LP 定向 120 项、全量离线 210 项通过。新版真实复验按批准的原 450 条样本池及独立人工参考进行。"
+      sample_pool_decision: docs/decision_log.md#lp-04-沿用原冻结样本池
+      sample_pool_result: "按用户批准沿用原冻结概率 400、挑战 50。历史预测尝试涉及的 11 条概率样本纳入新版评价，不按历史尝试筛除样本。"
+      preview_authorization: docs/decision_log.md#lp-04-新版十篇独立预测授权
+      preview_evidence: artifacts/LP/LP-04/archive/three_dimension/three_dimension_prediction_preview_10.md
+      preview_result: "Luna High 十篇执行完成，13 次启动均有用量回执。8 篇通过响应校验，2 篇技术失败。累计输入 229,078 Token、输出 22,184 Token。"
+      evidence_review_decision: docs/decision_log.md#lp-04-引文匹配作为证据复核提示
+      evidence_review_configuration: artifacts/LP/LP-04/three_dimension_evidence_review_configuration.json
+      fifty_paper_authorization: docs/decision_log.md#lp-04-新版五十篇独立预测授权
+      fifty_paper_prompt: artifacts/LP/LP-04/three_dimension_evidence_review_prompt.txt
+      fifty_paper_evidence: artifacts/LP/LP-04/archive/three_dimension/three_dimension_prediction_preview_50.md
+      fifty_paper_result: "新版 Luna High 50 篇全部通过响应校验。53 次尝试，52 次有用量回执。已回执输入 905,727 Token、输出 78,862 Token。"
+      evidence_review_result: "旧 5 次引文失败按新版离线回放均保留，3 次可定位全部出错引文，2 次保留待复核引文。原运行封存结果保持原版本。LP 定向 122 项、全量 212 项及同席独立复验通过。"
+      next_decision: "V3.0 扩跑暂停。V3.1 全池预测及按现有复核参考的正式评分均可本地重放，评分交付等待用户验收。质量门禁与 LP-05 执行授权单列。"
     local_preparation_status: done
     local_preparation_submission: docs/decision_log.md#lp-04-本地准备送审
     local_preparation_acceptance: docs/decision_log.md#lp-04-本地准备验收
@@ -512,16 +658,17 @@ tasks:
     terra_adjudication_status: validated_pending_evaluation_use
     terra_adjudication_result: "2026-12-07 以 Codex gpt-6.1-terra / high 独立盲裁 251 条，相关 148、不相关 35、证据不可判 68。17 个批次通过，离线重放一致。本地回件 SHA-256 1da44f8d173b978aaab442dafd435b09bda4b7fa7d2a52dfd02a1a4da3b4e611。评价用途待确认。"
     reference_evaluation_use: pending_user_confirmation
+    ab_outcome_review: "2026-12-07 复核 A/B 最终相关性分歧 74 条。3 条保留用户完整判读，21 条获模型候选，50 条待补证或核对。逐条证据、来源、私有清单指纹及重放结果见质量报告。"
     model_boundary_review_result: "2026-12-07 复核 42 条、87 个边界，保留 70 个、移除 17 个，另登记 6 条相关性疑点。251 条原标签和绑定保留。本地封存 182 条人工一致和 251 条模型裁定。定向 19 项、全量离线 131 项及合成独立审核复验通过。指纹和执行证据见质量报告。"
-    planned_evidence: artifacts/LP/LP-04/quality_evaluation.md
+    planned_evidence: artifacts/LP/LP-04/archive/four_dimension/quality_evaluation.md
     observed_evidence:
       - artifacts/LP/LP-04/sampling_preregistration.md
-      - artifacts/LP/LP-04/blind_evaluation_protocol.md
-      - artifacts/LP/LP-04/quality_evaluation.md
-      - artifacts/LP/LP-04/independent_review.md
-      - artifacts/LP/LP-04/blind_custody_independent_review.md
-      - artifacts/LP/LP-04/model_custody_independent_review.md
-      - artifacts/LP/LP-04/blind_return_instructions.md
+      - artifacts/LP/LP-04/protocol/blind_evaluation_protocol.md
+      - artifacts/LP/LP-04/archive/four_dimension/quality_evaluation.md
+      - artifacts/LP/LP-04/archive/four_dimension/independent_review.md
+      - artifacts/LP/LP-04/archive/four_dimension/blind_custody_independent_review.md
+      - artifacts/LP/LP-04/archive/four_dimension/model_custody_independent_review.md
+      - artifacts/LP/LP-04/archive/four_dimension/blind_return_instructions.md
       - artifacts/LP/LP-04/reviewer_instructions.md
       - src/catalystkb/lp04_sampling.py
       - src/catalystkb/lp04_evaluation.py
@@ -530,7 +677,7 @@ tasks:
       - tests/LP/test_lp04_sampling.py
       - tests/LP/test_lp04_evaluation.py
       - tests/LP/test_lp04_blind.py
-    acceptance_criteria: "约 50 个 DOI 的开发组与独立组分离；冻结配置和评价设计；按获准分母、边界、置信区间和阈值复验。"
+    acceptance_criteria: "保留四维历史证据。用批准的原 450 条冻结题录、独立人类参考及新版实际预测，按原获准分母、边界、置信区间和阈值进行三维评价并送验。"
     acceptance_result: null
   - id: LP-05
     stage: LP
@@ -543,6 +690,13 @@ tasks:
     status: planned
     planned_evidence: artifacts/LP/LP-05/screening_run.md
     observed_evidence: []
+    dispatch_preparation:
+      status: in_review
+      authorization_evidence: docs/decision_log.md#生产批次调度与用量优化离线落实
+      plan: docs/plans/production_token_efficiency.md
+      observed_evidence: artifacts/LP/LP-05/dispatch_offline_validation.md
+      independent_review: artifacts/LP/LP-05/dispatch_offline_independent_review.md
+      result: "程序化批次投递、只读进度、限额停投和断点恢复已离线落实。9 项定向测试、243 项全量离线测试、独立复验与原 V3.1 全池重放通过。真实请求为 0。LP-05 批次运行适配和实际生产放行待门禁及授权。"
     acceptance_criteria: "2,175 个 DOI 全部有处置状态；有效结果结构、证据及原因完整，待确认和失败单列，回执带运行、版本及对账证据。"
     acceptance_result: null
   - id: LP-06

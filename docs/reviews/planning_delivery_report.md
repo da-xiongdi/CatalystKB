@@ -10,9 +10,9 @@ Sol High 主会话负责任务编排、取舍、编写集成文件与验收检�
 
 | 输入 | SHA-256 |
 |---|---|
-| [CatalystKB_Codex_开发总体设计_V1.3.md](../CatalystKB_Codex_开发总体设计_V1.3.md) | `0f7d2ed8b1c90f79b3c15dea7bfd97e41d14d56893dbb34a797bd6744a88e20a` |
-| [一区论文科研总体思路 v0.1.md](<../一区论文科研总体思路 v0.1.md>) | `b8213d9eae6ec8475d16cb7dff419ed04c12ccbb0d6c41710766c777e4ca6dc5` |
-| [Cat_AI_implementaion_plan_stage2_1126.md](../Cat_AI_implementaion_plan_stage2_1126.md) | `e51b11e3f27bb40eca8b6edd294eb2f3c8404b13155d0efa88e5b62a1fa4a1a2` |
+| [CatalystKB_Codex_开发总体设计_V1.3.md](../references/CatalystKB_Codex_开发总体设计_V1.3.md) | `0f7d2ed8b1c90f79b3c15dea7bfd97e41d14d56893dbb34a797bd6744a88e20a` |
+| [一区论文科研总体思路 v0.1.md](<../references/一区论文科研总体思路 v0.1.md>) | `b8213d9eae6ec8475d16cb7dff419ed04c12ccbb0d6c41710766c777e4ca6dc5` |
+| [Cat_AI_implementaion_plan_stage2_1126.md](../references/Cat_AI_implementaion_plan_stage2_1126.md) | `e51b11e3f27bb40eca8b6edd294eb2f3c8404b13155d0efa88e5b62a1fa4a1a2` |
 
 ## 2. 架构与科研模型
 

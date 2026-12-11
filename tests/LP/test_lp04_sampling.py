@@ -69,6 +69,14 @@ def test_sqlite_freeze_replay_and_changes(tmp_path, monkeypatch):
     assert group['scientific_status'] == 'pending_verification'
     assert adversarial_abstract.encode() not in manifest.read_bytes()
     run('verify')
+    historical = dict(data, implementation_sha256='d2b36188c0b30071027024db11409d21e932aea00999c745cbba671b06cbf248')
+    manifest.write_bytes(lp.canonical(historical))
+    run('verify')
+    historical['seed'] = 'altered'
+    manifest.write_bytes(lp.canonical(historical))
+    with pytest.raises(ValueError, match='replay mismatch'):
+        run('verify')
+    manifest.write_bytes(lp.canonical(data))
     with pytest.raises(FileExistsError):
         run('freeze')
     saved = manifest.read_bytes()

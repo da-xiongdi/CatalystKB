@@ -1,6 +1,6 @@
 # LP-01 现状核查与方案适配
 
-2026-12-04 · 基线 `16ba48e` 与本轮开始时的工作树，含另有记录的 M4 在途材料。读取本仓库设计、任务、代码和获准的本地登记库。 [专项方案](../../../docs/CatalystKB_文献池处理实施方案_V1.0.md) · [研发路线](../../../docs/roadmap.md) · [台账](../../../docs/tasks.yaml)
+2026-12-04 · 基线 `16ba48e` 与本轮开始时的工作树，含另有记录的 M4 在途材料。读取本仓库设计、任务、代码和获准的本地登记库。 [专项方案](../../../docs/references/CatalystKB_文献池处理实施方案_V1.0.md) · [研发路线](../../../docs/roadmap.md) · [台账](../../../docs/tasks.yaml)
 
 ## 现有功能与专项接入
 
@@ -17,7 +17,7 @@
 - K1 条目 ID 按 provider、库和外部 item key 建立，源元数据进入 `SourceVersion`，资产按附件 key 和字节指纹独立修订。`_doi` 去常见前缀并小写，`LiteratureRegistry._sync` 仅报告 DOI 重复并保留各源。当前公共 CLI 支持 Zotero/本地清单的 `scan`、`sync`、`history`、`inputs`，其中 `sync` 默认预览。LP-02 应在现有登记架构增加 DOI 与来源关系和批次治理，迁移时先验证旧库只读及原 ID 重放。 [登记代码](../../../src/catalystkb/literature.py) · [登记规范](../../../docs/literature_intake.md) · [CLI](../../../src/catalystkb/cli.py)
 - SQLite 登记库只读核对，SQLite 3.50.4，`application_id=1129005617`。实际登记表为 `revisions`、`observations`、`latest`、`scope_versions`，行数分别为 9、9、9、1。使用项目 Python 通过文件 URI `?mode=ro&immutable=1` 查询 SQLite 表与计数，本次读取前后库文件 SHA-256 一致。表结构没有唯一 DOI、题录批次行、AI 筛选或文献池快照语义。新的关系留待 LP-02 后明确迁移策略。附件和科研发布的生命周期分别由原入口处理。 [逻辑结构](../../../docs/database_design.md) · [发布生命周期](../../../src/catalystkb/release_lifecycle.py)
 - `offline.run` 有模拟 provider，`prototype_responses.build_request`、`validate_result`、`parse_response` 涵盖冻载荷及结果校验，`prototype_codex` 提供按既定语料准备任务的入口。题录级提示词、版本冲突与可靠的逐 DOI 批次、重试和审核记录需要 LP-03 增补。论文材料的历史真实调用权限绑定既有项目、载荷和运行条件。 [离线及真实入口](../../../docs/plans/K2_K3_offline_plan.md) · [运行端](../../../src/catalystkb/prototype_responses.py) · [Codex 执行](../../../src/catalystkb/prototype_codex.py)
-- 当前 CatalystKB 以文件、Git、任务台账和证据管理项目。仓库没有可核验的独立工作台代码或同步配置。另一项目规划提到的工作台不能直接充当 CatalystKB 数据库写入入口。本轮将任务状态、授权和依赖同步到文件化工作台任务视图，既有外部工作台如存在需提供目标。只读 Linear 查询要求重新认证。 [总体设计 V1.3](../../../docs/CatalystKB_Codex_开发总体设计_V1.3.md) · [工作台任务视图](../../../docs/plans/LP_implementation_plan.md#工作台任务视图)
+- 当前 CatalystKB 以文件、Git、任务台账和证据管理项目。仓库没有可核验的独立工作台代码或同步配置。另一项目规划提到的工作台不能直接充当 CatalystKB 数据库写入入口。本轮将任务状态、授权和依赖同步到文件化工作台任务视图，既有外部工作台如存在需提供目标。只读 Linear 查询要求重新认证。 [总体设计 V1.3](../../../docs/references/CatalystKB_Codex_开发总体设计_V1.3.md) · [工作台任务视图](../../../docs/plans/LP_implementation_plan.md#工作台任务视图)
 
 ## Scopus 只读复算
 

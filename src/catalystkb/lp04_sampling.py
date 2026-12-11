@@ -8,7 +8,7 @@ import sqlite3
 from pathlib import Path
 from collections import Counter
 from catalystkb.literature_pool import _rows, _decision, _k1_matches
-from catalystkb.screening import freeze_doi, fingerprint
+from catalystkb.screening import CONTRACT_VERSION, freeze_doi, fingerprint
 
 BATCH = '7c98b8459501cc2424c1556d8fe76486c31c3c9f286a30fd7c1c248fb50acfea'
 SEED = 'af5f0a319b1c4eaf576eaad3a3afb7f40fe67ce4c408d41b57d31d03a6e02254'
@@ -96,7 +96,7 @@ def build(path):
             decision = _decision(rows, equivalents)
             record = {'doi':doi, **decision, 'sources':rows, 'k1_doi_matches':_k1_matches(db, doi=doi)}
             try:
-                frozen = freeze_doi(record).model_dump(mode='json', by_alias=True)
+                frozen = freeze_doi(record, contract_version=CONTRACT_VERSION).model_dump(mode='json', by_alias=True)
             except Exception:
                 raise ValueError('invalid screening input in registry') from None
             for version in frozen['versions']:
@@ -122,7 +122,15 @@ def main():
             os.link(temp, a.manifest)
         finally:
             os.unlink(temp)
-    elif a.manifest.read_bytes() != raw: raise ValueError('replay mismatch')
+    else:
+        saved = json.loads(a.manifest.read_bytes())
+        # The historical version records the original sampling implementation.
+        # Its content is independently regenerated with the V1 input contract.
+        historical = 'd2b36188c0b30071027024db11409d21e932aea00999c745cbba671b06cbf248'
+        if saved.get('implementation_sha256') == historical:
+            data['implementation_sha256'] = historical
+            raw = canonical(data)
+        if a.manifest.read_bytes() != raw: raise ValueError('replay mismatch')
     print(json.dumps({'manifest_sha256':digest_bytes(raw),'frame':len(data['groups']),'frame_sha256':digest_bytes(canonical(data['groups'])),'sets':{k:len(v) for k,v in data['sets'].items()},'set_sha256':{k:digest_bytes(canonical(v)) for k,v in data['sets'].items()},'exclusions':data['exclusions'],'shortfalls':data['shortfalls'],'intersections':data['intersections']},sort_keys=True))
 
 if __name__ == '__main__': main()

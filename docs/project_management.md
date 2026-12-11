@@ -4,10 +4,11 @@
 
 | 文件与记录 | 用途 |
 |---|---|
+| [根目录 README](../README.md)、[历史方案](references/) | 文档导航与原始设计输入 |
 | `AGENTS.md`、`docs/project_design.md` | 持久规则、系统边界和架构 |
 | `docs/database_design.md`、`docs/data_dictionary.md`、`docs/exchange_contract.md` | 科研语义、逻辑关系和消费契约。冻结后修订需同步更新和回归。 |
 | `docs/roadmap.md`、`docs/plans/`、`docs/tasks.yaml` | 路线、阶段实施方案及当前任务事实源 |
-| `docs/decision_log.md`、`docs/reviews/`、未来 `artifacts/` | 决策、实际 Agent 记录、交叉审核及运行验收证据 |
+| `docs/decision_log.md`、`docs/reviews/`、`artifacts/` | 决策、实际 Agent 记录、交叉审核及运行验收证据 |
 
 任务 ID 跨文件唯一。每项记录阶段、工作、责任角色、依赖任务、所需前置门禁、授权、状态、预期和实测证据路径、验收结论。批准时附可追溯记录。状态为 `planned → doing → in_review → done`，有实质依赖阻塞时记录 `blocked` 和解除条件。`planned` 与授权分别管理，路线预留任务在实际批准前不计入正式完成率。验收失败保留记录、补正后再审。批准阶段转入和交付验收分别记录。
 

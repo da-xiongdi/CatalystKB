@@ -1,6 +1,8 @@
 ﻿# LP-04 盲评与评分协议
 
-2026-12-07 用户批准本地人工盲评及质量判法。LP-04 为 doing，质量门禁为 pending。按预登记先冻结 50 个开发 DOI，再从余下 2,125 个 DOI 单层无放回抽取 400 个。定向挑战从概率未抽中者选择，独立描述。提示注入和技术失败合成压力测试另列。科学边界按人工证据判断。 [抽样预登记](sampling_preregistration.md) · [盲评授权](../../../docs/decision_log.md#lp-04-本地人工盲评授权)
+原四维盲评及评分协议。三维评价沿用已批准的统计指标与门槛，科学判断以冻结 V2 为准。 [三维筛选协议](../../../../docs/literature_screening_protocol_v2.md) · [三维评价计划](../../../../docs/plans/LP_screening_v2_change_plan.md#未曝光样本的正式重新评价)
+
+2026-12-07 用户批准本地人工盲评及质量判法。LP-04 为 doing，质量门禁为 pending。按预登记先冻结 50 个开发 DOI，再从余下 2,125 个 DOI 单层无放回抽取 400 个。定向挑战从概率未抽中者选择，独立描述。提示注入和技术失败合成压力测试另列。科学边界按人工证据判断。 [抽样预登记](../sampling_preregistration.md) · [盲评授权](../../../../docs/decision_log.md#lp-04-本地人工盲评授权)
 
 ## 操作和遮盲
 
@@ -18,7 +20,7 @@
 
 参考员在遮盲下判定实际科学边界并定位证据，裁定记录允许多个标签。标签覆盖明确两步路线 `sequential_route`、直接法微观中间体 `co_intermediate`、混合进料 `mixed_feed`、多体系 `multi_system`、Cu 仅助剂 `cu_promoter`、非铜 `non_copper`、非热及热边界 `nonthermal`、理论研究 `theory`、其它反应 `other_reaction`、缺摘要 `abstract_missing`、登记待确认 `registry_pending` 及综述 `review`。只有题录支持才登记科学边界，候选指示词与暂无覆盖分别保留。各边界输出 3×4 矩阵、覆盖数及以该边界参考相关、参考不相关分别为分母的误排率、误纳率。预测文件独立封存，参考边界只由评分器按盲 ID 读取裁定结果。挑战集单列描述统计。
 
-概率集的相关召回率与可判精确率各要求分母至少 100，双侧 95% Wilson 置信区间下限须分别达到 95% 和 90%，两项均须满足。保守精确率、保留召回率和整集比率沿草案报告分母、估计值和区间，并标示分母低于 100。边界按该边界矩阵总覆盖数、相关误排分母和不相关误纳分母分别报告，最低各 10，低于时标证据不足。挑战集单列描述，无推断区间或通过阈值。分母为零、全失败、缺组或主指标分母不足时质量门禁继续待定。Wilson 未应用有限总体修正，条件分母是随机变量。报告参考不可判数量及保守下界。 [质量判法批准](../../../docs/decision_log.md#lp-04-质量判法批准)
+概率集的相关召回率与可判精确率各要求分母至少 100，双侧 95% Wilson 置信区间下限须分别达到 95% 和 90%，两项均须满足。保守精确率、保留召回率和整集比率沿草案报告分母、估计值和区间，并标示分母低于 100。边界按该边界矩阵总覆盖数、相关误排分母和不相关误纳分母分别报告，最低各 10，低于时标证据不足。挑战集单列描述，无推断区间或通过阈值。分母为零、全失败、缺组或主指标分母不足时质量门禁继续待定。Wilson 未应用有限总体修正，条件分母是随机变量。报告参考不可判数量及保守下界。 [质量判法批准](../../../../docs/decision_log.md#lp-04-质量判法批准)
 
 ## 输入与复验
 
@@ -26,4 +28,4 @@
 
 正常入口：`uv run --offline --locked --no-sync python -m catalystkb.lp04_evaluation manifest.json reference.json prediction.json`。合成复验：`uv run --offline --locked --no-sync pytest tests/LP/test_lp04_evaluation.py -q`。记录实际解释器、锁与文件 SHA-256；不得将合成测试视为真实评价。
 
-人工阶段先封存原始回收件和参考裁定，绑定本轮样本及版本。模型运行获准并冻结配置后，再以 `configuration_digest` 和 `manifest_sha256` 生成评分输入。实际筛选和评分执行待授权。 [托管与回收说明](blind_return_instructions.md)
+人工阶段先封存原始回收件和参考裁定，绑定本轮样本及版本。模型运行获准并冻结配置后，再以 `configuration_digest` 和 `manifest_sha256` 生成评分输入。实际筛选和评分执行待授权。 [托管与回收说明](../archive/four_dimension/blind_return_instructions.md)

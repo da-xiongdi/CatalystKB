@@ -1,0 +1,48 @@
+{
+  "configuration_version": "lp04-3d-offline-remediation-1.0",
+  "contract": "lp-screening-2.0",
+  "freeze_date": "2026-12-08",
+  "git_baseline": "01e888c978e5d106008aca1069556bc001aea5f3",
+  "human_reference": {
+    "boundary_tags": [
+      "co_coproduction",
+      "co_pathway",
+      "target_rwgs",
+      "low_selectivity",
+      "theory",
+      "staged",
+      "mixed_feed",
+      "multi_system",
+      "copper_role",
+      "nonthermal",
+      "cu_promoter",
+      "non_copper",
+      "other_reaction",
+      "abstract_missing",
+      "registry_pending",
+      "review"
+    ],
+    "instructions_sha256": "fd19d84b4a07420c8c9a4e36724468808173325be9a798533915e278d3602ed4",
+    "version": "lp04-human-reference-2.4"
+  },
+  "prediction": {
+    "prompt_sha256": "8a0842d1f05b6a3c67d3a296ba853f35ffbb2a2ce3829097b2c5032bab8f06a0",
+    "protocol_sha256": "86f4eef411134fd164982eb494f2b9518a41ce7bcf967600969a6acdfc7f1226",
+    "requested_model": "gpt-6-luna",
+    "requested_reasoning_effort": "high",
+    "response_schema_canonical_sha256": "de80ce64bccd9fb0a23b56a29b179d72285de6b7bbe87bb1b38a3e845a19568f"
+  },
+  "python_version": "3.12.13",
+  "scope": "offline_submission",
+  "scoring_version": "lp04-three-dimension-score-1.0",
+  "source_sha256": {
+    "docs/literature_screening_protocol_v2.md": "86f4eef411134fd164982eb494f2b9518a41ce7bcf967600969a6acdfc7f1226",
+    "src/catalystkb/lp04_blind_v2.py": "232b9138c34b43b528dc063183d39178b97431eebf9af2b908e25270a8870f78",
+    "src/catalystkb/lp04_evaluation.py": "b39f6f838809275fa6eb02a80ba7c1648b0b0052b8ee2918c820cae52ee17b88",
+    "src/catalystkb/lp04_predict_v2.py": "e852a669831320c721f72f62c6fb4787bc29abcafa9e61d70410a676e2f36ddf",
+    "src/catalystkb/lp04_round_v2.py": "3107f91411bc341562723a5e011717e76902dd4ac381decea770beb54e6e76d1",
+    "src/catalystkb/lp04_sampling_v2.py": "8c34de1053118ccfdd2b02bfeec467de177cad521e5ff15cf21da9d053a4cbcf",
+    "src/catalystkb/screening.py": "2a9e3c955e81e7081a361e896ac2bc2950be6e8e5283f652e05fff27823d39f6"
+  },
+  "uv_lock_sha256": "8972dc11faab251e3f00c2db09f384df656c691c799de7922fca5fc68730a0d2"
+}

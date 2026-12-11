@@ -83,6 +83,13 @@ def test_prediction_does_not_carry_sealed_reference_boundaries():
         score(manifest, 'digest', reference, prediction)
 
 
+def test_formal_legacy_score_rejects_model_adjudication():
+    manifest, reference, prediction = inputs()
+    reference['rows'][0]['source'] = 'model_adjudication'
+    with pytest.raises(ValueError, match='human decisions'):
+        score(manifest, 'digest', reference, prediction)
+
+
 def test_duplicate_json_key(tmp_path):
     path = tmp_path / 'duplicate.json'
     path.write_text('{"rows": [], "rows": []}', encoding='utf-8')

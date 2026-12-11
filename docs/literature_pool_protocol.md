@@ -1,6 +1,6 @@
 # CatalystKB 文献池处理协议
 
-版本 `lp-intake-1.0` · 2026-12-04 · LP-01 冻结候选，提交用户验收。决策与复核证据随版本保存。验收和启动后续任务分别登记。 [方案 V1.0](CatalystKB_文献池处理实施方案_V1.0.md) · [专项计划](plans/LP_implementation_plan.md) · [任务台账](tasks.yaml)
+版本 `lp-intake-1.0` · 2026-12-04 · 文献池登记按本协议执行。下文四维筛选条款用于历史运行重放，当前默认筛选使用三维协议。 [LP-01 验收](decision_log.md#lp-01-用户验收与-scopus-检索式补登) · [三维筛选协议](literature_screening_protocol_v2.md) · [方案 V1.0](references/CatalystKB_文献池处理实施方案_V1.0.md) · [专项计划](plans/LP_implementation_plan.md)
 
 ## 1. 原始输入和文献身份
 

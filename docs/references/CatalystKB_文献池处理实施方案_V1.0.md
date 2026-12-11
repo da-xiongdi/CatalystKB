@@ -6,7 +6,7 @@
 - 输入：本次 Scopus 总文献池导出文件
 - 交付对象：CatalystKB 项目及后续 K1–K5 科研生产流程
 
-项目登记 · 2026-12-04 · 本文件保留 V1.0 方案原文。现行送审口径、任务依赖、当前进度和证据分别见 [LP-01 协议](literature_pool_protocol.md)、[LP-01～LP-07 实施计划](plans/LP_implementation_plan.md)、[项目台账](tasks.yaml) 与 [LP-01 送审](../artifacts/LP/LP-01/review_submission.md)。
+项目登记 · 2026-12-04 · 本文件保留 V1.0 方案原文。现行送审口径、任务依赖、当前进度和证据分别见 [LP-01 协议](../literature_pool_protocol.md)、[LP-01～LP-07 实施计划](../plans/LP_implementation_plan.md)、[项目台账](../tasks.yaml) 与 [LP-01 送审](../../artifacts/LP/LP-01/review_submission.md)。
 
 ## 1. 建设目标与实施边界
 

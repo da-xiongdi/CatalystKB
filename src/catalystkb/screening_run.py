@@ -193,11 +193,27 @@ def _try_version(db, run_id, version, provider, max_attempts):
     db.commit()
 
 
-def run_screening(path: Path, inputs: Sequence[screening.ScreeningInput], provider: MockProvider, *, max_attempts: int = 2):
+def run_screening(path: Path, inputs: Sequence[screening.ScreeningInput], provider: MockProvider, *,
+                  max_attempts: int = 2, contract_version: str = screening.CONTRACT_VERSION_V2):
     if type(provider) is not MockProvider:
         raise TypeError("only the offline MockProvider is authorized")
     if type(max_attempts) is not int or max_attempts < 1:
         raise ValueError("max_attempts must be a positive integer")
+    if contract_version == screening.CONTRACT_VERSION:
+        input_model = screening.ScreeningInput
+        prompt, response_model = screening.PROMPT, screening.ScreeningResponse
+    elif contract_version == screening.CONTRACT_VERSION_V2:
+        input_model = screening.ScreeningInputV2
+        prompt, response_model = screening.PROMPT_V2, screening.ScreeningResponseV2
+    else:
+        raise ValueError("unknown screening contract version")
+    inputs = tuple(inputs)
+    if any(not isinstance(item, input_model) or item.contract_version != contract_version
+           for item in inputs):
+        raise ValueError("screening input contract version mismatch")
+    # Revalidate nested frozen identities before creating a database or calling a provider.
+    inputs = tuple(input_model.model_validate(item.model_dump(mode="python", by_alias=True))
+                   for item in inputs)
     inputs = tuple(sorted(inputs, key=lambda item: item.doi))
     dois = [item.doi for item in inputs]
     if len(dois) != len(set(dois)):
@@ -205,9 +221,12 @@ def run_screening(path: Path, inputs: Sequence[screening.ScreeningInput], provid
     implementation = {"runner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                       "screening_sha256": hashlib.sha256(Path(screening.__file__).read_bytes()).hexdigest()}
     snapshot = {"inputs": [i.model_dump(mode="json", by_alias=True) for i in inputs],
-                "prompt": screening.PROMPT, "schema": screening.ScreeningResponse.model_json_schema(),
-                "contract_version": screening.CONTRACT_VERSION, "implementation": implementation,
+                "prompt": prompt, "schema": response_model.model_json_schema(),
+                "contract_version": contract_version, "implementation": implementation,
                 "max_attempts": max_attempts, "provider": provider.snapshot(), "authorization": "offline_fixture_only"}
+    if contract_version == screening.CONTRACT_VERSION_V2:
+        snapshot.update(protocol_sha256=screening.PROTOCOL_SHA256_V2,
+                        input_schema=input_model.model_json_schema(by_alias=True))
     encoded = _json(snapshot)
     run_id = _hash(encoded)
     path = Path(path).resolve()

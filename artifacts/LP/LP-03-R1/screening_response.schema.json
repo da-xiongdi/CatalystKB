@@ -1,0 +1,428 @@
+{
+  "$defs": {
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "minimum": 1,
+          "title": "End",
+          "type": "integer"
+        },
+        "field": {
+          "enum": [
+            "Title",
+            "Abstract"
+          ],
+          "title": "Field",
+          "type": "string"
+        },
+        "identity": {
+          "$ref": "#/$defs/Identity"
+        },
+        "part_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Part Id",
+          "type": "string"
+        },
+        "quote": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Quote",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "part_id",
+        "identity",
+        "field",
+        "start",
+        "end",
+        "quote"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Finding_Literal__potential____no_apparent_value____uncertain____not_allowed___": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "missing_reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Missing Reason"
+        },
+        "value": {
+          "enum": [
+            "potential",
+            "no_apparent_value",
+            "uncertain",
+            "not_allowed"
+          ],
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "evidence",
+        "missing_reason"
+      ],
+      "title": "Finding[Literal['potential', 'no_apparent_value', 'uncertain', 'not_allowed']]",
+      "type": "object"
+    },
+    "Finding_Literal__present____absent____uncertain___": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "missing_reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Missing Reason"
+        },
+        "value": {
+          "enum": [
+            "present",
+            "absent",
+            "uncertain"
+          ],
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "evidence",
+        "missing_reason"
+      ],
+      "title": "Finding[Literal['present', 'absent', 'uncertain']]",
+      "type": "object"
+    },
+    "Finding_Literal__primary____co_primary____promoter____absent____uncertain____not_applicable___": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "missing_reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Missing Reason"
+        },
+        "value": {
+          "enum": [
+            "primary",
+            "co_primary",
+            "promoter",
+            "absent",
+            "uncertain",
+            "not_applicable"
+          ],
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "evidence",
+        "missing_reason"
+      ],
+      "title": "Finding[Literal['primary', 'co_primary', 'promoter', 'absent', 'uncertain', 'not_applicable']]",
+      "type": "object"
+    },
+    "Finding_Literal__relevant____irrelevant____uncertain___": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "missing_reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Missing Reason"
+        },
+        "value": {
+          "enum": [
+            "relevant",
+            "irrelevant",
+            "uncertain"
+          ],
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "evidence",
+        "missing_reason"
+      ],
+      "title": "Finding[Literal['relevant', 'irrelevant', 'uncertain']]",
+      "type": "object"
+    },
+    "Finding_Literal__thermal____electro____photo____hybrid____biological____other____uncertain____not_applicable___": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "missing_reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Missing Reason"
+        },
+        "value": {
+          "enum": [
+            "thermal",
+            "electro",
+            "photo",
+            "hybrid",
+            "biological",
+            "other",
+            "uncertain",
+            "not_applicable"
+          ],
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "evidence",
+        "missing_reason"
+      ],
+      "title": "Finding[Literal['thermal', 'electro', 'photo', 'hybrid', 'biological', 'other', 'uncertain', 'not_applicable']]",
+      "type": "object"
+    },
+    "Identity": {
+      "additionalProperties": false,
+      "properties": {
+        "doi": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Doi",
+          "type": "string"
+        },
+        "input_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Input Sha256",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceRow"
+        }
+      },
+      "required": [
+        "doi",
+        "source",
+        "input_sha256"
+      ],
+      "title": "Identity",
+      "type": "object"
+    },
+    "SourceRow": {
+      "additionalProperties": false,
+      "properties": {
+        "batch_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Batch Sha256",
+          "type": "string"
+        },
+        "row_number": {
+          "minimum": 1,
+          "title": "Row Number",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "batch_sha256",
+        "row_number"
+      ],
+      "title": "SourceRow",
+      "type": "object"
+    },
+    "StudyPartV2": {
+      "additionalProperties": false,
+      "properties": {
+        "copper": {
+          "$ref": "#/$defs/Finding_Literal__primary____co_primary____promoter____absent____uncertain____not_applicable___"
+        },
+        "description": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Description",
+          "type": "string"
+        },
+        "k2": {
+          "$ref": "#/$defs/Finding_Literal__potential____no_apparent_value____uncertain____not_allowed___"
+        },
+        "k3": {
+          "$ref": "#/$defs/Finding_Literal__potential____no_apparent_value____uncertain____not_allowed___"
+        },
+        "measured_data": {
+          "$ref": "#/$defs/Finding_Literal__present____absent____uncertain___"
+        },
+        "mode": {
+          "$ref": "#/$defs/Finding_Literal__thermal____electro____photo____hybrid____biological____other____uncertain____not_applicable___"
+        },
+        "part_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Part Id",
+          "type": "string"
+        },
+        "reaction": {
+          "$ref": "#/$defs/Finding_Literal__relevant____irrelevant____uncertain___"
+        },
+        "scope": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Scope",
+          "type": "array"
+        }
+      },
+      "required": [
+        "part_id",
+        "description",
+        "scope",
+        "reaction",
+        "mode",
+        "copper",
+        "measured_data",
+        "k2",
+        "k3"
+      ],
+      "title": "StudyPartV2",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "identity": {
+      "$ref": "#/$defs/Identity"
+    },
+    "mixed": {
+      "title": "Mixed",
+      "type": "boolean"
+    },
+    "parts": {
+      "items": {
+        "$ref": "#/$defs/StudyPartV2"
+      },
+      "title": "Parts",
+      "type": "array"
+    },
+    "reasons": {
+      "items": {
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Reasons",
+      "type": "array"
+    },
+    "scope_complete": {
+      "title": "Scope Complete",
+      "type": "boolean"
+    },
+    "suggested_status": {
+      "enum": [
+        "include",
+        "exclude",
+        "uncertain"
+      ],
+      "title": "Suggested Status",
+      "type": "string"
+    },
+    "uncertainties": {
+      "items": {
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "title": "Uncertainties",
+      "type": "array"
+    }
+  },
+  "required": [
+    "identity",
+    "mixed",
+    "scope_complete",
+    "parts",
+    "suggested_status",
+    "reasons",
+    "uncertainties"
+  ],
+  "title": "ScreeningResponseV2",
+  "type": "object"
+}

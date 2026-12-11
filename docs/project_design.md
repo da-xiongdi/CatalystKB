@@ -1,6 +1,6 @@
 # CatalystKB 项目总体设计
 
-版本 0.3 · 2026-11-30 · 将 V1.1 落入现有阶段与系统边界。 [设计输入](CatalystKB_多Agent开发与科研生产优化方案_V1.1.md) · [差异与决策](decision_log.md#v11-差异与落地决策)
+版本 0.3 · 2026-11-30 · 将 V1.1 落入现有阶段与系统边界。 [设计输入](references/CatalystKB_多Agent开发与科研生产优化方案_V1.1.md) · [差异与决策](decision_log.md#v11-差异与落地决策)
 
 ## 建设范围与科研场景
 
@@ -86,6 +86,6 @@ SQLite 采用事务、外键和单写入者，发布读取同一一致快照。�
 
 ## 设计输入
 
-- [CatalystKB 开发总体设计 V1.3](CatalystKB_Codex_开发总体设计_V1.3.md) 作为历史科研需求和架构输入。人工质量治理以本页与现行路线为准。
-- [Cat_AI 一区论文科研总体思路 v0.1](<一区论文科研总体思路 v0.1.md>) §2、4–7、9。
-- [Cat_AI 第二阶段科研实施总体计划 V1.0](Cat_AI_implementaion_plan_stage2_1126.md) §3–7、9。
+- [CatalystKB 开发总体设计 V1.3](references/CatalystKB_Codex_开发总体设计_V1.3.md) 作为历史科研需求和架构输入。人工质量治理以本页与现行路线为准。
+- [Cat_AI 一区论文科研总体思路 v0.1](<references/一区论文科研总体思路 v0.1.md>) §2、4–7、9。
+- [Cat_AI 第二阶段科研实施总体计划 V1.0](references/Cat_AI_implementaion_plan_stage2_1126.md) §3–7、9。

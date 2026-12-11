@@ -94,7 +94,7 @@ erDiagram
 | 未决身份、有证据的零与检测限 | 表名无法对回样品的原文值进入暂缓。`0` 按证据保存，`<0.1` 保存上界和限定符，空白格只据原文标记原因。 |
 | 跨版本证据复核与知识过滤 | 同一来源版本系列的 SI 读数修正后创建新观测修订。旧包保留旧值和来源位置，正式 K5 重放时校验闭包。严格盲测排除目标来源族及引用其目标结论的旁源知识。 |
 
-依据 [总体设计 §3、7](CatalystKB_Codex_开发总体设计_V1.3.md) 与 [第二阶段科研计划 §3–6](Cat_AI_implementaion_plan_stage2_1126.md)。
+依据 [总体设计 §3、7](references/CatalystKB_Codex_开发总体设计_V1.3.md) 与 [第二阶段科研计划 §3–6](references/Cat_AI_implementaion_plan_stage2_1126.md)。
 
 
 ### K0 合成关系子集

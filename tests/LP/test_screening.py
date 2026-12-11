@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import sqlite3
+from functools import partial
 from pathlib import Path
 
 import pytest
@@ -14,6 +15,9 @@ from catalystkb.literature_pool import BatchProvenance, ScopusIntake, k1_snapsho
 from catalystkb.screening import aggregate, freeze_doi, judge
 from catalystkb import screening
 from catalystkb.screening_run import MockProvider, replay_screening, run_screening
+
+freeze_doi = partial(freeze_doi, contract_version=screening.CONTRACT_VERSION)
+run_screening = partial(run_screening, contract_version=screening.CONTRACT_VERSION)
 
 
 @pytest.fixture

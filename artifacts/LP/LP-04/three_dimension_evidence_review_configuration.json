@@ -1,0 +1,52 @@
+{
+  "configuration_version": "lp04-3d-offline-remediation-1.2",
+  "contract": "lp-screening-2.0",
+  "freeze_date": "2026-12-08",
+  "git_baseline": "01e888c978e5d106008aca1069556bc001aea5f3",
+  "human_reference": {
+    "boundary_tags": [
+      "co_coproduction",
+      "co_pathway",
+      "target_rwgs",
+      "low_selectivity",
+      "theory",
+      "staged",
+      "mixed_feed",
+      "multi_system",
+      "copper_role",
+      "nonthermal",
+      "cu_promoter",
+      "non_copper",
+      "other_reaction",
+      "abstract_missing",
+      "registry_pending",
+      "review"
+    ],
+    "instructions_sha256": "fd19d84b4a07420c8c9a4e36724468808173325be9a798533915e278d3602ed4",
+    "version": "lp04-human-reference-2.4"
+  },
+  "prediction": {
+    "location_policy": "lp04-evidence-review-1.0",
+    "prompt_sha256": "33a36b0dccf5fa1ea4226f7ffcb0bc8a9af663a5475c5e548fd566efdbb4f898",
+    "protocol_sha256": "86f4eef411134fd164982eb494f2b9518a41ce7bcf967600969a6acdfc7f1226",
+    "requested_model": "gpt-6-luna",
+    "requested_reasoning_effort": "high",
+    "response_schema_canonical_sha256": "bb13fbc3f2714ff65695943b8ca9d86cf2b8ba35a930b93c326c9f64900456d9"
+  },
+  "previous_configuration_sha256": "906f2771c34f35f7b52d85ed56f08ea9abf84b0a66492ad385fbc6b3193b5044",
+  "python_version": "3.12.13",
+  "scope": "offline_submission",
+  "scoring_version": "lp04-three-dimension-score-1.0",
+  "source_sha256": {
+    "docs/literature_screening_protocol_v2.md": "86f4eef411134fd164982eb494f2b9518a41ce7bcf967600969a6acdfc7f1226",
+    "src/catalystkb/lp04_blind_v2.py": "232b9138c34b43b528dc063183d39178b97431eebf9af2b908e25270a8870f78",
+    "src/catalystkb/lp04_evaluation.py": "a91967e3523baef89895cb52b02b94d41891f84e8146be8ac64b1578e0bd4d69",
+    "src/catalystkb/lp04_evidence_review.py": "b998cadd459dc10c4d3ffedf42d741fa1aac3ce7307378664978443bdad5c39b",
+    "src/catalystkb/lp04_location_review.py": "6352001a30f8455b9d7de3a2c40ccac08a0be140d7c9e56e25e3353b8118fe3f",
+    "src/catalystkb/lp04_predict_v2.py": "5a1bbb47298decbfd1179ab3aed3b3aaa9070591560d62c59c83df1dc19acddb",
+    "src/catalystkb/lp04_round_v2.py": "3107f91411bc341562723a5e011717e76902dd4ac381decea770beb54e6e76d1",
+    "src/catalystkb/lp04_sampling_v2.py": "8c34de1053118ccfdd2b02bfeec467de177cad521e5ff15cf21da9d053a4cbcf",
+    "src/catalystkb/screening.py": "2a9e3c955e81e7081a361e896ac2bc2950be6e8e5283f652e05fff27823d39f6"
+  },
+  "uv_lock_sha256": "8972dc11faab251e3f00c2db09f384df656c691c799de7922fca5fc68730a0d2"
+}

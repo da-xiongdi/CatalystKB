@@ -1,6 +1,14 @@
 schema_version: "0.1"
-as_of: "2026-12-07"
-phase: K5
+as_of: "2026-12-14"
+phase: LP
+literature_program:
+  stage_1:
+    status: done
+    acceptance_evidence: docs/decision_log.md#第一阶段正式验收与归档授权
+    report: artifacts/LP/stage1_closeout.md
+  stage_2:
+    status: pending_planning
+    authorization: pending
 planning_handoff:
   status: done
   evidence: docs/decision_log.md#k0-执行授权
@@ -713,13 +721,17 @@ tasks:
     role: "筛选运行与对账审核"
     depends_on: ["LP-04"]
     required_gate: LP_SCREENING_QUALITY
-    authorization: pending
-    authorization_evidence: null
-    status: doing
-    planned_evidence: artifacts/LP/LP-05/screening_run.md
+    authorization: approved
+    authorization_evidence: docs/decision_log.md#第一阶段收口执行授权
+    status: done
+    planned_evidence: artifacts/LP/LP-05/closeout.md
     observed_evidence:
       - artifacts/LP/LP-05/dispatch_offline_validation.md#已筛记录复用与新筛选范围
       - artifacts/LP/LP-05/screening_run.md
+      - artifacts/LP/LP-05/closeout.md
+      - artifacts/LP/LP-06/independent_review.md
+    closure_receipt_sha256: "02bbe1112572a5e67d3c2ebc6882f0bd0b1b8d76f2b9237a750211a7a177b7b7"
+    submission_result: "2,175 个唯一 DOI、2,178 个原始来源引用、39 条已有人工复核。纳入 1,626、排除 511，未决 38 隔离延期；原始和有效处置相同。218 个封存批次独立复算通过。"
     screening_scope:
       status: verified_locally
       decision_evidence: docs/decision_log.md#lp-05-已筛记录复用
@@ -740,17 +752,23 @@ tasks:
         audit_receipt_sha256: "ee586c86a6c46e16933761265e08b6bb8b0c6a0d1b49b3d41aca474d35787fe3"
         verification: "2026-12-14，本轮四席接续后 50 批全部封存。500 个 DOI 和冻结版本逐一对账，无漏项或重复终态。纳入 373、排除 110、待确认 11、技术失败 6。511 次启动中有 510 条完成事件，494 条通过校验。4 篇技术失败与原单席中断期间 CLI 异常退出有关，另 2 篇因重复指纹错误隔离。运行与审计重放结果一致，16 项定向回归通过。"
       technical_failure_followup:
-        status: deferred_until_routine_screening_complete
-        decision_evidence: docs/decision_log.md#lp-05-技术失败统一重试
+        status: deferred_by_user
+        decision_evidence: docs/decision_log.md#第一阶段正式验收与归档授权
+        prior_decision_evidence: docs/decision_log.md#lp-05-技术失败统一重试
         first_500_scope: .catalystkb/lp05/first-500-v3-1-r1/technical-failure-followup-scope.json
         first_500_scope_sha256: "02649df62bd0e53dcfcb249c4d388b7120387d3b7b348c9193e3f560b087a2cd"
-        result: "2026-12-14 用户决定先完成常规筛选，之后按 DOI 和冻结题录版本汇总仍为技术失败的条目并统一重试。首批 6 篇范围已核对并可逐字节重放，原处置与尝试账留档，真实重试启动 0。"
+        result: "8 篇技术失败保留原处置和尝试账，与 29 篇待确认及 1 篇题录冲突一并延期、独立隔离。首批 6 篇的旧回执留档，收口重试启动 0。"
       remaining_1224:
-        status: frozen_run_instructions_delivered
+        status: completed_replayed
         instructions: docs/plans/LP_05_remaining_execution.md
         execution_plan: .catalystkb/lp05/remaining-1224-v3-1/execution-plan.json
         execution_plan_sha256: "e746a5216b589e3e6a87b3ee8e729b29274c4ee2f8fa7ab29974ecf322c3261c"
-        verification: "首批 500 篇、已有 450 篇与 1 篇题录冲突均排除，剩余 1,224 个题录版本组成 123 批。复用四席入口和 V3.1 两次尝试政策，常规筛选结束后的统一重试只处理最终技术失败。16 项回归和四席合成接续通过，实际启动为 0。"
+        verification: "独立于首批 500 篇、已有 450 篇和 1 篇题录冲突。123 批已封存并重放，1,224 个 DOI 为纳入 917、排除 291、待确认 15、技术失败 1。1,241 次已完成尝试按原运行账保留。"
+    merged_acceptance_preparation:
+      status: in_review
+      report: artifacts/LP/LP-05/full_pool_acceptance_preparation.md
+      index_sha256: "82d9525860fe64f0487131c8566e4931a3d5c44f56a9be17bf584875a561ae24"
+      result: "2026-12-14 合并覆盖 2,175 个 DOI。原始处置为纳入 1,626、排除 511、待确认 29、技术失败 8、题录冲突 1。原合并独立核对和准备报告留档。"
     dispatch_preparation:
       status: in_review
       authorization_evidence: docs/decision_log.md#生产批次调度与用量优化离线落实
@@ -759,30 +777,43 @@ tasks:
       independent_review: artifacts/LP/LP-05/dispatch_offline_independent_review.md
       result: "程序化批次投递、只读进度、限额停投和断点恢复已离线落实。9 项定向测试、243 项全量离线测试、独立复验与原 V3.1 全池重放通过。真实请求为 0。V3.1 质量门禁已验收，LP-05 实际执行仍待单独授权。"
     acceptance_criteria: "2,175 个 DOI 全部有处置状态。复用记录与本次新投递逐 DOI 互斥，既有运行和人工复核可回查。有效结果结构、证据及原因完整，待确认和失败单列，回执带运行、版本及对账证据。"
-    acceptance_result: null
+    acceptance_evidence: docs/decision_log.md#第一阶段正式验收与归档授权
+    acceptance_result: "2026-12-14 用户限定验收 2,175 个 DOI 的对账、39 条既有复核归集及原始和有效处置。8 篇技术失败、29 篇待确认和 1 篇题录冲突保持延期隔离。"
   - id: LP-06
     stage: LP
     title: "独立复核与文献池快照冻结"
     role: "独立复核、版本集成与用户验收"
     depends_on: ["LP-05"]
     required_gate: LP_SCREENING_QUALITY
-    authorization: pending
-    authorization_evidence: null
-    status: planned
+    authorization: approved
+    authorization_evidence: docs/decision_log.md#第一阶段收口执行授权
+    status: done
     planned_evidence: artifacts/LP/LP-06/snapshot_acceptance.md
-    observed_evidence: []
+    observed_evidence:
+      - artifacts/LP/LP-06/snapshot_acceptance.md
+      - artifacts/LP/LP-06/independent_review.md
+      - artifacts/LP/pool_v1.0_statistics.md
+    snapshot_version: "1.0"
+    snapshot_manifest_sha256: "22ba62015d0d016522df695b1c8350eacaef3573f948f1d6f1252148a6e29023"
+    submission_result: "现有登记库已冻结 V1.0。同输入隔离重建、正式库同版重放、只读独立审核通过。纳入 1,626，K2 1,329，K3 1,384，交集 1,144，综述 K2 为零。"
     acceptance_criteria: "完成独立复核及修订留痕；获准相关池、K2/K3 视图和未决隔离清单可按指纹重放，综述不得进入 K2。"
-    acceptance_result: null
+    acceptance_evidence: docs/decision_log.md#第一阶段正式验收与归档授权
+    acceptance_result: "2026-12-14 用户限定验收现有本地总文献池 V1.0、1,626 篇纳入文献、候选与隔离视图及独立复验。冻结成员和版本指纹沿用送验值。"
   - id: LP-07
     stage: LP
     title: "文献池工作台集成"
     role: "工作台集成与用户验收"
     depends_on: ["LP-02", "LP-06"]
     required_gate: LP_PROTOCOL
-    authorization: pending
-    authorization_evidence: null
-    status: planned
+    authorization: approved
+    authorization_evidence: docs/decision_log.md#第一阶段收口执行授权
+    status: done
     planned_evidence: artifacts/LP/LP-07/workbench_acceptance.md
-    observed_evidence: []
+    observed_evidence:
+      - artifacts/LP/LP-07/workbench_acceptance.md
+      - artifacts/LP/LP-06/independent_review.md
+      - artifacts/LP/stage1_closeout.md
+    submission_result: "CatalystKB 本地 CLI 接入并与 V1.0 逐条对账。检索、原始和有效处置、候选及隔离、复核、版本切换和只读验证通过。全量离线 259 项通过。"
     acceptance_criteria: "获准工作台上通过同版统计对账、DOI/标题查询、状态与资格筛选、复核入口、权限及快照版本切换。LP-02 后另获授权可先做基础展示，最终验收需 LP-06 快照。"
-    acceptance_result: null
+    acceptance_evidence: docs/decision_log.md#第一阶段正式验收与归档授权
+    acceptance_result: "2026-12-14 用户限定验收本地 CatalystKB literature 工作台及同版联调。主控完成同版复验，独立审核完成最终只读确认。历史版本切换证据来自隔离副本。"

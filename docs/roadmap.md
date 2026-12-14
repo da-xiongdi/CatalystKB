@@ -25,9 +25,11 @@ flowchart LR
 
 ## 文献池建设专项
 
-LP 是 K1 上游来源治理专项。Scopus 题录经过 DOI、类型、相关性与版本治理后，可按 DOI 对接 K1 已获准资产。K2 消费相关研究论文中的适用实测内容，K3 可消化相关研究论文与综述中的条件化知识。默认采用三维 `lp-screening-2.0`，三个硬性维度涵盖研究对象、热催化和 Cu 主要或共同主要活性组分。四维 `lp-screening-1.0` 用于历史重放。科研记录继续按各自 K4 核验、K5 发布、M4 正式准入及 Cat_AI 用途许可处理。 [文献池处理协议](literature_pool_protocol.md) · [三维筛选协议](literature_screening_protocol_v2.md) · [三维决策](decision_log.md#lp-三维科研筛选决策)
+LP 是 K1 上游来源治理专项。Scopus 题录经过 DOI、类型、相关性与版本治理后，可按 DOI 对接 K1 已获准资产。K2 候选限适用实测内容的相关研究论文，K3 候选可来自相关研究论文和综述。本轮文献池冻结绑定验收的三维 `lp-screening-3.1`。V2 默认入口及四维历史运行环境按原配置保留。科研数据与条件化知识按 K4 核验、K5 发布、M4 正式准入及 Cat_AI 用途许可分别管理。 [文献池处理协议](literature_pool_protocol.md) · [V3.1 冻结协议](literature_screening_protocol_v3_1.md) · [三维决策](decision_log.md#lp-三维科研筛选决策)
 
-`LP-01 协议 → LP-02 导入 → LP-03 筛选能力 → LP-03-R1 三维适配 → LP-04 独立评价 → LP-05 全量筛选 → LP-06 复核冻结`。LP-07 在 LP-02 后可获准进行基础展示，以 LP-06 快照验收。LP-01 至 LP-03-R1 已验收。LP-04 已完成 V2 全池预测、V3.0 首批试跑，以及 V3.1 原首批 10 条复跑、重放和独立复核。V3.1 余下 440 条待执行授权，正式评分待同口径独立参考封存。LP-05 至 LP-07 待授权。 [三维适配验收](decision_log.md#lp-03-r1-用户条件验收与默认版本调整) · [V3.1 首批复跑](../artifacts/LP/LP-04/evaluation/v3_1_prediction_probability_001.md) · [实施计划与工作台任务视图](plans/LP_implementation_plan.md)
+`LP-01 协议 → LP-02 导入 → LP-03 与 LP-03-R1 筛选能力 → LP-04 独立评价 → LP-05 全量筛选收口 → LP-06 复核冻结 → LP-07 工作台验收`。2026-12-14，用户限定验收 LP-05 至 LP-07，CatalystKB 第一阶段正式完成。V1.0 保留 2,175 个 DOI 的筛选账和 1,626 篇纳入文献，38 篇延期文献持续隔离。 [V3.1 质量门禁](decision_log.md#lp-04-v31-质量门禁验收) · [第一阶段正式收口报告](../artifacts/LP/stage1_closeout.md)
+
+第二阶段待规划、待授权。实验论文专项筛选、全文处理和 K2/K3 规模化生产的子池、资产许可与生产质量策略分别随正式计划评审。 [任务台账](tasks.yaml)
 
 ## 数据与评价门禁
 

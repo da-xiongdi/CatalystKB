@@ -56,6 +56,29 @@ def _literature_commands(sub):
     doi.add_argument('doi')
     doi.add_argument('--batch', help='Limit lookup to a particular batch SHA-256')
     doi.add_argument('--details', action='store_true', help='Include locally held original field values')
+    freeze = commands.add_parser('pool-freeze', help='Preview or apply a verified local literature pool snapshot')
+    freeze.add_argument('receipt', type=Path)
+    freeze.add_argument('--sha256', required=True, help='Expected SHA-256 of the LP-05 closeout receipt')
+    freeze.add_argument('--version', default='1.0')
+    freeze.add_argument('--apply', action='store_true', help='Install in the existing local registry')
+    commands.add_parser('pool-versions', help='List frozen literature pool versions')
+    overview = commands.add_parser('pool-overview', help='Read a frozen pool version and its statistics')
+    overview.add_argument('--version', default='1.0')
+    query = commands.add_parser('pool-query', help='Query locally held records from a frozen pool version')
+    query.add_argument('--version', default='1.0')
+    query.add_argument('--doi')
+    query.add_argument('--title', help='Case-insensitive title substring')
+    query.add_argument('--year', type=int)
+    query.add_argument('--document-type', choices=('Article', 'Review'))
+    statuses = ('include', 'exclude', 'uncertain', 'failed', 'registry_pending')
+    query.add_argument('--original-status', choices=statuses)
+    query.add_argument('--effective-status', choices=statuses)
+    query.add_argument('--k2', action='store_true', help='Require K2 candidate status')
+    query.add_argument('--k3', action='store_true', help='Require K3 candidate status')
+    query.add_argument('--unresolved', action='store_true', help='Require an unresolved document')
+    query.add_argument('--reviewed', action='store_true', help='Require a linked human review')
+    query.add_argument('--limit', type=int, default=50)
+    query.add_argument('--offset', type=int, default=0)
 
 
 def _configured_source(path):
@@ -90,6 +113,24 @@ def _literature(args):
         raise ValueError('literature state directory must be project-owned')
     registry = LiteratureRegistry(private / 'literature')
     config = private / 'zotero.json'
+    if command == 'pool-freeze':
+        from catalystkb.lp_pool_snapshot import freeze
+
+        return freeze(registry, args.receipt, version=args.version, expected_sha256=args.sha256, apply=args.apply)
+    if command.startswith('pool-'):
+        from catalystkb.lp_pool_workbench import PoolWorkbench
+
+        workbench = PoolWorkbench(registry)
+        if command == 'pool-versions':
+            return workbench.versions()
+        if command == 'pool-overview':
+            return workbench.overview(args.version)
+        return workbench.query(
+            args.version, doi=args.doi, title=args.title, year=args.year, document_type=args.document_type,
+            original_status=args.original_status, effective_status=args.effective_status,
+            k2_only=args.k2, k3_only=args.k3, unresolved=args.unresolved, review_only=args.reviewed,
+            limit=args.limit, offset=args.offset,
+        )
     if command.startswith('scopus-'):
         from catalystkb.literature_pool import BatchProvenance, ScopusIntake
 

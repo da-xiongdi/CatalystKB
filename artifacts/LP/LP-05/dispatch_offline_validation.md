@@ -1,5 +1,18 @@
 # 生产批次调度离线验证
 
+## 已筛记录复用与新筛选范围
+
+2026-12-11 · 按用户要求，LP-05 复用 LP-04 已通过验收的 V3.1 运行记录。按 LP-02 的原 Scopus 批次逐 DOI 冻结当前题录指纹，核对 450 个既有 V3.1 DOI 的指纹全部一致。新投递名单以其余未筛且题录身份明确的 DOI 生成。
+
+| 全池对账类别 | DOI 数 | 处置 |
+| --- | ---: | --- |
+| 已有 V3.1 运行记录 | 450 | 沿用原运行的 336 纳入、110 排除、3 待确认、1 技术失败。39 篇人工复核意见单独关联，原运行处置可回查。 |
+| 新筛选清单 | 1,724 | 题录版本已绑定，待 LP-05 取得执行授权后投递。 |
+| 题录冲突 | 1 | `10.1039/b105235g` 沿用 `METADATA_CONFLICT` 待确认，先核实题录版本。 |
+| 合计 | 2,175 | 三组互斥并覆盖原批次全部 DOI。 |
+
+本地清单 `.catalystkb/lp05/v3_1_screening_scope.json` 的 SHA-256 为 `ec3e79025857668b61d2398b21198f6f2d2bf15cb5a88270405fe9793aebd124`。执行 `uv run --offline --locked --no-sync python .catalystkb/lp05/prepare_scope.py` 可逐字节复建。输入绑定 LP-02 批次、V3.1 冻结计划和全池回执以及人工复核回执。登记库前后 SHA-256 均为 `56f5a566816087a7fc7510248a2ded831a9714578bda6e0474852887cf24f60f`。使用 `D:/work/CatalystKB/.venv/Scripts/python.exe`（Python 3.12.13）及现有 `uv.lock`，SHA-256 `8972dc11faab251e3f00c2db09f384df656c691c799de7922fca5fc68730a0d2`。本次真实投递、API 调用均为 0。 [复用决定](../../../docs/decision_log.md#lp-05-已筛记录复用) · [原题录冲突记录](../LP-02/intake_verification.md#对账)
+
 2026-12-10 · LP-05 的离线准备。实现 `catalystkb.screening_dispatch.dispatch_batches` 及独立的只读进度命令。两个调度接口的输入由未来生产适配器绑定到获准批次执行与本地批库核验。LP-04 评分如前执行，LP-05 的实际执行许可保持待批准。 [生产用量方案](../../../docs/plans/production_token_efficiency.md) · [任务台账](../../../docs/tasks.yaml)
 
 | 验证对象 | 结果 |

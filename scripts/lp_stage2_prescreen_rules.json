@@ -1,0 +1,63 @@
+﻿{
+  "version": "lp-stage2-prescreen-rules-1.0",
+  "scope": "Accepted CatalystKB V1.0 included Article members. Match normalized title, usable abstract, and registered keyword fields separately. Counts are by DOI; theory methods can overlap.",
+  "decision_policy": [
+    "A missing or placeholder abstract and recorded blockers require temporary retention.",
+    "Positive original-experiment wording plus a performance keyword supports clear retention at the metadata level.",
+    "Theory accompanied by an experiment, performance, or positive existing original-experiment signal is retained.",
+    "Explicit secondary-data attribution with no conflicting cues, or computational study wording in the title plus computational action in the abstract with no conflicting cues, supports preliminary exclusion.",
+    "A theory hit without experiment or performance keywords and without grounds for exclusion or protective evidence is a priority candidate.",
+    "Otherwise retain temporarily. K2 and K3 are preserved for comparison and do not control the decision.",
+    "A documented human irrelevant review or user-confirmed exclusion is recorded as a separate stage-specific production block."
+  ],
+  "theory": {
+    "dft": ["\\b(?:dft|density[- ]functional[- ]theor(?:y|ies))\\b"],
+    "first_principles_ab_initio": ["\\b(?:first[- ]principles?|ab[- ]initio)\\b"],
+    "molecular_dynamics": ["\\b(?:molecular[- ]dynamics|aimd|md[- ](?:simulation|trajector|calculation)\\w*)\\b"],
+    "microkinetics": ["\\bmicro[- ]?kinetic\\w*\\b", "\\bdegree[- ]of[- ]rate[- ]control\\b"],
+    "monte_carlo": ["\\b(?:monte[- ]carlo|k[- ]?mc|gcmc|mc[- ]simulations?)\\b"],
+    "process_simulation": ["\\b(?:(?:process|reactor|numerical|cfd)[- ](?:dynamic[- ])?simulat\\w*|aspen[- ](?:plus|hysys)|comsol|computational fluid dynamics|kinetic reactor model\\w*)\\b"],
+    "other_computation": ["\\b(?:theoretical|computational|atomistic|quantum[- ]chemical)[- ](?:stud(?:y|ies)|analys(?:is|es)|calculat\\w*|investigat\\w*|simulat\\w*)\\b", "\\b(?:nudged[- ]elastic[- ]band|neb|molecular[- ]orbital(?:s| theory)?)\\b"]
+  },
+  "keywords": {
+    "experimental": [
+      "\\b(?:experiments?|experimental(?:ly)?|measur(?:ed|ements?)|synthesi[sz](?:ed|ing)|prepared|characteri[sz](?:ed|ation))\\b",
+      "\\b(?:xrd|xps|hr[- ]?tem|tem|stem|sem|bet|(?:[hoa]2[- ])?tpr|tpd|drifts|ftir|xas|xanes|exafs|raman|tga|operando)\\b",
+      "\\bin[- ]situ\\b",
+      "\\b(?:co[- ]?precipitation|incipient[- ]wetness[- ]impregnation|flame[- ]spray[- ]pyrolysis|catalytic[- ]tests?|reaction[- ]tests?)\\b"
+    ],
+    "performance": [
+      "\\b(?:catalytic[- ](?:activit(?:y|ies)|performance|stability|reactivity)|(?:co2|carbon[- ]dioxide)[- ]conversion|conversion[- ]of[- ](?:co2|carbon[- ]dioxide))\\b",
+      "\\b(?:methanol|meoh|ch3oh)[- ](?:selectivit\\w*|yield\\w*|productivit\\w*|(?:production|formation)[- ]rates?)\\b",
+      "\\b(?:selectivit\\w*|yield\\w*|productivit\\w*)[- ](?:of|to|toward(?:s)?)[- ](?:methanol|meoh|ch3oh)\\b",
+      "\\b(?:space[- ]time[- ](?:yield\\w*|productivit\\w*)|reaction[- ]rates?|turnover[- ]frequenc\\w*|time[- ]on[- ]stream|sty|tof)\\b"
+    ]
+  },
+  "evidence": {
+    "original_experiment": [
+      "\\b(?:we (?:have |also )?(?:prepared|synthesi[sz]ed|tested|measured|characteri[sz]ed))\\b",
+      "\\b(?:catalysts?|samples?|materials?) (?:was|were) (?:successfully )?(?:prepared|synthesi[sz]ed|tested|characteri[sz]ed)\\b",
+      "\\b(?:catalytic performance|catalytic activity|(?:co2|carbon dioxide) conversion|methanol selectivity) (?:was|were) (?:experimentally )?(?:measured|tested|evaluated|determined)\\b",
+      "\\b(?:we |in this work,? we )(?:performed|conducted) (?:catalytic |kinetic |hydrogenation )?(?:tests?|experiments?)\\b"
+    ],
+    "computation_scope": [
+      "\\b(?:dft|density[- ]functional[- ]theory|computational|theoretical|first[- ]principles?|ab[- ]initio)[- ](?:based[- ])?(?:stud(?:y|ies)|investigat\\w*|calculat\\w*|analys(?:is|es))\\b",
+      "\\b(?:a|an) (?:micro[- ]?kinetic|molecular[- ]dynamics|monte[- ]carlo|numerical|process|reactor)[- ](?:model\\w*|simulat\\w*|stud(?:y|ies))\\b",
+      "\\bfrom first[- ]principles\\b"
+    ],
+    "computational_action": [
+      "\\b(?:dft|density[- ]functional[- ]theory|first[- ]principles?|ab[- ]initio|theoretical|quantum[- ]chemical|molecular[- ]dynamics|monte[- ]carlo|micro[- ]?kinetic|numerical|process|reactor)[- ](?:calculations?|simulations?|models?|model(?:l?ing)) (?:was|were|are|is) (?:performed|employed|used|developed|constructed|conducted|applied|carried out)\\b",
+      "\\b(?:we (?:use|used|perform|performed|conduct|conducted|employ|employed|present|develop|developed|apply|applied)|using|by means of) (?:a |an |the |periodic )?(?:dft|density[- ]functional[- ]theory|first[- ]principles?|ab[- ]initio|molecular[- ]dynamics|monte[- ]carlo|micro[- ]?kinetic|process simulation|reactor simulation)\\b",
+      "\\b(?:calculated|computed|simulated|modeled|modelled) (?:with|using|by) (?:dft|density[- ]functional[- ]theory|first[- ]principles?|ab[- ]initio|molecular[- ]dynamics|monte[- ]carlo|aspen[- ](?:plus|hysys))\\b"
+    ],
+    "secondary_attribution": [
+      "\\b(?:all|only) (?:the )?data (?:used |analy[sz]ed )?(?:are|were|was) (?:collected|extracted|compiled|obtained|taken) from (?:the )?(?:literature|previously published (?:papers|studies|reports|data))\\b",
+      "\\b(?:this (?:study|work)|we) (?:exclusively |solely )?(?:reanalys\\w*|reanalyz\\w*|performed a meta[- ]analysis of) (?:the )?(?:previously )?(?:published|literature) data\\b",
+      "\\b(?:this (?:study|work)|we) (?:(?:exclusively |solely )(?:used|uses|analy[sz]ed|analy[sz]es) |(?:used|uses|analy[sz]ed|analy[sz]es) only )(?:secondary|previously published|literature) data\\b"
+    ],
+    "historical_original": [
+      "\\b(?:authors?|article|paper|study) (?:directly )?(?:reports?|presents?|contains?) (?:its own |original |primary |new )?(?:experimental (?:data|results|measurements)|catalytic performance measurements)\\b",
+      "(?:作者|本文|文章|研究)(?:自行|实际|直接)?(?:进行了|开展了|报告了|提供了|给出了)(?:原创|实际|实测|催化)?(?:实验|实测|催化性能数据)"
+    ]
+  }
+}

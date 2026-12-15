@@ -1,5 +1,5 @@
 schema_version: "0.1"
-as_of: "2026-12-14"
+as_of: "2026-12-15"
 phase: LP
 literature_program:
   stage_1:
@@ -7,8 +7,11 @@ literature_program:
     acceptance_evidence: docs/decision_log.md#第一阶段正式验收与归档授权
     report: artifacts/LP/stage1_closeout.md
   stage_2:
-    status: pending_planning
-    authorization: pending
+    status: in_review
+    authorization: approved_priority_pool_freeze_and_local_asset_audit
+    authorization_evidence: docs/decision_log.md#首批重点科研生产候选池-v10-冻结授权
+    plan: docs/plans/LP_stage2_prescreen.md
+    report: artifacts/LP/LP2-01/priority_pool_acceptance.md
 planning_handoff:
   status: done
   evidence: docs/decision_log.md#k0-执行授权
@@ -817,3 +820,57 @@ tasks:
     acceptance_criteria: "获准工作台上通过同版统计对账、DOI/标题查询、状态与资格筛选、复核入口、权限及快照版本切换。LP-02 后另获授权可先做基础展示，最终验收需 LP-06 快照。"
     acceptance_evidence: docs/decision_log.md#第一阶段正式验收与归档授权
     acceptance_result: "2026-12-14 用户限定验收本地 CatalystKB literature 工作台及同版联调。主控完成同版复验，独立审核完成最终只读确认。历史版本切换证据来自隔离副本。"
+  - id: LP2-01
+    stage: "LP stage 2"
+    title: "催化性能实验论文专项离线初筛"
+    role: "Sol High 主控与只读复算，Luna High 实施"
+    depends_on: ["LP-06"]
+    authorization: approved_offline_prescreen_closeout_and_priority_pool_freeze
+    authorization_evidence: docs/decision_log.md#首批重点科研生产候选池-v10-冻结授权
+    status: done
+    planned_evidence: artifacts/LP/LP2-01/prescreen_report.md
+    observed_evidence:
+      - artifacts/LP/LP2-01/prescreen_report.md
+      - artifacts/LP/LP2-01/verification.md
+      - scripts/lp_stage2_prescreen.py
+      - scripts/lp_stage2_prescreen_rules.json
+      - .catalystkb/lp-stage2/lp_stage2_prescreen_rows.csv
+      - .catalystkb/lp-stage2/lp_stage2_prescreen_summary.json
+      - .catalystkb/lp-stage2/typical_examples.json
+      - artifacts/LP/LP2-01/priority_pool_acceptance.md
+      - artifacts/LP/LP2-01/priority_pool_independent_review.md
+      - .catalystkb/lp-stage2/priority-pool-v1.0/manifest.json
+      - .catalystkb/lp-stage2/priority-pool-v1.0/members.csv
+      - .catalystkb/lp-stage2/priority-pool-v1.0/rules.json
+      - .catalystkb/lp-stage2/priority-assets-20261215/summary_private.json
+      - .catalystkb/lp-stage2/priority-assets-20261215/missing_assets.csv
+    snapshot_version: "1.0"
+    rules_version: lp-stage2-prescreen-rules-1.0
+    submission_result: "1,556 篇逐 DOI 对账。初排 2、候选 40、明确保留 232、暂留 1,282；另有专项生产阻断 4，与初排无重叠。三份产物同版字节重放一致，18 项定向探针及 259 项回归通过。正式登记库运行前后字节一致。"
+    acceptance_criteria: "正式登记库 V1.0 的 1,556 篇研究论文逐 DOI 对账。提交可重放脚本、规则、私有逐篇结果及典型样例、汇总与混合研究误排核验。保留既有人工排除意见的专项生产阻断。"
+    acceptance_evidence: docs/decision_log.md#首批重点科研生产候选池-v10-冻结授权
+    acceptance_result: "2026-12-15 按用户指令正式收口 LP2-01。首批重点科研生产候选池 V1.0 冻结 79 篇，P1/P2/P3 为 23/44/12，全部沿用原 K2 potential。"
+    asset_audit_result: "本地 Zotero 可用正文 1 篇（P2），缺正文 78 篇，可用补充材料 0 篇，缺补充材料 79 篇。78 篇无匹配 Zotero 条目。"
+    next_decision: "提交候选池冻结与全文资产核查供验收。资产获取、全文处理及 K2/K3 生产待另行授权。"
+  - id: LP2-02
+    stage: "LP stage 2"
+    title: "文献批量自动下载技术路线评估与核心链路验证"
+    issue: https://github.com/da-xiongdi/CatalystKB/issues/1
+    role: "Sol High 主控，Luna High 执行，Luna High 独立审核"
+    depends_on: ["LP2-01"]
+    authorization: approved_core_validation_within_publisher_license
+    authorization_evidence: docs/decision_log.md#文献批量自动下载核心链路验证授权
+    status: in_review
+    planned_evidence: docs/reviews/LP2_02_literature_download_route.md
+    observed_evidence:
+      - docs/reviews/LP2_02_literature_download_route.md
+      - docs/reviews/LP2_02_handoff.md
+      - artifacts/LP/LP2-02/core_execution.md
+      - artifacts/LP/LP2-02/batch_probe_report.md
+      - artifacts/LP/LP2-02/independent_review.md
+      - artifacts/LP/LP2-02/zotero_connector_assessment.md
+    prior_review_result: "用户原则通过路线评审，调整本轮次序为 LiteratureDownloader 优先、标准 Playwright + Edge 备选。"
+    acceptance_criteria: "验证校外机构认证、非 OA 正式 PDF、异常暂停和续跑。已完成的单篇采用 LiteratureDownloader 路径；后续优先验证 Zotero Connector 本机正式 PDF，Edge 原生保存作为备选。保护前 30 篇，按原序处理第 31–40 篇并单列 SpringerLink 补测。送审实际证据、路线推荐、最小开发范围和独立审核。"
+    prior_submission_result: "2026-12-15 评审稿 v0.1 核查四个候选仓库、出版商文档和本地冻结输入。LiteratureDownloader 18 项离线测试及 SCIDownload 三项探针通过。原序第 31–40 篇为 10 个唯一 Elsevier DOI。"
+    submission_result: "2026-12-15 部分验证交接。第 31 篇自动保存 11 页正式 PDF 并独立复验，第 33 篇已打开官方查看器，恢复后因 HTML 另存为而停，未取得 PDF。批测、SpringerLink 和 Zotero Connector 的真实 PDF 均待验证。"
+    next_decision: "后续以 Zotero Connector 为主路线，从第 33 篇的已认证文章页验证本机正式 PDF 子附件，成功后用于余下批测。Edge 原生保存作为备选。正式功能开发待用户确认。"

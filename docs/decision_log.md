@@ -527,3 +527,33 @@ TITLE-ABS-KEY ( ( "CO2" OR "carbon dioxide" ) AND methanol AND ( Cu OR copper ) 
 ### 第一阶段正式验收与归档授权
 
 2026-12-14 · 用户批准 LP-05、LP-06、LP-07 通过限定范围验收，三项记为 `done`。正式确认现有总文献池 V1.0，沿用 2,175 个 DOI 筛选账、1,626 篇纳入文献及送验版本指纹。8 篇技术失败、29 篇待确认和 1 篇题录冲突继续隔离并延期。本次授权覆盖验收登记、归档及经许可审查的 GitHub 同步。逐文献题录、成员、复核和私有运行证据在本地留存。LP-07 复验限制、Agent 用量缺项与题录年份按证据备案。第二阶段待规划、待授权。 [第一阶段正式收口报告](../artifacts/LP/stage1_closeout.md) · [隐私与同步范围](../artifacts/LP/github_scope_review.md) · [任务台账](tasks.yaml)
+
+### 第二阶段催化性能实验论文专项初筛授权
+
+2026-12-14 · 用户授权对总文献池 V1.0 已纳入的 1,556 篇研究论文进行本地、程序化排除式初筛与统计。采用 Sol High 主控和 Luna High 实施席，逐篇判定由离线程序执行。授权覆盖题名、摘要、可用关键词、K2/K3 标签和既有筛选证据，正式登记库以只读方式访问。既有人工明确排除意见在本轮单独标记专项生产阻断。逐篇结果与典型样例留本地。专项正式冻结、第一阶段 38 篇延期记录、全文解析、逐篇模型请求、K2/K3 生产及远程同步均在本轮授权范围之外。 [实施安排](plans/LP_stage2_prescreen.md) · [任务台账](tasks.yaml)
+
+2026-12-14 · LP2-01 离线初筛结果提交审阅。初步排除 2 篇，40 篇列为优先候选；4 篇既有人工明确排除意见单列专项生产阻断。规则 `lp-stage2-prescreen-rules-1.0` 和正式 V1.0 输入均可重放。用户保留对规则调整及进一步筛选的决定权。 [初筛报告](../artifacts/LP/LP2-01/prescreen_report.md) · [只读复算](../artifacts/LP/LP2-01/verification.md)
+
+### 首批重点科研生产候选池 V1.0 冻结授权
+
+2026-12-15 · 用户要求正式收口 LP2-01，按已有逐篇初筛的摘要命中确定首批重点科研生产候选池 V1.0，并核查 79 篇在本地 Zotero 的正文和补充材料。成员同时命中实验、CO₂ 转化率、甲醇选择性及 STY、甲醇生成速率或甲醇生产率中的至少一项，既有人工作出的生产阻断优先。先取摘要命中原创实验措辞的 P1，再取其余命中 STY 的 P2，最后取其余由甲醇生成速率或生产率入选的 P3。按授权复算得到 79 篇，P1/P2/P3 为 23/44/12，全部沿用原 K2 `potential`。成员按总文献池版本及 DOI 关联。授权范围止于 LP2-01 收口、候选冻结及本地资产核查。 [验收材料](../artifacts/LP/LP2-01/priority_pool_acceptance.md) · [任务台账](tasks.yaml)
+
+### 文献批量自动下载调研送审
+
+2026-12-15 · 用户授权 GitHub Issue #1 的技术调研、可行性分析、路线推荐及必要的轻量验证。登记 `LP2-02` 并提交评审稿 v0.1，状态 `in_review`。报告建议 ScienceDirect 优先核实获准 API 和校外机构令牌，SpringerLink 在适用许可下验证原生 Edge 会话，人工下载与自动归档作为备选。原清单第 31–40 篇核对为 10 个唯一 Elsevier DOI。正式开发、真实订阅批次与生产接入分别待授权。 [技术路线评估](reviews/LP2_02_literature_download_route.md) · [GitHub Issue #1](https://github.com/da-xiongdi/CatalystKB/issues/1)
+
+### 文献批量自动下载核心链路验证授权
+
+2026-12-15 · 用户原则通过 LP2-02 技术路线评审并批准限定核心验证，优先用 LiteratureDownloader 复用已登录的 Edge，Playwright + Edge 保留备选。Elsevier API、机构令牌和 OAuth 暂停。真实验证按出版商许可，ScienceDirect 先做 1–2 篇确认有权访问的非 OA 单篇，成功后才使用原清单第 31–40 篇，SpringerLink 补测。主控为当前会话 Sol High，执行和独立审核分别请求 Luna High，浏览器测试串行。正式功能待验证报告复评后另行确认。 [任务台账](tasks.yaml) · [技术路线评估](reviews/LP2_02_literature_download_route.md)
+
+同日 · 对 ScienceDirect 浏览器自动下载许可的询问，用户答复「允许自动下载」。以该确认执行受限小样本验证，学校订阅合同与出版商书面答复未随附。真实出网仅使用获准浏览器和出版商页面，开跑前验明正式版本访问与机构会话，异常后的续跑依用户本机完成认证或验证的结果。
+
+### 文献批量自动下载部分验证交接
+
+2026-12-15 · 第 31 篇完成 ScienceDirect 非 OA 机构访问样本的自动保存，得到 11 页正式 PDF 并经独立复验。按冻结输入进入 31–40 批测，复用 31，32 按历史 Green OA 跳过，33 在官方查看器停住，后续条目未发起。经用户恢复执行，在相同查看器上检查到可用保存控件，实际对话框提出 HTML，程序未确认写入。用户补充文章页 Zotero Connector 的替代方式并要求先写入文档准备交接。完成本机端口和 translator 只读核查，待验证 Connector 能否保存本机正式 PDF。任务作为部分验证送审，正式功能开发及完整验收待用户确认。 [交接与重放](reviews/LP2_02_handoff.md) · [独立审核](../artifacts/LP/LP2-02/independent_review.md)
+
+同日 · 用户补充，第 33 篇恢复保存时出现 HTML，是打开 PDF 查看器到保存间隔太久所致。交接优先安排重新从获准文章页打开查看器，加载就绪后及时保存，记录打开、就绪和实际保存时间，并核对另存为格式与成品。该对照尚未执行，Zotero Connector 仍为对照路线。 [接力验证顺序](reviews/LP2_02_handoff.md#接力时先验证什么)
+
+### Zotero Connector 主下载路线
+
+2026-12-15 · 用户确定以 Zotero Connector 为后续主要下载手段。接力先从第 33 篇的已认证 ScienceDirect 文章页验证 Connector 能否在获准的本机集合中获取正式 PDF，核对本机附件、版本、DOI、题名和哈希。验证通过后用于余下批测。已通过第 31 篇验证的 Edge 原生保存作为备选，若使用则从文章页重新打开查看器并在加载就绪后及时保存。Connector 目前完成只读核查，真实正式 PDF 获取待验证。 [交接与验证顺序](reviews/LP2_02_handoff.md#接力时先验证什么) · [路线评估](reviews/LP2_02_literature_download_route.md)

@@ -1,0 +1,21 @@
+{
+  "version": "lp-stage2-priority-pool-rules-1.0",
+  "source": "lp-stage2-prescreen-rules-1.0",
+  "match_field": "abstract",
+  "required_hits": ["experimental", "co2_conversion", "methanol_selectivity"],
+  "any_required_hit": ["sty", "methanol_rate", "methanol_productivity"],
+  "exclude_if_production_blocked": true,
+  "performance_hit_patterns": {
+    "co2_conversion": "\\bconversion\\b",
+    "methanol_selectivity": "\\bselectivit\\w*\\b",
+    "sty": "^(?:sty$|space[- ]time[- ](?:yield|productivit)\\w*$)",
+    "methanol_rate": "\\b(?:production|formation)[- ]rates?\\b",
+    "methanol_productivity": "^(?!space[- ]time[- ]).*\\bproductivit\\w*\\b"
+  },
+  "priority_first_match": {
+    "P1": "original_experiment",
+    "P2": "sty",
+    "P3": "methanol_rate or methanol_productivity"
+  },
+  "expected_counts": {"P1": 23, "P2": 44, "P3": 12}
+}

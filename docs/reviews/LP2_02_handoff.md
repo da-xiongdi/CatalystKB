@@ -1,0 +1,48 @@
+# LP2-02 文献下载验证交接
+
+2026-12-15 21:08（UTC+8）· GitHub Issue #1 · 本轮做到核心验证和交接。 [路线评估](LP2_02_literature_download_route.md) · [任务台账](../tasks.yaml) · [执行授权](../decision_log.md#文献批量自动下载核心链路验证授权)
+
+**后续下载主路线采用 Zotero Connector。** 先在第 33 篇验证从已获机构权限的文章页保存本机正式 PDF，验证通过后用于余下批测。已跑通的 Edge 原生保存作为备选。 [路线调整记录](../decision_log.md#zotero-connector-主下载路线)
+
+## 当前断点
+
+ScienceDirect 单篇已跑通，十篇批测尚未通过。第 31 篇在用户打开已认证文章页后，由脚本自动完成 **View PDF → 原生保存 → 指定路径另存为**。独立审核复验了 11 页 PDF、首页 DOI 与题名、末尾参考文献和 SHA-256。第 33 篇已从现有 Edge 自动打开文章并进入同一机构会话的官方 PDF 查看器，加载期间保存控件处于禁用状态。长时间中断后，脚本确认仍在同一路径且保存已启用，实际弹出 HTML 另存为，探针在提交前停止。用户指出这是查看器打开太久才保存所致，若启用 Edge 备选路线，可用重新打开后及时保存来复验。第 33 篇未产生已验证 PDF。 [执行证据](../../artifacts/LP/LP2-02/core_execution.md) · [独立审核](../../artifacts/LP/LP2-02/independent_review.md)
+
+| 原 CSV 数据行 | 交接状态 |
+| --- | --- |
+| 31 | 单篇通过。批测复用该文件，未重新下载。 |
+| 32、34 | 本地 Scopus 历史记录为 Green OA，保留作独立判据。32 在本次批测已跳过，34 尚未运行。历史 Green OA 也可能对应作者稿，不能推断出版商正式版的许可。 |
+| 33 | 已自动导航、确认文章和机构全文标志、进入官方查看器。首轮在加载期间停住，用时 15.52 秒。长时间中断后恢复，单次保存打开 HTML 对话框，未提交。用户指出打开到保存的间隔过长。 |
+| 35–40 | 未发起。SpringerLink 也尚未开展真实补测。 |
+
+第 31 篇准备阶段由用户打开已登录文章页，操作用时未计时。随后实际下载阶段人工点击、重新登录和挑战均为 0。批测各条目的订阅与 OA 分母尚未确定，批量自动下载成功率与真实挑战恢复率均无有效估计。默认下载目录里试验前已盘点的 51 份 PDF 在复核时未发现大小或修改时点变化。第 31 篇保存在单独目录，前 30 条从未进入导航或下载队列。没有把监测目录的元数据比较当作逐个文件的哈希证明。
+
+## 保留文件与重放
+
+- 79 篇原顺序 [本地 CSV](../../.catalystkb/lp-stage2/priority-pool-v1.0/CatalystKB_first_batch_79.csv)，SHA-256 `e797f68762ea8a62c0639f13b7bcab1fd81886c9ea342c1b99f26c807087985e`。用原数据行号切 31–40，表头不计。单篇 PDF 仅保存在忽略目录 `.catalystkb/lp2-02-validation/row31-1dfdad45ceb94a13bebf726c1625e4b0/row31.pdf`，大小 6,965,287 字节，SHA-256 `3d0f67755aa0b4937a7c0e5d9a74a7ea4c1745141025b81a7ffe917061191341`。
+- 固定 LiteratureDownloader `e81ee014a7feb6d6fb247c533240f772306bbeba`。执行席的 18 项离线用例通过，独立审核复验了合成停止门和十条队列预检。预检只验证输入与排程。 [执行证据](../../artifacts/LP/LP2-02/core_execution.md) · [离线预检](../../artifacts/LP/LP2-02/batch_probe_report.md)
+- 实测分步探针保存在 `artifacts/LP/LP2-02`。运行前读证据并确认当前窗口与条目，尤其是在接力后。 [授权文章页识别](../../artifacts/LP/LP2-02/foreground_edge_guard.ps1) · [受限导航](../../artifacts/LP/LP2-02/open_edge_batch_article.ps1) · [原生查看器](../../artifacts/LP/LP2-02/reader_edge_probe.ps1) · [另存为](../../artifacts/LP/LP2-02/save_edge_dialog.ps1)
+- 临时执行器、PDF 复验器、首次批测逐步回执和第 33 篇查看器路径指纹已复制到忽略目录 `.catalystkb/lp2-02-validation/handoff-20261215/`。`lp2-live-serial.ps1` 固定从该次已打开的 33 开始，是失败路径的历史执行器。接力先核对当下浏览器，再规划新的续跑。`lp2-live-batch.jsonl` 是第一次批测结果，恢复后的 HTML 对话框结果见本文。目录保留路径指纹，原始签名 URL 和认证材料留在浏览器。
+
+可在项目根目录独立复验现有正文和队列，不触发浏览器操作。
+
+```powershell
+$base = '.catalystkb/lp2-02-validation'
+$pdf = "$base/row31-1dfdad45ceb94a13bebf726c1625e4b0/row31.pdf"
+& .catalystkb/k1-02/native/Scripts/python.exe "$base/handoff-20261215/lp2-validate-pdf.py" $pdf 31
+& artifacts/LP/LP2-02/batch_probe.ps1 -SelfTest
+```
+
+项目解释器为 `D:/work/CatalystKB/.venv/Scripts/python.exe`，Python 3.12.13，uv 0.10.12。PDF 独立解析环境使用同版 Python 与 PyMuPDF 2.2，锁位于 `artifacts/K1/K1-02/envs/native/uv.lock`，SHA-256 `e79f23391db8809a8f6352f72574dec6e644031d988edf3208eeb3d681cebc69`。Edge `159.0.4402.55`。 [项目与解析环境](../../artifacts/K1/K1-02/environment_and_runs.md)
+
+## 接力时先验证什么
+
+1. **第 33 篇优先验证 Zotero Connector。** 在已获机构全文权限的 ScienceDirect 文章页触发 Connector，无需先打开 PDF 查看器。只读检查确认本机 Zotero Desktop 10.0.10、Local API、Connector 均可用，ScienceDirect translator 提供 PDF 附件路径。实际保存前确认本机集合及同步状态，并按 DOI 检查第 33 篇是否已有附件。试存后经现有本地登记的只读路径核对附件可解析、正式版本、DOI、题名和 SHA-256。题录、网页快照和作者稿各自记账。Connector 的真实正式 PDF 获取仍待验证。 [Connector 评估](../../artifacts/LP/LP2-02/zotero_connector_assessment.md) · [现有 Zotero 本地登记](../literature_intake.md)
+2. **Edge 原生保存用作备选。** 若 Connector 未取得正式 PDF，先排查原因和已有资产，再从获准文章页重新进入官方 PDF 查看器。加载就绪且保存控件启用后及时保存。记录打开、就绪和保存的时点，核对另存为类型和实际文件。长暂停后按同一条目重新核查。出现 HTML、挑战、登录失效或限流时保留断点。继续沿用已验证的受限 UIA 控件和本地核验。 [原版行为和验证记录](../../artifacts/LP/LP2-02/core_execution.md)
+3. **从 33 的明确结果续到剩余条目。** 样本内已有文件优先跳过，逐条记载授权/版本判据、渠道、成功状态、耗时、人工操作、停止原因和续跑状态。打开新标签仅使用已验证的现有 Edge 控件，标准 DOI 跳转后检查出版商站点及文章身份。直接启动 Edge 的一次命令被工具策略拒绝，使用现有 Edge 的已验证控件打开了第 33 篇。候选方案验收后，再决定是否补测 SpringerLink 或用 Playwright 的独立 Edge 配置做对照。 [守卫与队列证据](../../artifacts/LP/LP2-02/independent_review.md)
+
+最小开发范围为验证并复用 Connector 下载入口，接现有清单、逐条状态与人工续跑、Zotero 本地附件查验和 PDF 校验。Edge 原生保存作为备选。Elsevier API、机构令牌、OAuth 和外围开发仍按本轮已定边界暂停。
+
+## Agent 记录
+
+用户指定当前会话 `sol-high` 主控。实际启动执行和审核各一个 `gpt-6-luna` / `high` 请求的独立线程，后续续作复用原线程。执行席准备隔离环境、检查上游和原型、运行离线探针及验证队列，并评估 Zotero Connector。主控在原型窗口绑定卡住后接手本机串行 Edge 试验，保留每阶段证据。独立审核席审查每次动作边界并独立复验第 31 篇及队列。会话回执不提供服务端模型实配、Token 或缓存命中，记录按实际所见。 [执行记录](../../artifacts/LP/LP2-02/core_execution.md) · [独立审核记录](../../artifacts/LP/LP2-02/independent_review.md)

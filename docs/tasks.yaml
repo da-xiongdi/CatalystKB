@@ -869,8 +869,9 @@ tasks:
       - artifacts/LP/LP2-02/batch_probe_report.md
       - artifacts/LP/LP2-02/independent_review.md
       - artifacts/LP/LP2-02/zotero_connector_assessment.md
+      - .catalystkb/lp2-02-validation/connector-20261216/verification_report.md
     prior_review_result: "用户原则通过路线评审，调整本轮次序为 LiteratureDownloader 优先、标准 Playwright + Edge 备选。"
     acceptance_criteria: "验证校外机构认证、非 OA 正式 PDF、异常暂停和续跑。已完成的单篇采用 LiteratureDownloader 路径；后续优先验证 Zotero Connector 本机正式 PDF，Edge 原生保存作为备选。保护前 30 篇，按原序处理第 31–40 篇并单列 SpringerLink 补测。送审实际证据、路线推荐、最小开发范围和独立审核。"
     prior_submission_result: "2026-12-15 评审稿 v0.1 核查四个候选仓库、出版商文档和本地冻结输入。LiteratureDownloader 18 项离线测试及 SCIDownload 三项探针通过。原序第 31–40 篇为 10 个唯一 Elsevier DOI。"
-    submission_result: "2026-12-15 部分验证交接。第 31 篇自动保存 11 页正式 PDF 并独立复验，第 33 篇已打开官方查看器，恢复后因 HTML 另存为而停，未取得 PDF。批测、SpringerLink 和 Zotero Connector 的真实 PDF 均待验证。"
-    next_decision: "后续以 Zotero Connector 为主路线，从第 33 篇的已认证文章页验证本机正式 PDF 子附件，成功后用于余下批测。Edge 原生保存作为备选。正式功能开发待用户确认。"
+    submission_result: "2026-12-16 续跑完成：第 35–40 篇按 Zotero Connector 标准流程 6/6 取得 ScienceDirect 正式 PDF 并校验通过（state=verified，10/10/10/15/12/11 页，人工下载操作 0 次）；此前第 33 篇已通过，第 32/34 篇按历史 Green OA 跳过。第 39 篇首次导航因会话锁屏安全停止，前台恢复后续跑成功，未重复下载。第 31–40 篇累计 8 篇验证正式 PDF，2 篇 Green OA 跳过。"
+    next_decision: "汇总第 31–40 篇的授权/版本判据、渠道、成功状态、耗时、人工操作、停止原因与续跑状态并送审；不重复下载已验证篇目。正式功能开发与 SpringerLink 补测仍待用户确认。"

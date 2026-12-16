@@ -557,3 +557,7 @@ TITLE-ABS-KEY ( ( "CO2" OR "carbon dioxide" ) AND methanol AND ( Cu OR copper ) 
 ### Zotero Connector 主下载路线
 
 2026-12-15 · 用户确定以 Zotero Connector 为后续主要下载手段。接力先从第 33 篇的已认证 ScienceDirect 文章页验证 Connector 能否在获准的本机集合中获取正式 PDF，核对本机附件、版本、DOI、题名和哈希。验证通过后用于余下批测。已通过第 31 篇验证的 Edge 原生保存作为备选，若使用则从文章页重新打开查看器并在加载就绪后及时保存。Connector 目前完成只读核查，真实正式 PDF 获取待验证。 [交接与验证顺序](reviews/LP2_02_handoff.md#接力时先验证什么) · [路线评估](reviews/LP2_02_literature_download_route.md)
+
+### Zotero Connector 第33篇验证通过与流程标准化
+
+2026-12-16 · 第 33 篇经 Zotero Connector 取得正式全文 PDF 并本地校验通过：12,263,939 字节、13 页、SHA-256 `43e2e02ce7568d7240530f5a040354eb0b60583e3b59599522a7990990cc7726`，首页 DOI/题名、末页 References、无预览标记均通过。确证流程：① 打开文章页；② 等页面完全加载（地址栏停止×→重新加载⚪）；③ 只读确认身份/权限；④ 直接点击 Connector 按钮（非快捷键）；⑤ 轮询等待 PDF 异步落盘后校验。关键修正：快捷键 Ctrl+Shift+S 经实测只存题录+HTML 快照；PDF 附件为异步下载，单次即时扫描会误判「只存快照」；「View PDF」查看器原生保存仅得 HTML，正确入口为 Connector 或文章页「下载」动作。已固化为标准流程与复用脚本（`click_connector.ps1`、`verify_connector_pdf.py`），校验脚本实测 `state=verified`。 [标准流程](../artifacts/LP/LP2-02/connector_download_procedure.md) · [验证脚本](../artifacts/LP/LP2-02/verify_connector_pdf.py)

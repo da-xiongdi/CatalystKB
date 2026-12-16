@@ -4,13 +4,31 @@
 
 **后续下载主路线采用 Zotero Connector。** 先在第 33 篇验证从已获机构权限的文章页保存本机正式 PDF，验证通过后用于余下批测。已跑通的 Edge 原生保存作为备选。 [路线调整记录](../decision_log.md#zotero-connector-主下载路线)
 
-## 2026-12-16 续跑进展
+## 2026-12-16 新队列交接
+
+已完成剩余队列准备。最新只读核查确认第 31、32 篇的 SI 也已挂载，第 31–40 篇全部出队。新对话可按交接 Prompt 处理 A 批 13 篇、具备机构访问条件时处理 B 批 17 篇，并对 C 批 4 篇做路线和语种预检。 [队列及执行 Prompt](../plans/LP2_02_resume_prompt.md) · [准备记录](../decision_log.md#lp2-02-剩余非中文文献续跑准备)
+
+## 2026-12-16 进度核查
+
+`LP2-02` 仍为 `in_review`。第 31–40 篇正式 PDF 全部通过校验，最新执行记录确认已各自入 Zotero。6 篇已有补充材料（SI）附件，第 35、40 篇在探测脚本修复后未发现 SI，第 31、32 篇只有修复前的探测结果。下方续跑与补充材料小节保留当时的交接状态。 [任务台账](../tasks.yaml#L855) · [SI 收尾记录](../decision_log.md#L615)
+
+Elsevier 后续 18 篇在第 42 篇的 ScienceDirect 机构全文访问处暂停。第 41 篇跳转到 Cell Press 付费页，已按用户指示跳过，另外 16 篇尚未发起。非 Elsevier 首批 13 篇中，第 51、57、58 篇已有主 PDF 记录。该批停在第 57 篇的 SI 环节，后来已取得本地 SI PDF，尚无挂载回执。SpringerLink 独立补测及中文与其他期刊 8 篇的路线侦查仍待完成。 [Elsevier 执行记录](../decision_log.md#L617) · [非 Elsevier 执行记录](../decision_log.md#L627) · [下载流程](../../artifacts/LP/LP2-02/connector_download_procedure.md)
+
+当前通过 `artifacts/LP/LP2-02/` 的分步脚本运行，`catalystkb literature` 尚无下载子命令，正式验收与最新批测的独立审核结论仍待补齐。核查基于本地工作区，`HEAD` 为 `6b794ba`，比本地记录的 `origin/main` 领先 3 个提交，部分新脚本与流程文档尚未提交。以 Windows PowerShell `5.1.19041.6456` 运行 `& artifacts/LP/LP2-02/batch_probe.ps1 -SelfTest` 通过，运行同一脚本的默认离线预检返回 `offline_queue_ready`，覆盖第 31–40 篇。以 `Get-FileHash` 复算这 10 份正式 PDF 的 SHA-256 及第 57、58 篇副本的 MD5，均与回执一致。核查未触发浏览器、下载或 Zotero 写入。 [CLI 源码](../../src/catalystkb/cli.py#L18) · [前次审查](../../artifacts/LP/LP2-02/rows_31_40_download_review.md#L16)
+
+## 2026-12-16 续跑进展（历史）
 
 第 33 篇已按 Connector 主路线取得正式 PDF 并本地校验通过（12,263,939 字节、13 页、SHA-256 `43e2e02c…`），见决策日志。第 35–40 篇全部验证通过（6/6，`state=verified`）：10/10/10/15/12/11 页，Zotero 条目 `94A86QRF`、`5BH57IQD`、`ZKK7Y6KD`、`VRXGS79E`、`LK8Y3W6I`、`M7WIEVSR`；第 39 篇首次导航因 RDP 会话锁屏安全停止，前台恢复后续跑成功。第 32/34 篇随后经用户定向授权补充下载并验证通过：第 32 篇 15 页、条目 `85PJHSAF`；第 34 篇在两次失败尝试后按用户指示刷新文章页并重新点击 Connector 成功，15 页、条目 `8YYPRX3U`（此前仅含 HTML 快照的条目 `FJ6Q27DK` 刷新前已不在 Zotero）。第 31–40 篇累计 10 篇全部取得并验证正式 PDF（31–40），无 Green OA 跳过项。人工下载操作 0 次；第 34 篇有用户 1 次刷新后重试指令。 [本轮验证记录](../../.catalystkb/lp2-02-validation/connector-20261216/verification_report.md) · [补充验证记录](../../.catalystkb/lp2-02-validation/connector-20261216-supplement/verification_report.md)
 
+## 2026-12-16 补充材料与关闭标签页（历史）
+
+下载流程已扩展为：主 PDF（Connector）→ 补充材料下载 → 挂载 Zotero 题录 → 关闭文章页。新增脚本 `activate_article_tab.ps1`（切换活动标签页）、`supplement_probe.ps1`（只读探测 SI）、`click_supplement.ps1`（下载 SI）、`attach_supplement.py`（挂载为题录附件）、`close_article_tab.ps1`（关闭标签页）。第 34 篇已全链路验证：SI `1-s2.0-S0926337325009634-mmc1.docx` 挂载为题录 `8YYPRX3U` 的附件 `TIGK6ID3`（md5 校验通过），文章页已关闭。
+
+剩余第 32、33、35–40 共 8 篇（主 PDF 已入 Zotero，文章页已打开）按 [执行方案](../plans/LP2_02_remaining_download_execution.md) 续作：逐篇「激活文章页 → 探测/下载 SI → 挂载题录 → 关闭文章页」。第 35 篇已探测为无补充材料。
+
 ## 2026-12-15 交接断点（历史）
 
-以下为上一轮交接时的历史记录，当前进展见上方 2026-12-16 续跑进展。
+以下为上一轮交接时的历史记录，当前进展见上方 2026-12-16 进度核查。
 
 ScienceDirect 单篇已跑通，十篇批测尚未通过。第 31 篇在用户打开已认证文章页后，由脚本自动完成 **View PDF → 原生保存 → 指定路径另存为**。独立审核复验了 11 页 PDF、首页 DOI 与题名、末尾参考文献和 SHA-256。第 33 篇已从现有 Edge 自动打开文章并进入同一机构会话的官方 PDF 查看器，加载期间保存控件处于禁用状态。长时间中断后，脚本确认仍在同一路径且保存已启用，实际弹出 HTML 另存为，探针在提交前停止。用户指出这是查看器打开太久才保存所致，若启用 Edge 备选路线，可用重新打开后及时保存来复验。第 33 篇未产生已验证 PDF。 [执行证据](../../artifacts/LP/LP2-02/core_execution.md) · [独立审核](../../artifacts/LP/LP2-02/independent_review.md)
 
@@ -52,3 +70,7 @@ $pdf = "$base/row31-1dfdad45ceb94a13bebf726c1625e4b0/row31.pdf"
 ## Agent 记录
 
 用户指定当前会话 `sol-high` 主控。实际启动执行和审核各一个 `gpt-6-luna` / `high` 请求的独立线程，后续续作复用原线程。执行席准备隔离环境、检查上游和原型、运行离线探针及验证队列，并评估 Zotero Connector。主控在原型窗口绑定卡住后接手本机串行 Edge 试验，保留每阶段证据。独立审核席审查每次动作边界并独立复验第 31 篇及队列。会话回执不提供服务端模型实配、Token 或缓存命中，记录按实际所见。 [执行记录](../../artifacts/LP/LP2-02/core_execution.md) · [独立审核记录](../../artifacts/LP/LP2-02/independent_review.md)
+
+## 2026-12-16 晚间下载批次（最新进展）
+
+根据用户后续指示，覆盖核查缺失的 32 篇主文章下载已完成 27 篇并入 Zotero（RSC 第 19 篇、Cell Press 第 41 篇在权限授予后补完），最终 74/79 篇有题录和主 PDF。剩余 5 篇：第 20 篇 RSC 仍停在 `article-abstract` 且需 PKU SSO；第 67 篇 Scientific.Net 付费；第 65、66 篇按用户指示暂缓中文论文；第 77 篇按用户指示忽略非中英文论文。用户另指示重复论文不再处理，已有重复条目 `D5MKPDET`、`HCVRQABR` 已移入回收站。证据：`.catalystkb/lp2-02-validation/zotero_catalog_coverage_after_20261216_r2.json`；[任务台账](../tasks.yaml)；[决策日志](../decision_log.md)。

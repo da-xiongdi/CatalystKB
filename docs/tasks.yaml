@@ -871,8 +871,355 @@ tasks:
       - artifacts/LP/LP2-02/zotero_connector_assessment.md
       - .catalystkb/lp2-02-validation/connector-20261216/verification_report.md
       - .catalystkb/lp2-02-validation/connector-20261216-supplement/verification_report.md
+      - artifacts/LP/LP2-02/supplement_probe.ps1
+      - artifacts/LP/LP2-02/click_supplement.ps1
+      - artifacts/LP/LP2-02/close_article_tab.ps1
+      - artifacts/LP/LP2-02/rows_31_40_download_review.md
+      - artifacts/LP/LP2-02/independent_c_batch_review.md
+      - artifacts/LP/LP2-02/independent_existing_evidence_review.md
+      - artifacts/LP/LP2-02/row58_si_independent_review.md
+      - artifacts/LP/LP2-02/create_item_from_crossref.py
+      - artifacts/LP/LP2-02/open_url_newtab.ps1
+      - .catalystkb/lp2-02-validation/zotero_catalog_coverage_20261216.md
+      - .catalystkb/lp2-02-validation/zotero_catalog_coverage_after_20261216.json
+      - .catalystkb/lp2-02-validation/zotero_catalog_coverage_after_20261216_r2.json
     prior_review_result: "用户原则通过路线评审，调整本轮次序为 LiteratureDownloader 优先、标准 Playwright + Edge 备选。"
     acceptance_criteria: "验证校外机构认证、非 OA 正式 PDF、异常暂停和续跑。已完成的单篇采用 LiteratureDownloader 路径；后续优先验证 Zotero Connector 本机正式 PDF，Edge 原生保存作为备选。保护前 30 篇，按原序处理第 31–40 篇并单列 SpringerLink 补测。送审实际证据、路线推荐、最小开发范围和独立审核。"
     prior_submission_result: "2026-12-15 评审稿 v0.1 核查四个候选仓库、出版商文档和本地冻结输入。LiteratureDownloader 18 项离线测试及 SCIDownload 三项探针通过。原序第 31–40 篇为 10 个唯一 Elsevier DOI。"
     submission_result: "2026-12-16 续跑完成：第 35–40 篇按 Zotero Connector 标准流程 6/6 取得 ScienceDirect 正式 PDF 并校验通过（state=verified，10/10/10/15/12/11 页，人工下载操作 0 次）；第 32/34 篇经用户定向授权补充验证通过（第 32 篇 15 页/条目 85PJHSAF；第 34 篇两次失败尝试后按用户指示刷新文章页并重试成功，15 页/条目 8YYPRX3U）。第 31–40 篇现全部 10 篇取得并验证正式 PDF（31–40），无 Green OA 跳过项；最终每个 DOI 在 Zotero 中只有 1 个条目。第 34 篇有用户 1 次刷新后重试指令，其余下载与浏览器操作为 0。"
     next_decision: "汇总第 31–40 篇的授权/版本判据、渠道、成功状态、耗时、人工操作、停止原因与续跑状态并送审；评审是否将 Connector 无条目或仅 HTML 快照时刷新文章页后重试固化进标准流程。正式功能开发与 SpringerLink 补测仍待用户确认。"
+    remaining_batch_resume_20261216:
+      status: authorized32_batch_27_completed_5_remaining
+      evidence: docs/decision_log.md#lp2-02-续跑-2026-12-16a-批逐篇执行
+      result: "2026-12-16 续跑并扩展：A 批 51、52、53、54、55、56、61、62、63、64、76 完成；第 42 篇人工完成；覆盖核查后按用户指示下载缺失 32 篇。后续用户更新：RSC 与 Cell Press 权限已授予，中文论文暂不处理，重复论文不再处理，非中英文论文忽略。已完成 27 篇（含第 19 篇 RSC、第 41 篇 Cell Press）；仍余 5 篇：第 20 篇 RSC 文章仍为 article-abstract 且需 PKU SSO，第 67 篇 Scientific.Net 付费，65/66 按用户暂缓，77 按用户忽略。最终 74/79 篇有主 PDF，0 篇有题录缺 PDF，0 组同 DOI 多题录。"
+      next_step: "如需继续：第 20 篇需在 Edge 完成 PKU 统一身份认证并确认 Reaction Chemistry & Engineering 是否在 RSC 订阅内；第 67 篇需 Scientific.Net 机构访问；第 65/66 篇按用户暂缓，第 77 篇按用户忽略。重复题录已清理，不再处理；本轮未检查 SI。"
+    download_flow_improvement:
+      authorization: user_directed_feature_extension
+      authorization_evidence: docs/decision_log.md#下载收尾与补充材料下载改进
+      status: batch_live_verified
+      scripts:
+        - artifacts/LP/LP2-02/open_doi_article.ps1
+        - artifacts/LP/LP2-02/open_url_newtab.ps1
+        - artifacts/LP/LP2-02/activate_article_tab.ps1
+        - artifacts/LP/LP2-02/click_connector.ps1
+        - artifacts/LP/LP2-02/verify_connector_pdf.py
+        - artifacts/LP/LP2-02/foreground_edge_guard.ps1
+        - artifacts/LP/LP2-02/supplement_probe.ps1
+        - artifacts/LP/LP2-02/click_supplement.ps1
+        - artifacts/LP/LP2-02/si_probe_generic.ps1
+        - artifacts/LP/LP2-02/si_download_direct.ps1
+        - artifacts/LP/LP2-02/fetch_si_from_viewer.ps1
+        - artifacts/LP/LP2-02/click_supplement_generic.ps1
+        - artifacts/LP/LP2-02/open_acs_pdf.ps1
+        - artifacts/LP/LP2-02/attach_supplement.py
+        - artifacts/LP/LP2-02/create_item_from_crossref.py
+        - artifacts/LP/LP2-02/close_article_tab.ps1
+        - artifacts/LP/LP2-02/close_current_tab.ps1
+      standard_procedure: artifacts/LP/LP2-02/connector_download_procedure.md
+      remaining_execution_plan: docs/plans/LP2_02_remaining_download_execution.md
+      resume_preparation:
+        status: prepared_for_new_conversation
+        plan: docs/plans/LP2_02_resume_prompt.md
+        queue: .catalystkb/lp2-02-validation/resume-20261216/queue.csv
+        observed_evidence: .catalystkb/lp2-02-validation/resume-20261216/preparation_receipt.json
+        decision_evidence: docs/decision_log.md#lp2-02-剩余非中文文献续跑准备
+        result: "以冻结 79 篇清单及 Zotero 本机只读核查纠正剩余范围。第 31–40 篇出队，A 批 13 篇、B 批 17 篇、C 批 4 篇仅做路线预检。第 42 篇机构访问待恢复。本轮完成准备，实际下载由新对话执行。"
+      result: "2026-12-16 第 31–40 篇补充材料收尾完成（第 34 篇沿用既有验证）。第 31 篇重新打开文章页；首次 Connector 仅存 HTML 快照（条目 IDFE5FMA），经用户指示刷新文章页并重试后取得正式 PDF 并校验通过：11 页、6,965,142 字节、条目 PGGWNPWH、PDF 附件 JTDB4YBK；旧 HTML-only 条目已不在集合中（非人工删除）；该篇 SI 探测 has_supplement=false。第 32、35、40 篇 has_supplement=false，无 SI，其中第 32 篇为修复前探测、按用户指示未复核；第 35、40 篇为修复后探测。第 33、36、37、38、39 篇有 SI 并挂载为 Zotero 附件，均 verified=true：33 篇 4X6ANY76（1-s2.0-S0926337324009342-mmc1.docx，876,328 字节）、36 篇 HTW6W8SL（1-s2.0-S1385894723027377-mmc1.docx，2,350,219 字节）、37 篇 Y67JZSAZ（1-s2.0-S1385894724101015-mmc1.docx，4,759,800 字节）、38 篇 JVTDM6Q7（1-s2.0-S138589472601939X-mmc1.docx，512,867 字节）、39 篇 KZFGV92M（1-s2.0-S1385894726048096-mmc1.docx，9,219,228 字节）；第 34 篇既有附件 TIGK6ID3 保持。8 个指定文章标签页及第 31 篇标签页均已关闭，Edge 仅剩新建标签页。执行中按用户指示修复：supplement_probe.ps1 与 click_supplement.ps1 取消 IsOffscreen 过滤并排除 high-res/full-size image 下载链接；attach_supplement.py 补齐 Zotero 上传的「注册上传」步骤、同名同 md5 跳过上传、verified=false 返回非零。停止与续跑：第 31 篇因 Edge 失去前台停止 1 次（置前后成功）、首次 Connector 仅 HTML 快照（刷新重试后成功）；第 33 篇 probe 假阴性及 attach 未落库经修复后完成。第 31、32 篇 SI 按用户指示未在修复后复核。逐篇记录见 docs/decision_log.md。"
+    resume_execution_20261216:
+      session_date: "2026-12-16"
+      status: authorized32_batch_27_completed_5_remaining
+      evidence: docs/decision_log.md#lp2-02-续跑-2026-12-16a-批逐篇执行
+      preflight: "literature check server_id_available=true; frozen CSV SHA-256 e797f68762ea8a62c0639f13b7bcab1fd81886c9ea342c1b99f26c807087985e; queue SHA-256 a58d39737a90bfe99047078bb31631c890d49e224e5414a721cf9c0ff22736ae; Zotero read-only DOI check done; Edge unique visible window."
+      batches_status:
+        A: completed
+        B: completed
+        C: row_78_completed_66_deferred_67_blocked_77_ignored
+      authorized_missing32_20261216:
+        authorization: user_directed_20261216
+        si_policy: not checked this round (main PDF only)
+        requested_rows: [8,19,20,22,23,25,29,41,43,44,45,46,47,48,49,50,59,60,65,66,67,68,69,70,71,72,73,74,75,77,78,79]
+        completed_rows: [8,19,22,23,25,29,41,43,44,45,46,47,48,49,50,59,60,68,69,70,71,72,73,74,75,78,79]
+        remaining_rows: [20,65,66,67,77]
+        blocked_rows: [20,67]
+        deferred_chinese_by_user: [65,66]
+        ignored_non_chinese_english_by_user: [77]
+        result: "27/32 completed and ingested; remaining 5: 20/67 external access blocked, 65/66 deferred Chinese, 77 ignored non-Chinese/English (Russian). RSC-19 and Cell-41 completed after permissions granted; RSC-20 still article-abstract and requires PKU SSO; Scientific.Net-67 still paywalled."
+        user_scope_update_20261216: "RSC and Cell Press permissions granted; Chinese papers first need not be handled; duplicate papers no longer handled; non-Chinese/non-English papers ignored. Existing duplicate Zotero items D5MKPDET and HCVRQABR already trashed; no duplicate handling this round."
+      catalog_coverage_20261216:
+        report: .catalystkb/lp2-02-validation/zotero_catalog_coverage_20261216.md
+        evidence: .catalystkb/lp2-02-validation/zotero_catalog_coverage_20261216.json
+        result: "79 篇冻结目录对照 CatalystKB 集合（52 条题录）：47 篇已有主 PDF，32 篇缺题录，0 篇缺主 PDF，0 组同 DOI 多题录；缺失分组为保护范围 7、原跳过 1、B 批 16、C 批 4、中文批 4。"
+        after_downloads:
+          evidence: .catalystkb/lp2-02-validation/zotero_catalog_coverage_after_20261216_r2.json
+          result: "74/79 篇已有题录且主 PDF，5 篇缺题录（20、65、66、67、77），0 篇有题录缺 PDF，0 组同 DOI 多题录；CatalystKB 集合共 79 条题录。"
+      rows:
+        "51":
+          state: si_completed
+          doi: "10.1021/acs.iecr.5c00237"
+          main_pdf: "reused; item LJY47MWQ; attachment QIFRQ73F"
+          si: "attached; ie5c00237_si_001.pdf; 1730185 bytes; sha256 6411ab5319eaeefa725c2c71f21d3c82c71409490fdd5090efd8f3314dc22e9c; 14 pages; attachment JN94DXD3; verified=true"
+          notes: "ACS SI link Download sifile1; generic scripts extended for sifile and address bar lookup; row 51 tab closed."
+        "61":
+          state: completed
+          doi: "10.3389/fchem.2023.1187762"
+          main_pdf: "verified; item VIVYEP7T; attachment 6ZEC7EZL; 2285125 bytes; sha256 3b42f1770630fa8e37d6e6417e630d68ac97376f4d193aeacde14279f0d57541; 9 pages"
+          si: "attached; Data Sheet 1.docx; 1139989 bytes; sha256 b62edf9320a7427e3cfe7ea7663db3257e59129cae27e21b49834c6c33ad96be; attachment 4J6DSUR5; verified=true"
+          notes: "Frontiers Connector recognized; generic SI selector extended for unique Download file link and download polling; row 61 tab closed."
+        "58":
+          state: si_absent
+          doi: "10.1039/c9ra00658c"
+          main_pdf: "reused; item BIK22M98; attachment TL78T7TM; 9 pages; sha256 b3735b02ea590fc8fe87b3ac6efd4e06917f724a5d5f0d1a07839a8f5cd6980b"
+          si: "none found; independent multi-source review (PDF, Europe PMC PMC9063881 hasSuppl=N/empty section, RSC suppdata 404); no SI attachment created"
+          notes: "RSC article DOM blocked by Cloudflare 403; evidence review at artifacts/LP/LP2-02/row58_si_independent_review.md; preserve main PDF."
+        "62":
+          state: completed
+          doi: "10.3389/fchem.2024.1361930"
+          main_pdf: "verified; item CHWQ9ULT; attachment BK4NLUPQ; 5394059 bytes; sha256 547241275a7e4aafc21c45a746d89f49af8e48877c4548d63fb8d9b297fd181d; 16 pages"
+          si: "attached; Data Sheet 1 (1).docx; 1716911 bytes; sha256 b8d270ae630e7f29891d0eb6ca83dc2152c37ba81a3a7c99e0df9e4ca069acf1; attachment BWPIPM82; verified=true"
+          notes: "Frontiers Connector recognized; one Zotero scan-race retry; Download file link unique; row 62 tab closed."
+        "63":
+          state: completed
+          doi: "10.3390/catal16070590"
+          main_pdf: "verified; item LQVR2ZEJ; attachment BB6T62H6; 4463772 bytes; sha256 d3f7f593bf7eb25479f47748567a386d47da09d2c9a72ffdd0292027b47357ef; 14 pages"
+          si: "none; article-page UIA shows no supplementary/supporting link; /s1 returns HTTP 404"
+          notes: "MDPI Connector recognized; one Zotero scan-race retry; row 63 tab closed."
+        "64":
+          state: completed
+          doi: "10.3390/catal16080727"
+          main_pdf: "verified after refresh+retry; item XETD8TUP; attachment 3ZVJ6H3S; 15405063 bytes; sha256 76597c31e60503f4570626f3ee7997713ad3d00cb1490bcee22493b4b27be61d; 18 pages"
+          si: "attached; catalysts-16-00727-s001.zip; 1032306 bytes; sha256 4c13812e36fb33611ab49bc6ce60bb86483664797b56eb898dea545f1e93d070; attachment KWI6INVT; verified=true"
+          notes: "First Connector click created empty duplicate NJR7TWAQ (no attachments); refreshed and retried, then moved empty duplicate to trash via versioned DELETE (204); SI selector extended to skip # anchors and recognize MDPI /s1 URL; row 64 tab closed."
+        "52":
+          state: completed
+          doi: "10.1021/acs.iecr.5c00657"
+          main_pdf: "validator state=unverified only due to references_in_final_pages=false; item LS6X4BYD; attachment VFJWM9Z8; 12664459 bytes; sha256 f972b4f5c739f32b39ba1d483d3ce942ef96f7bee54e7dee044b619f5dadbdf2; 11 pages; ■REFERENCES on page 10 confirmed locally"
+          si: "attached; ie5c00657_si_001.pdf; 1428521 bytes; sha256 9c1a0aa7c2260dce53098122f3ac1531d3d05ef7c558b98cacfc2b9a5c0c647a; 20 pages; attachment DDNSRJEF; verified=true"
+          notes: "ACS article page reuse; SI link Download sifile1; SI download landed after script UnescapeDataString error (fixed); main PDF via viewer; viewer tab then article tab closed."
+        "53":
+          state: completed
+          doi: "10.1021/acsaem.4c00525"
+          main_pdf: "validator state=unverified only due to references_in_final_pages=false; item BQGNA46A; attachment 82D9ENUR; 3798564 bytes; sha256 09652744724bcf37018244dd707f4993ee3506bfbd17a59b673f78c6ecf6606c; 16 pages; ■REFERENCES on page 14 confirmed locally"
+          si: "attached; ae4c00525_si_001.pdf; 1877114 bytes; sha256 0cfde148f5c4196a09045a43281a8e72400ad08541df6a2791b553021b544728; 21 pages; attachment MTRUCVG4; verified=true"
+          notes: "ACS SI Download sifile1 downloaded without new tab; main PDF via viewer; viewer tab closed."
+        "54":
+          state: completed
+          doi: "10.1021/acscatal.6c00926"
+          main_pdf: "validator state=unverified only due to references_in_final_pages=false; item 5KQFZ24G; attachment JI2N33K6; 8424376 bytes; sha256 c8b6bfee412321afdc16ff3455a7ffad05da4c24c55a04cf49e0e2e8c53a00fc; 12 pages; ■REFERENCES on page 11 confirmed locally"
+          si: "attached; cs6c00926_si_001.docx; 3986821 bytes; sha256 2f5915c27af7a342e30af12d5fae1b0f0a2d9e19e042f57d8e5299ef51532d99; attachment 38FYH4P2; verified=true"
+          notes: "SI selector ESI/ESM false-positive fixed with word boundaries after multiple-link stop; ACS docx SI downloaded; main PDF via viewer; viewer tab closed."
+        "55":
+          state: completed
+          doi: "10.1021/acscatal.6c06583"
+          main_pdf: "item A5SEICM8; attachment M46XBHJC (cs-2026-065834.pdf); 6229099 bytes; sha256 acbf90337ee84b4b0ab2f7db682adb4a5e60f39aac2004469a4cc78f5ab280c6; 13 pages; validator title/doi true, only references_in_final_pages=false; ■REFERENCES on page 10 confirmed locally"
+          si: "attached; cs-2026-065834_si_001.docx; 30328956 bytes; sha256 66fb0e1ac9f6925bfad6f07067e9275979c908aaeea4bf8a15f1177ddd7a437b; attachment JTA8MXIT; verified=true"
+          notes: "Zotero Connector repeatedly showed 'An error occurred while saving this item' with no item (retried after rows 56/76; local file URL unsupported). Fallback: create_item_from_crossref.py 55 --title-from csv created item A5SEICM8; attach_supplement.py 55 --file attached PDF M46XBHJC and attach_supplement.py 55 attached SI JTA8MXIT, both verified=true; row 55 tab closed."
+        "56":
+          state: completed
+          doi: "10.1021/acssuschemeng.5c10957"
+          main_pdf: "validator state=unverified only due to references_in_final_pages=false; item T9PW8LEW; attachment 7SGVFH86; 8195295 bytes; sha256 f19033b36d123a8c6756f5160106cf24e22a00cac9d06c9ed88a6f344de31b3f; 12 pages; ■REFERENCES on page 10 confirmed locally"
+          si: "attached; sc5c10957_si_001.pdf; 1989124 bytes; sha256 5c7cbea7ead818cc6ce3b7bf7239627d5cbef9fcca16e27afe00e88eaad1cbae; 23 pages; attachment 2EEF468E; verified=true"
+          notes: "ACS article page initially loading then title/DOI verified; SI downloaded without new tab; main PDF via viewer; viewer tab closed."
+        "76":
+          state: completed
+          doi: "10.1021/acs.jpcc.1c03444"
+          main_pdf: "validator state=unverified only due to references_in_final_pages=false; item 7ID4HU9X; attachment N5534A53; 3196685 bytes; sha256 4e061dcf16d83a3b95d8615029b175f16a7b8a8337056204274415ecdd1e31c1; 11 pages; ■REFERENCES on page 9 confirmed locally"
+          si: "attached; jp1c03444_si_001.pdf; 857773 bytes; sha256 acff39ea62278e7858ed3a158eae626edd13b9a5cdbf8aea982e8dae65b8a402; 6 pages; attachment QX8KEPKK; verified=true"
+          notes: "ACS article page verified; SI downloaded without new tab; main PDF via viewer; viewer tab closed."
+        "42":
+          state: completed
+          doi: "10.1016/j.fuel.2025.135796"
+          main_pdf: "item YK99NHP3; attachment FFNRPET6; 13974080 bytes; md5 06f01f690d79e2d2d76ae5b05c013531; sha256 99e90c1279e4ff61b1b6a231ea61cb8f780aaf1a8c3cf7966bf70b0bab425371; 12 pages; validator exit 0 (header/title/doi/references all true)"
+          si: "attached; 1-s2.0-S0016236125015212-mmc1.docx; 63935638 bytes; md5 f1e980ecb2415ccddd87ef5453be99f8; sha256 6bdc81e9f6596756b4a90c77f83a4ca31864eb765d21fb80cc3103142e33eb74; ZIP 82 entries, word/document.xml present; attachment BS4JKN4Q; HTML attachment PJTBG6DQ"
+          notes: "Manually downloaded by user and verified 2026-12-16; one item for DOI; B batch breakpoint now at row 43 (remaining 43-50,68-75)."
+        "66":
+          state: deferred_chinese_by_user
+          doi: "10.3866/pku.whxb202007089"
+          main_pdf: "not downloaded; user deferred Chinese papers (official whxb site shows human-captcha)"
+          si: "not checked"
+          notes: "User direction 2026-12-16: Chinese papers first need not be handled; prior /EN/human-captcha blocking remains recorded; no Zotero item created."
+        "67":
+          state: blocked_paywall
+          doi: "10.4028/www.scientific.net/ddf.380.151"
+          main_pdf: "not downloaded; Scientific.Net paywall/institution access"
+          si: "not checked"
+          notes: "Article page shows Access through your institution/buy options; direct PDF URL redirects back to article page; not covered by RSC/Cell Press permissions; no Zotero item created."
+        "77":
+          state: ignored_non_chinese_english_by_user
+          doi: "10.1134/s0036024424702546"
+          main_pdf: "not downloaded; user directed ignore non-Chinese/non-English papers"
+          si: "not checked"
+          notes: "Russian Journal of Physical Chemistry A; Springer English version paywalled; Russian OA version (10.31857/S0044453725020072) has a different DOI and was not substituted. User direction 2026-12-16: non-Chinese/non-English papers ignored."
+        "78":
+          state: completed
+          doi: "10.13226/j.issn.1006-6772.25020801"
+          main_pdf: "state=unverified only title_in_first_page=false, references_in_final_pages=false; doi_in_first_page=true; item 6JH9VQR4; attachment RUNV44VB; 2814314 bytes; sha256 7d3a9d242a8ade230ad7e14a61172738afa317262aaa6ed699a892f816d6f2b0; 10 pages"
+          si: "not checked this round"
+          notes: "CNKI Connector; Chinese title vs bilingual frozen title; local official-site PDF copy kept at .catalystkb/lp2-02-validation/row78-manual/row78.pdf, not duplicated in Zotero."
+        "43":
+          state: completed
+          doi: "10.1016/j.jcis.2025.02.019"
+          main_pdf: "verified; item IJAVLR6K; attachment 5DE27T7R; 8296795 bytes; sha256 028c2eaef10af0b1c959a65d9e46e5f2ecaaf9ac36bdc3c6b17ff5cc300dfa66; 10 pages"
+          si: "not checked this round"
+          notes: "ScienceDirect Connector; institution full-text access restored."
+        "44":
+          state: completed
+          doi: "10.1016/j.jece.2026.123606"
+          main_pdf: "state=unverified only references_in_final_pages=false; item U9FMGF3H; attachment FBTGL4RV; 15137501 bytes; sha256 8b90b8c84db0b97c66cc8670f98731430890e93f3e631292bd80fc283690213c; 21 pages; References on page 18 confirmed locally"
+          si: "not checked this round"
+          notes: "Open Access page; ScienceDirect Connector; institution access not required."
+        "45":
+          state: completed
+          doi: "10.1016/j.mcat.2021.111870"
+          main_pdf: "verified; item 9CYCQVZA; attachment S9X5GEZ3; 13499312 bytes; sha256 55e7e9e8f4980ebd23adb2c193ef89700053b24deb4a131d76ecf05e1830d202; 14 pages"
+          si: "not checked this round"
+          notes: "ScienceDirect Connector; item written before scan-race retry verification."
+        "46":
+          state: completed
+          doi: "10.1016/j.mcat.2025.114966"
+          main_pdf: "verified; item A2I7FEJA; attachment MKAIN6GR; 10566667 bytes; sha256 1ecd294aa3e837e4512cd738f2796b5e3d0a5a4710c9c53d0d811bff656e26b6; 16 pages"
+          si: "not checked this round"
+          notes: "ScienceDirect Connector."
+        "47":
+          state: completed
+          doi: "10.1016/j.mcat.2025.115244"
+          main_pdf: "verified; item H2VR7XUB; attachment XRYJBGAF; 5774284 bytes; sha256 77f80e30969b9d30f886e51cd95889f67848753fdaa88121c3c120eb3be888c2; 9 pages"
+          si: "not checked this round"
+          notes: "ScienceDirect Connector."
+        "48":
+          state: completed
+          doi: "10.1016/j.mcat.2026.116507"
+          main_pdf: "verified; item 954TIXYG; attachment 82KS59A5; 6141626 bytes; sha256 c2c99d2c41fea3c684484bef41c2228f82b78be50515351c1a80eba37c724918; 10 pages"
+          si: "not checked this round"
+          notes: "ScienceDirect Connector."
+        "49":
+          state: completed
+          doi: "10.1016/j.micromeso.2025.113953"
+          main_pdf: "verified; item LSXN2P3C; attachment 7P3KHSA2; 17013467 bytes; sha256 bff4524ca9e853c31397dfa30a95ba43f38c608d4d10b2eaa4d9f6c6abbd75bc; 13 pages"
+          si: "not checked this round"
+          notes: "ScienceDirect Connector."
+        "50":
+          state: completed
+          doi: "10.1016/j.renene.2022.11.075"
+          main_pdf: "verified; item YX5MAX2H; attachment WCJY9BFC; 6433311 bytes; sha256 25f5b5bc9f83f2646bb8da035f820e8e6635e49de22680fdcef6492908fe930f; 10 pages"
+          si: "not checked this round"
+          notes: "ScienceDirect Connector."
+        "68":
+          state: completed
+          doi: "10.1016/j.cattod.2020.05.018"
+          main_pdf: "verified; item 6WHA867W; attachment AX9JPU4Q; 4139076 bytes; sha256 1afb6be7c0cb5a2f34db3024aa82d7ad685dc071be6c3dd6cff7ceb72209f8a2; 10 pages"
+          si: "not checked this round"
+          notes: "First click created HTML-only item HCVRQABR; article page refreshed and Connector retried, producing 6WHA867W with PDF; old empty duplicate moved to trash."
+        "69":
+          state: completed
+          doi: "10.1016/j.cattod.2020.05.049"
+          main_pdf: "verified; item YMSRHXEA; attachment G5NFPCR7; 4296991 bytes; sha256 ca45bf91a27501cf6fcd4a7f63f169619ce3facc8c45689b807a7530a773d34c; 12 pages"
+          si: "not checked this round"
+          notes: "ScienceDirect Connector."
+        "70":
+          state: completed
+          doi: "10.1016/j.cattod.2025.115573"
+          main_pdf: "verified; item 5MLR2EWR; attachment IU5QQ7HI; 5723117 bytes; sha256 7979e66eda3f55a6c95a15bfea06d090bb3193ffb187c33027ebc7b8bf613577; 10 pages"
+          si: "not checked this round"
+          notes: "ScienceDirect Connector."
+        "71":
+          state: completed
+          doi: "10.1016/j.cej.2019.122052"
+          main_pdf: "verified; item PI2FCC8I; attachment 4PQJTGHR; 1776934 bytes; sha256 d345ec00e68ae563ea76b3d75f41b7967b76ef35d16f63f31e5c26a0a593cd27; 11 pages"
+          si: "not checked this round"
+          notes: "ScienceDirect Connector."
+        "72":
+          state: completed
+          doi: "10.1016/j.ijhydene.2018.03.202"
+          main_pdf: "state=unverified only references_in_final_pages=false; item SA6K87KW; attachment 7MH7PQT6; 1248306 bytes; sha256 54cb2bfc4a7242ff9cede4282a11ce32ae2df69d1e51494805bf0967b88ffcca; 9 pages; references [1]-[56] present on pages 8-9"
+          si: "not checked this round"
+          notes: "ScienceDirect Connector; validator found no plain References heading in final pages but reference list is present."
+        "73":
+          state: completed
+          doi: "10.1016/j.ijhydene.2026.154125"
+          main_pdf: "verified; item ID3RK7A4; attachment 7WAED3D4; 11346133 bytes; sha256 ceca387e8993d52ca11712ee276cb6d2eddce80f8662c6a67c3ef1c0c70f3abf; 20 pages"
+          si: "not checked this round"
+          notes: "ScienceDirect Connector."
+        "74":
+          state: completed
+          doi: "10.1016/j.jcou.2025.103162"
+          main_pdf: "verified; item 46R9FLCJ; attachment VNUDDXQM; 5544274 bytes; sha256 2cf28c13c5baffb8b81d5cf0097e5129feff2a138d1997e1f345c352dc8d5a89; 15 pages"
+          si: "not checked this round"
+          notes: "Open Access page; ScienceDirect Connector."
+        "75":
+          state: completed
+          doi: "10.1016/j.renene.2019.03.073"
+          main_pdf: "verified; item F47BZ38H; attachment XAD5P8Z6; 3336802 bytes; sha256 44955f24a9eb774cd7ca9f9499f18ae0e1e3a6cc33f9c9e5542d9bbf8c37a570; 9 pages"
+          si: "not checked this round"
+          notes: "ScienceDirect Connector."
+        "8":
+          state: completed
+          doi: "10.1016/j.fuel.2022.123689"
+          main_pdf: "verified; item 4U7CNWUW; attachment JVGNP7ZM; 4986856 bytes; sha256 7a2e853dcfc51981f61594c2ec044343f1549872c236b40b6c636c590b764837; 12 pages"
+          si: "not checked this round"
+          notes: "ScienceDirect Connector; guard exact_pdf_control_count=0 but page showed Full text access/View PDF and Connector ScienceDirect."
+        "19":
+          state: completed
+          doi: "10.1039/d6nj01091a"
+          main_pdf: "state=unverified only references_in_final_pages=false; item Z9N4TZ6W; attachment E75MXYII; 4304789 bytes; sha256 4c2af1e6baa23632b58a89b5b49a24a820c1c9e2234ede391f8bb3cc95112d6a; 11 pages; Notes and references on page 10 confirmed locally"
+          si: "not checked this round"
+          notes: "RSC Silverchair Connector after access granted; HTML child ECA58BX7."
+        "20":
+          state: blocked_sso_login
+          doi: "10.1039/d6re00239k"
+          main_pdf: "not downloaded; RSC article-abstract; Peking University access redirects to PKU SSO"
+          si: "not checked"
+          notes: "After RSC access granted 2026-12-16, article still resolved to /article-abstract with no full-text/PDF; Connector Web Page with Snapshot then Silverchair; Access through Peking University -> idp.pku.edu.cn SSO. No Zotero item."
+        "22":
+          state: completed
+          doi: "10.19964/j.issn.1006-4990.2025-0005"
+          main_pdf: "state=unverified only title_in_first_page=false, references_in_final_pages=false; doi_in_first_page=true; item VATXTXIQ; attachment KBQKRGZS; 1182377 bytes; sha256 97aa61270802f36065b0d5d75cd40454d968383afc3e8162beeba9f5ce626389; 8 pages"
+          si: "not checked this round"
+          notes: "CNKI Connector; Chinese title; journal Inorganic Chemicals Industry 2026, 58(2):117-124."
+        "23":
+          state: completed
+          doi: "10.21577/0100-4042.20230094"
+          main_pdf: "verified; item RKS5RIQC; attachment Z8CRIJ7I; 4019457 bytes; sha256 48d95290bd9be1ef13993d9bc366d6d052b1e40e0d7284536541db4b0c9a647f; 11 pages"
+          si: "not checked this round"
+          notes: "SciELO article page to PDF viewer Connector; open access."
+        "25":
+          state: completed
+          doi: "10.1002/cctc.71097"
+          main_pdf: "verified; item CQZ3N663; attachment HT2JDY98; 2438404 bytes; sha256 2321431a34969e66651c86199003d941f2975c7dbd8c271df45388e64bd43563; 15 pages"
+          si: "not checked this round"
+          notes: "Wiley /doi/pdf page Connector; HTML child TRKMI7LU."
+        "29":
+          state: completed
+          doi: "10.1007/s11426-023-1929-1"
+          main_pdf: "state=unverified only references_in_final_pages=false; item 4CJUKNXI; attachment FZVNGUIX; 3339653 bytes; sha256 73a070821a3cdc8d5f4f7b180ef8ff2c2a35f51c995a3388674e5888f7582b92; 14 pages; references [1]-[50] on pages 13-14"
+          si: "not checked this round"
+          notes: "SciEngine free PDF endpoint; Springer version paywalled."
+        "41":
+          state: completed
+          doi: "10.1016/j.chempr.2026.102942"
+          main_pdf: "verified; item BWG47TMD; attachment PPYF75IX; 8221856 bytes; sha256 a833c99afa468c84a36ff90633b5d18064f2731349d15fd4f8054477db199696; 17 pages"
+          si: "not checked this round"
+          notes: "Cell Press Connector after access granted; Open access."
+        "59":
+          state: completed
+          doi: "10.13226/j.issn.1006-6772.GPF25042501"
+          main_pdf: "state=unverified only title_in_first_page=false, references_in_final_pages=false; doi_in_first_page=true; item YCXAQPSS; attachment P3SV3QN5; 2494846 bytes; sha256 ead71599c6272de2935fc4f5ade2b084a51271ac1372ed5c965a6d7b2796a6d6; 9 pages"
+          si: "not checked this round"
+          notes: "CNKI Connector; local official-site PDF copy retained at .catalystkb/lp2-02-validation/row59-manual/row59.pdf, not duplicated in Zotero."
+        "60":
+          state: completed
+          doi: "10.13550/j.jxhg.20250234"
+          main_pdf: "state=unverified only title_in_first_page=false, references_in_final_pages=false; doi_in_first_page=true; item WAC5G7PR; attachment BWAIUNEG; 1784432 bytes; sha256 7072d5d1b6fa862e1b77d45d25332d23b61a75cd4bc76507a0099020ffa7ad57; 8 pages"
+          si: "not checked this round"
+          notes: "CNKI Connector; first E-Tiller item D5MKPDET had no DOI and was moved to trash."
+        "65":
+          state: deferred_chinese_by_user
+          doi: "10.3866/pku.whxb201911008"
+          main_pdf: "not downloaded; user deferred Chinese papers (official whxb site shows human-captcha)"
+          si: "not checked"
+          notes: "User direction 2026-12-16: Chinese papers first need not be handled; prior /EN/human-captcha blocking remains recorded; no Zotero item created."
+        "79":
+          state: completed
+          doi: "10.3969/j.issn.1673-5005.2023.02.020"
+          main_pdf: "state=unverified only title_in_first_page=false, references_in_final_pages=false; doi_in_first_page=true; item WDH6SMHT; attachment AA42BRCG; 8020801 bytes; sha256 8099b39e3ef3933963eff60fd74989c36175956b1af99971a72ed6d4cae81ed3; 7 pages"
+          si: "not checked this round"
+          notes: "Founder Connector; HTML child NKMIRNW3."

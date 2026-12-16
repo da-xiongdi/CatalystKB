@@ -35,7 +35,7 @@ def main() -> int:
     parser.add_argument("--interval", type=float, default=5.0, help="seconds between polls")
     args = parser.parse_args()
 
-    if not 31 <= args.row <= 40:
+    if not 1 <= args.row <= 79:
         raise SystemExit("outside the approved sample")
 
     source = PROJECT / ".catalystkb/lp-stage2/priority-pool-v1.0/CatalystKB_first_batch_79.csv"

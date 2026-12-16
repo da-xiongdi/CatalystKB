@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidateRange(31,40)][int]$Row)
+param([Parameter(Mandatory=$true)][ValidateRange(1,79)][int]$Row)
 
 # Minimal navigation for the Zotero Connector route: open a NEW tab and navigate to
 # the frozen DOI regardless of the currently active tab. Reuses the guarded UIA
@@ -14,7 +14,7 @@ finally { $sha.Dispose(); $stream.Dispose() }
 if ($digest -cne 'e797f68762ea8a62c0639f13b7bcab1fd81886c9ea342c1b99f26c807087985e') { throw 'STOP: frozen 79-row source changed' }
 $rows = @(Import-Csv -Encoding UTF8 -LiteralPath $source)
 $sample = $rows[$Row - 1]
-if ($rows.Count -ne 79 -or $sample.doi -notmatch '^10\.1016/[A-Za-z0-9._/-]+$') { throw 'STOP: outside frozen Elsevier probe' }
+if ($rows.Count -ne 79 -or $sample.doi -notmatch '^10\.\d{4,9}/.+$') { throw 'STOP: frozen DOI malformed' }
 
 $code = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $PSScriptRoot 'foreground_edge_guard.ps1')
 $functions = [scriptblock]::Create($code.Substring(0, $code.LastIndexOf("`ntry {")))

@@ -6,7 +6,7 @@
 
 ## 2026-12-16 续跑进展
 
-第 33 篇已按 Connector 主路线取得正式 PDF 并本地校验通过（12,263,939 字节、13 页、SHA-256 `43e2e02c…`），见决策日志。本轮第 35–40 篇全部验证通过（6/6，`state=verified`）：10/10/10/15/12/11 页，Zotero 条目 `94A86QRF`、`5BH57IQD`、`ZKK7Y6KD`、`VRXGS79E`、`LK8Y3W6I`、`M7WIEVSR`，人工下载操作 0 次。第 39 篇首次导航因 RDP 会话锁屏安全停止，前台恢复后续跑成功，未重复下载。第 32/34 篇按历史 Green OA 跳过。第 31–40 篇累计 8 篇取得并验证正式 PDF（31、33、35–40）。 [本轮验证记录](../../.catalystkb/lp2-02-validation/connector-20261216/verification_report.md)
+第 33 篇已按 Connector 主路线取得正式 PDF 并本地校验通过（12,263,939 字节、13 页、SHA-256 `43e2e02c…`），见决策日志。第 35–40 篇全部验证通过（6/6，`state=verified`）：10/10/10/15/12/11 页，Zotero 条目 `94A86QRF`、`5BH57IQD`、`ZKK7Y6KD`、`VRXGS79E`、`LK8Y3W6I`、`M7WIEVSR`；第 39 篇首次导航因 RDP 会话锁屏安全停止，前台恢复后续跑成功。第 32/34 篇随后经用户定向授权补充下载并验证通过：第 32 篇 15 页、条目 `85PJHSAF`；第 34 篇在两次失败尝试后按用户指示刷新文章页并重新点击 Connector 成功，15 页、条目 `8YYPRX3U`（此前仅含 HTML 快照的条目 `FJ6Q27DK` 刷新前已不在 Zotero）。第 31–40 篇累计 10 篇全部取得并验证正式 PDF（31–40），无 Green OA 跳过项。人工下载操作 0 次；第 34 篇有用户 1 次刷新后重试指令。 [本轮验证记录](../../.catalystkb/lp2-02-validation/connector-20261216/verification_report.md) · [补充验证记录](../../.catalystkb/lp2-02-validation/connector-20261216-supplement/verification_report.md)
 
 ## 2026-12-15 交接断点（历史）
 

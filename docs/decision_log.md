@@ -565,3 +565,7 @@ TITLE-ABS-KEY ( ( "CO2" OR "carbon dioxide" ) AND methanol AND ( Cu OR copper ) 
 ### Zotero Connector 第35–40篇批量验证完成
 
 2026-12-16 · 按已固化的 Connector 标准流程，第 35–40 篇逐篇取得 ScienceDirect 正式 PDF 并校验通过（6/6，均 `state=verified`、人工下载操作 0 次）：第 35 篇 10 页/2,853,632 字节/条目 `94A86QRF`；第 36 篇 10 页/7,215,145 字节/条目 `5BH57IQD`；第 37 篇 10 页/7,920,189 字节/条目 `ZKK7Y6KD`；第 38 篇 15 页/11,879,591 字节/条目 `VRXGS79E`；第 39 篇 12 页/7,871,743 字节/条目 `LK8Y3W6I`；第 40 篇 11 页/7,664,421 字节/条目 `M7WIEVSR`。第 39 篇首次导航因 RDP 会话锁屏（无前台窗口）安全停止，前台恢复后从第 39 篇续跑成功，未重复下载。第 35–40 篇未见机构认证失效、人机验证或访问限制。校验轮询期间因 Zotero 正在写入偶发扫描版本异常，等待重试后完成（非下载失败）。第 31–40 篇累计 8 篇取得并验证正式 PDF（31、33、35–40），第 32/34 篇按历史 Green OA 跳过。 [本轮验证记录](../.catalystkb/lp2-02-validation/connector-20261216/verification_report.md) · [标准流程](../artifacts/LP/LP2-02/connector_download_procedure.md)
+
+### 第32、34篇补充下载（用户定向授权）
+
+2026-12-16 · 用户定向授权补充下载第 32、34 篇（原按历史 Green OA 跳过）。第 32 篇按标准流程一次通过：15 页/13,376,344 字节/条目 `85PJHSAF`（PDF 附件 `KPTTHB7G`）。第 34 篇首次点击 300 秒无条目；第二次点击仅保存 HTML 快照（条目 `FJ6Q27DK`）且 300 秒无 PDF；按用户指示刷新文章页并重新点击 Connector 后取得正式 PDF 并通过校验：15 页/7,937,967 字节/条目 `8YYPRX3U`（PDF 附件 `GSG6S5H3`）。刷新前 `FJ6Q27DK` 已不在 Zotero，最终每 DOI 仅 1 个条目；该 HTML 快照条目的删除来源未记录。人工下载/浏览器操作为 0；第 34 篇有用户 1 次刷新后重试指令（刷新与点击由脚本执行）。校验扫描偶发 Zotero 写入异常，重试后完成（第 32 篇 2 次、第 34 篇成功尝试 1 次），非下载失败。第 31–40 篇现全部 10 篇取得并验证正式 PDF（31–40）；历史 Green OA 判据保留为背景。 [补充验证记录](../.catalystkb/lp2-02-validation/connector-20261216-supplement/verification_report.md) · [标准流程](../artifacts/LP/LP2-02/connector_download_procedure.md)
